@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中醫衛教專欄｜安成中醫診所</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/data.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #FAF7F2; color: #2E2925; }
+    .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 28px -8px rgba(122, 92, 67, 0.14); }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <header id="site-header" class="sticky top-0 z-40 bg-brand-bg/95 backdrop-blur border-b border-brand-sand"></header>
+
+  <!-- 標題與篩選列 -->
+  <section class="bg-brand-sand/60 py-12 border-b border-brand-sand">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+      <div>
+        <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Health Knowledge</span>
+        <h1 class="font-serif text-3xl font-bold mt-2 text-brand-ink">安成中醫衛教專欄</h1>
+        <p class="text-sm text-brand-muted mt-1">由安成中醫醫師團隊撰寫的日常體質調養與節氣保健知識</p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div id="filter-group" class="flex flex-wrap gap-2">
+          <button onclick="setCategory('全部')" class="cat-btn px-4 py-1.5 rounded-full text-sm font-medium bg-brand-wood text-white">全部</button>
+          <button onclick="setCategory('節氣養生')" class="cat-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-brand-sand text-brand-muted">節氣養生</button>
+          <button onclick="setCategory('婦兒調理')" class="cat-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-brand-sand text-brand-muted">婦兒調理</button>
+          <button onclick="setCategory('筋骨保健')" class="cat-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-brand-sand text-brand-muted">筋骨保健</button>
+        </div>
+
+        <input type="text" id="search-input" oninput="renderList()" placeholder="搜尋衛教關鍵字..." 
+               class="px-4 py-2 rounded-full bg-white border border-brand-wood/20 text-sm focus:outline-none focus:border-brand-wood w-full sm:w-64">
+      </div>
+    </div>
+  </section>
+
+  <!-- 文章網格列表 -->
+  <section class="py-14 max-w-6xl mx-auto px-4 sm:px-6">
+    <div id="articles-grid" class="grid md:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- 全文閱讀彈窗 -->
+  <div id="article-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white max-w-2xl w-full max-h-[85vh] rounded-2xl overflow-hidden flex flex-col shadow-2xl">
+      <div class="px-6 py-4 border-b border-brand-sand flex items-center justify-between bg-brand-bg">
+        <span id="modal-category" class="px-3 py-1 rounded-full bg-brand-wood/10 text-brand-wood text-xs font-bold">分類</span>
+        <button onclick="closeModal()" class="text-brand-muted hover:text-brand-ink text-2xl leading-none">&times;</button>
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-4">
+        <div id="modal-date" class="text-xs text-brand-muted"></div>
+        <h3 id="modal-title" class="font-serif text-2xl font-bold text-brand-ink"></h3>
+        <img id="modal-img" src="" alt="" class="w-full h-56 object-cover rounded-xl hidden">
+        <div id="modal-content" class="text-brand-ink/90 text-base leading-relaxed whitespace-pre-line pt-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script>
+    renderLayout('articles');
+    let currentCategory = '全部';
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.className = btn.textContent === cat
+          ? 'cat-btn px-4 py-1.5 rounded-full text-sm font-medium bg-brand-wood text-white'
+          : 'cat-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-brand-sand text-brand-muted hover:text-brand-ink';
+      });
+      renderList();
+    }
+
+    function renderList() {
+      const keyword = document.getElementById('search-input').value.trim().toLowerCase();
+      const filtered = ARTICLES_DATA.map((item, originalIdx) => ({ ...item, originalIdx }))
+        .filter(a => (currentCategory === '全部' || a.category === currentCategory))
+        .filter(a => !keyword || a.title.toLowerCase().includes(keyword) || a.content.toLowerCase().includes(keyword));
+
+      const grid = document.getElementById('articles-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-3 text-center py-12 text-brand-muted">找不到符合條件的衛教文章。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(art => `
+        <article onclick="openModal(${art.originalIdx})" class="cursor-pointer bg-white rounded-2xl border border-brand-sand overflow-hidden card-hover flex flex-col">
+          <div class="aspect-video bg-brand-sand/60 flex items-center justify-center overflow-hidden">
+            ${art.img 
+              ? `<img src="${art.img}" alt="${art.title}" class="w-full h-full object-cover">`
+              : `<div class="text-brand-wood/40 font-serif text-sm tracking-widest">安成中醫・衛教專欄</div>`
+            }
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex items-center justify-between text-xs mb-3">
+              <span class="px-2.5 py-0.5 rounded-full bg-brand-sage/15 text-brand-sage font-bold">${art.category}</span>
+              <span class="text-brand-muted">${art.date}</span>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-brand-ink mb-2 line-clamp-2">${art.title}</h3>
+            <p class="text-sm text-brand-muted line-clamp-3 mb-4 flex-1">${art.summary}</p>
+            <div class="text-xs font-bold text-brand-wood">閱讀全文 →</div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openModal(idx) {
+      const art = ARTICLES_DATA[idx];
+      if (!art) return;
+      document.getElementById('modal-category').textContent = art.category;
+      document.getElementById('modal-date').textContent = art.date;
+      document.getElementById('modal-title').textContent = art.title;
+      document.getElementById('modal-content').textContent = art.content;
+      const imgEl = document.getElementById('modal-img');
+      if (art.img) { imgEl.src = art.img; imgEl.classList.remove('hidden'); }
+      else { imgEl.classList.add('hidden'); }
+      document.getElementById('article-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('article-modal').classList.add('hidden');
+    }
+
+    renderList();
+
+    // 若從首頁點擊文章連過來 (?article=0)，自動打開該篇文章
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('article')) {
+      openModal(parseInt(urlParams.get('article'), 10));
+    }
+  </script>
+</body>
+</html>

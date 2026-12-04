@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>院區交通與預約｜安成中醫診所</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/data.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #FAF7F2; color: #2E2925; }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <header id="site-header" class="sticky top-0 z-40 bg-brand-bg/95 backdrop-blur border-b border-brand-sand"></header>
+
+  <section class="bg-brand-sand/60 py-12 border-b border-brand-sand">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Locations & Appointment</span>
+      <h1 class="font-serif text-3xl font-bold mt-2 text-brand-ink">院區交通與預約資訊</h1>
+      <p class="text-sm text-brand-muted mt-1">提供電話預約與現場掛號服務，歡迎選擇鄰近院區就診</p>
+    </div>
+  </section>
+
+  <!-- 雙院區並列詳細卡片與地圖 -->
+  <section class="py-14 max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-8">
+    
+    <!-- 楠梓院 -->
+    <div id="nanzi" class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm flex flex-col">
+      <div class="p-7 space-y-4 flex-1">
+        <div class="flex items-center justify-between">
+          <h2 class="font-serif text-2xl font-bold text-brand-ink">安成中醫診所｜楠梓院</h2>
+          <span class="px-3 py-1 rounded-full bg-brand-wood/10 text-brand-wood text-xs font-bold">楠梓院</span>
+        </div>
+        <div class="space-y-2 text-sm text-brand-muted">
+          <p><strong class="text-brand-ink">院區地址：</strong>高雄市楠梓區清豐二路320號</p>
+          <p><strong class="text-brand-ink">預約專線：</strong><a href="tel:073551550" class="text-brand-wood font-bold underline">07-3551550</a></p>
+          <p><strong class="text-brand-ink">門診時段：</strong>週一至週六 早診 09:00-12:00 / 午診 14:30-17:30 / 晚診 18:30-21:30（週六晚診及週日休診）</p>
+        </div>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a href="tel:073551550" class="px-5 py-2.5 rounded-full bg-brand-wood text-white text-sm font-medium hover:bg-brand-woodLight transition">
+            撥打楠梓院電話
+          </a>
+          <a href="doctors.html?branch=nanzi" class="px-5 py-2.5 rounded-full bg-brand-sand text-brand-wood text-sm font-medium hover:opacity-90 transition">
+            查看楠梓院班表
+          </a>
+        </div>
+      </div>
+      <div class="h-64 bg-brand-sand">
+        <iframe src="https://maps.google.com/maps?q=高雄市楠梓區清豐二路320號&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                class="w-full h-full border-0" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <!-- 大昌院 -->
+    <div id="dachang" class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm flex flex-col">
+      <div class="p-7 space-y-4 flex-1">
+        <div class="flex items-center justify-between">
+          <h2 class="font-serif text-2xl font-bold text-brand-ink">安成中醫診所｜大昌院</h2>
+          <span class="px-3 py-1 rounded-full bg-brand-sage/15 text-brand-sage text-xs font-bold">大昌院</span>
+        </div>
+        <div class="space-y-2 text-sm text-brand-muted">
+          <p><strong class="text-brand-ink">院區地址：</strong>高雄市三民區大昌二路101號</p>
+          <p><strong class="text-brand-ink">預約專線：</strong><a href="tel:073955101" class="text-brand-sage font-bold underline">07-3955101</a></p>
+          <p><strong class="text-brand-ink">門診時段：</strong>週一至週五 早/午/晚診；週六 早診 09:00-12:00（週六午晚診及週日休診）</p>
+        </div>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a href="tel:073955101" class="px-5 py-2.5 rounded-full bg-brand-sage text-white text-sm font-medium hover:opacity-90 transition">
+            撥打大昌院電話
+          </a>
+          <a href="doctors.html?branch=dachang" class="px-5 py-2.5 rounded-full bg-brand-sand text-brand-ink text-sm font-medium hover:opacity-90 transition">
+            查看大昌院班表
+          </a>
+        </div>
+      </div>
+      <div class="h-64 bg-brand-sand">
+        <iframe src="https://maps.google.com/maps?q=高雄市三民區大昌二路101號&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                class="w-full h-full border-0" loading="lazy"></iframe>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 就診與初診須知 -->
+  <section class="pb-16 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="bg-white p-8 rounded-2xl border border-brand-sand space-y-4">
+      <h3 class="font-serif text-xl font-bold text-brand-wood">就診與預約溫馨提醒</h3>
+      <ul class="text-sm text-brand-muted space-y-2 list-disc list-inside leading-relaxed">
+        <li>初診患者請攜帶<strong>健保卡</strong>與<strong>身分證件</strong>，建議於門診結束前 30 分鐘完成報到。</li>
+        <li>若需進行針灸、傷科理筋或埋線治療，建議穿著寬鬆舒適之衣物以便診療。</li>
+        <li>後續若診所開通官方 LINE 線上預約系統，我們也可直接將 LINE 預約按鈕嵌入此頁面與導覽列中。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+
+  <script>
+    renderLayout('contact');
+  </script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>安成中醫診所 An Cheng TCM｜專業・謙和・尊重</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/data.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #FAF7F2; color: #2E2925; }
+    .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 28px -8px rgba(122, 92, 67, 0.14); }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <header id="site-header" class="sticky top-0 z-40 bg-brand-bg/95 backdrop-blur border-b border-brand-sand"></header>
+
+  <!-- 主視覺 Banner -->
+  <section class="bg-gradient-to-br from-[#F3ECE1] via-[#FAF7F2] to-[#E8DEC8] py-16 sm:py-24 border-b border-brand-sand">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-brand-wood/20 text-brand-wood text-xs font-medium tracking-widest">
+          <span>專業 Vocational</span><span>・</span><span>謙和 Modesty</span><span>・</span><span>尊重 Respect</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold text-brand-ink leading-tight">
+          提供高品質的<br class="sm:hidden" /><span class="text-brand-wood">醫療照護計劃</span>
+        </h1>
+        <p class="text-brand-muted text-base sm:text-lg leading-relaxed max-w-xl">
+          秉持傳統漢方底蘊與現代精準診療，安成中醫以溫潤細膩的問診空間，陪伴您與家人從日常體質調理找回身心平衡。
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="doctors.html" class="px-7 py-3.5 rounded-full bg-brand-wood text-white font-medium hover:bg-brand-woodLight transition shadow-md">
+            查看醫師與門診表
+          </a>
+          <a href="contact.html" class="px-7 py-3.5 rounded-full bg-white text-brand-wood border border-brand-wood/30 font-medium hover:bg-brand-sand/50 transition">
+            院區交通與掛號
+          </a>
+        </div>
+      </div>
+
+      <!-- 雙院區快速卡片 -->
+      <div class="md:col-span-5 space-y-4">
+        <a href="doctors.html?branch=nanzi" class="block bg-white/95 p-6 rounded-2xl border border-brand-sand shadow-sm card-hover">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-3 py-1 rounded-md bg-brand-wood/10 text-brand-wood text-xs font-bold">楠梓院</span>
+            <span class="text-brand-wood font-bold text-sm">07-3551550 →</span>
+          </div>
+          <p class="text-sm text-brand-muted">高雄市楠梓區清豐二路320號</p>
+          <p class="text-xs text-brand-muted mt-1">醫師：呂安成 院長、陳爾庭、陳映涵、劉元員</p>
+        </a>
+
+        <a href="doctors.html?branch=dachang" class="block bg-white/95 p-6 rounded-2xl border border-brand-sand shadow-sm card-hover">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-3 py-1 rounded-md bg-brand-sage/15 text-brand-sage text-xs font-bold">大昌院</span>
+            <span class="text-brand-sage font-bold text-sm">07-3955101 →</span>
+          </div>
+          <p class="text-sm text-brand-muted">高雄市三民區大昌二路101號</p>
+          <p class="text-xs text-brand-muted mt-1">醫師：蔡沛均 院長、陳韻涵</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三大核心理念 -->
+  <section class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Our Philosophy</span>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">安成中醫的三大核心價值</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white p-8 rounded-2xl border border-brand-sand card-hover">
+        <div class="w-12 h-12 rounded-xl bg-brand-sand flex items-center justify-center text-brand-wood font-serif font-bold text-xl mb-5">專</div>
+        <h3 class="font-serif text-xl font-bold text-brand-ink">專業 Vocational</h3>
+        <p class="text-brand-muted text-sm leading-relaxed mt-3">結合中醫四診辨證與現代醫學觀點，針對不同年齡層與體質差異，擬定個人化調理方案。</p>
+      </div>
+      <div class="bg-white p-8 rounded-2xl border border-brand-sand card-hover">
+        <div class="w-12 h-12 rounded-xl bg-brand-sand flex items-center justify-center text-brand-wood font-serif font-bold text-xl mb-5">謙</div>
+        <h3 class="font-serif text-xl font-bold text-brand-ink">謙和 Modesty</h3>
+        <p class="text-brand-muted text-sm leading-relaxed mt-3">親切傾聽每一位病患的身體不適與生活作息，用淺顯易懂的說明取代艱澀醫學術語。</p>
+      </div>
+      <div class="bg-white p-8 rounded-2xl border border-brand-sand card-hover">
+        <div class="w-12 h-12 rounded-xl bg-brand-sand flex items-center justify-center text-brand-wood font-serif font-bold text-xl mb-5">尊</div>
+        <h3 class="font-serif text-xl font-bold text-brand-ink">尊重 Respect</h3>
+        <p class="text-brand-muted text-sm leading-relaxed mt-3">重視診間隱私與就診舒適度，尊重每位患者的身體感受與治療步調，建立長久信賴。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 全方位診療項目 -->
+  <section class="py-16 sm:py-20 bg-brand-sand/50 border-y border-brand-sand">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Medical Services</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">全方位中醫診療項目</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-brand-sand card-hover">
+          <div class="text-brand-sage font-bold text-xs mb-2">01 / INTERNAL MEDICINE</div>
+          <h3 class="font-serif text-lg font-bold mb-2">中醫內科調理</h3>
+          <p class="text-brand-muted text-sm leading-relaxed">感冒咳嗽、過敏性鼻炎、腸胃機能障礙、睡眠障礙、自律神經失調及慢性疲勞調理。</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-brand-sand card-hover">
+          <div class="text-brand-sage font-bold text-xs mb-2">02 / GYNECOLOGY & PEDIATRICS</div>
+          <h3 class="font-serif text-lg font-bold mb-2">婦兒專科照護</h3>
+          <p class="text-brand-muted text-sm leading-relaxed">月經週期調理、經痛、孕前產後調養、更年期不適，以及小兒過敏體質與成長轉骨。</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-brand-sand card-hover">
+          <div class="text-brand-sage font-bold text-xs mb-2">03 / ACUPUNCTURE</div>
+          <h3 class="font-serif text-lg font-bold mb-2">針灸傷科復健</h3>
+          <p class="text-brand-muted text-sm leading-relaxed">肩頸僵硬、腰背痠痛、坐骨神經痛、運動傷害扭挫傷、五十肩及肌筋膜疼痛舒緩。</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-brand-sand card-hover">
+          <div class="text-brand-sage font-bold text-xs mb-2">04 / WELLNESS & CARE</div>
+          <h3 class="font-serif text-lg font-bold mb-2">特別門診與節氣保健</h3>
+          <p class="text-brand-muted text-sm leading-relaxed">健康體重管理、美顏針灸、三伏貼與三九貼穴位敷貼、客製化漢方茶飲與水藥調理。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 最新衛教精選 -->
+  <section class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex items-end justify-between mb-10">
+      <div>
+        <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Health Column</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">最新中醫衛教專欄</h2>
+      </div>
+      <a href="articles.html" class="text-sm font-bold text-brand-wood hover:underline">查看全部文章 →</a>
+    </div>
+    <div id="home-articles-grid" class="grid md:grid-cols-3 gap-6"></div>
+  </section>
+
+  <footer id="site-footer"></footer>
+
+  <script>
+    renderLayout('home');
+    // 首頁顯示最新 3 篇文章並連結至 articles.html
+    const homeGrid = document.getElementById('home-articles-grid');
+    homeGrid.innerHTML = ARTICLES_DATA.slice(0, 3).map((art, idx) => `
+      <a href="articles.html?article=${idx}" class="bg-white rounded-2xl border border-brand-sand overflow-hidden card-hover flex flex-col">
+        <div class="aspect-video bg-brand-sand/60 flex items-center justify-center">
+          ${art.img ? `<img src="${art.img}" class="w-full h-full object-cover">` : `<span class="text-brand-wood/40 font-serif text-sm tracking-widest">安成中醫・衛教專欄</span>`}
+        </div>
+        <div class="p-6 flex-1 flex flex-col">
+          <div class="flex items-center justify-between text-xs mb-3">
+            <span class="px-2.5 py-0.5 rounded-full bg-brand-sage/15 text-brand-sage font-bold">${art.category}</span>
+            <span class="text-brand-muted">${art.date}</span>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-brand-ink mb-2 line-clamp-2">${art.title}</h3>
+          <p class="text-sm text-brand-muted line-clamp-2 flex-1">${art.summary}</p>
+        </div>
+      </a>
+    `).join('');
+  </script>
+</body>
+</html>

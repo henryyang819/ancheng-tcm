@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>醫師陣容與門診時間｜安成中醫診所</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/data.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #FAF7F2; color: #2E2925; }
+    .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 28px -8px rgba(122, 92, 67, 0.14); }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <header id="site-header" class="sticky top-0 z-40 bg-brand-bg/95 backdrop-blur border-b border-brand-sand"></header>
+
+  <!-- 頁面標題與院區切換器 -->
+  <section class="bg-brand-sand/60 py-10 sm:py-12 border-b border-brand-sand">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div>
+        <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Medical Team & Schedule</span>
+        <h1 class="font-serif text-2xl sm:text-3xl font-bold mt-1.5 text-brand-ink">醫師陣容與門診時間</h1>
+        <p class="text-sm text-brand-muted mt-1">點選下方院區，查看醫師專長與每週看診時段</p>
+      </div>
+
+      <!-- 院區切換鈕（手機版滿版均分，方便單手點擊） -->
+      <div class="grid grid-cols-2 sm:inline-flex p-1.5 rounded-full bg-white border border-brand-wood/20 shadow-sm w-full sm:w-auto">
+        <button onclick="switchBranch('nanzi')" id="btn-nanzi" class="px-5 py-2.5 rounded-full text-sm font-bold transition bg-brand-wood text-white text-center">
+          楠梓院（4位）
+        </button>
+        <button onclick="switchBranch('dachang')" id="btn-dachang" class="px-5 py-2.5 rounded-full text-sm font-bold transition text-brand-muted hover:text-brand-ink text-center">
+          大昌院（2位）
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 醫師陣容卡片區 -->
+  <section class="py-10 sm:py-14 max-w-6xl mx-auto px-4 sm:px-6">
+    <h2 class="font-serif text-xl sm:text-2xl font-bold text-brand-ink mb-6 sm:mb-8">
+      <span id="doc-branch-label" class="text-brand-wood">楠梓院</span> 醫師團隊
+    </h2>
+    <!-- 手機版：橫向圖片+文字卡片更省高度；平板/電腦版：直式專業形象卡 -->
+    <div id="doctors-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+  </section>
+
+  <!-- 每週門診時間表 -->
+  <section class="py-10 sm:py-14 bg-brand-sand/40 border-t border-brand-sand">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="mb-6">
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-brand-ink">
+          <span id="sch-branch-label" class="text-brand-wood">楠梓院</span> 每週門診時間表
+        </h2>
+        <p id="sch-branch-info" class="text-sm text-brand-muted mt-1"></p>
+      </div>
+
+      <!-- 電腦/平板版：完整 7 欄表格（手機版隱藏） -->
+      <div class="hidden md:block bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm">
+        <table class="w-full text-center border-collapse">
+          <thead>
+            <tr class="bg-brand-wood text-white text-sm">
+              <th class="py-4 px-3 font-medium w-36">門診時段</th>
+              <th class="py-4 px-3 font-medium">週一</th>
+              <th class="py-4 px-3 font-medium">週二</th>
+              <th class="py-4 px-3 font-medium">週三</th>
+              <th class="py-4 px-3 font-medium">週四</th>
+              <th class="py-4 px-3 font-medium">週五</th>
+              <th class="py-4 px-3 font-medium">週六</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-tbody-desktop" class="divide-y divide-brand-sand text-sm"></tbody>
+        </table>
+      </div>
+
+      <!-- 手機版專屬：每日卡片堆疊排版，免左右滑動（電腦版隱藏） -->
+      <div id="schedule-cards-mobile" class="md:hidden space-y-3"></div>
+
+      <p class="text-xs text-brand-muted mt-4 leading-relaxed">※ 週日全天休診。實際看診醫師若遇國定假日或臨時調診，請以診所公告或電話洽詢為準。</p>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+
+  <script>
+    renderLayout('doctors');
+
+    const urlParams = new URLSearchParams(window.location.search);
+    let currentBranch = urlParams.get('branch') === 'dachang' ? 'dachang' : 'nanzi';
+
+    function switchBranch(branch) {
+      currentBranch = branch;
+      const nanziBtn = document.getElementById('btn-nanzi');
+      const dachangBtn = document.getElementById('btn-dachang');
+      const active = 'px-5 py-2.5 rounded-full text-sm font-bold transition bg-brand-wood text-white shadow-sm text-center';
+      const inactive = 'px-5 py-2.5 rounded-full text-sm font-bold transition text-brand-muted hover:text-brand-ink text-center';
+
+      if (branch === 'nanzi') {
+        nanziBtn.className = active;
+        dachangBtn.className = inactive;
+      } else {
+        dachangBtn.className = active;
+        nanziBtn.className = inactive;
+      }
+
+      const meta = BRANCH_META[branch];
+      document.getElementById('doc-branch-label').textContent = meta.name;
+      document.getElementById('sch-branch-label').textContent = meta.name;
+      document.getElementById('sch-branch-info').textContent = `${meta.address} ｜ 專線：${meta.phone}`;
+
+      // 1. 渲染醫師卡片（手機版為左圖右文橫向排法，電腦版為上圖下文直式排法）
+      const list = DOCTORS_DATA[branch] || [];
+      document.getElementById('doctors-grid').innerHTML = list.map(doc => `
+        <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden card-hover flex flex-row sm:flex-col">
+          <div class="w-28 sm:w-full sm:aspect-[4/5] bg-brand-sand/70 relative overflow-hidden flex items-center justify-center shrink-0">
+            <img src="${doc.img}" alt="${doc.name}${doc.title}" 
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                 class="w-full h-full object-cover">
+            <div class="hidden flex-col items-center justify-center text-brand-wood/60 p-3 text-center">
+              <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white flex items-center justify-center font-serif text-xl sm:text-2xl font-bold text-brand-wood mb-1 shadow-sm">
+                ${doc.name.charAt(0)}
+              </div>
+              <span class="text-[10px] hidden sm:inline">(${doc.img})</span>
+            </div>
+          </div>
+          <div class="p-4 sm:p-6 flex-1 flex flex-col justify-center">
+            <div class="flex items-center gap-2 mb-1">
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">${doc.name}</h3>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-brand-wood/10 text-brand-wood">${doc.title}</span>
+            </div>
+            <p class="text-xs text-brand-muted mb-2 sm:mb-3">${doc.edu}</p>
+            <div class="pt-2 sm:pt-3 border-t border-brand-sand mt-auto">
+              <div class="text-[11px] font-bold text-brand-sage mb-0.5">主治專長</div>
+              <p class="text-xs text-brand-ink/85 leading-relaxed">${doc.specialty}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // 2. 渲染電腦版門診表格
+      const rows = SCHEDULE_DATA[branch] || [];
+      document.getElementById('schedule-tbody-desktop').innerHTML = rows.map(r => `
+        <tr class="hover:bg-brand-bg/60 transition">
+          <td class="py-4 px-3 font-bold text-brand-wood bg-brand-bg/40 whitespace-pre-line">${r.period}</td>
+          <td class="py-4 px-3 whitespace-pre-line ${r.mon === '休診' ? 'text-brand-muted/50' : 'font-medium'}">${r.mon}</td>
+          <td class="py-4 px-3 whitespace-pre-line ${r.tue === '休診' ? 'text-brand-muted/50' : 'font-medium'}">${r.tue}</td>
+          <td class="py-4 px-3 whitespace-pre-line ${r.wed === '休診' ? 'text-brand-muted/50' : 'font-medium'}">${r.wed}</td>
+          <td class="py-4 px-3 whitespace-pre-line ${r.thu === '休診' ? 'text-brand-muted/50' : 'font-medium'}">${r.thu}</td>
+          <td class="py-4 px-3 whitespace-pre-line ${r.fri === '休診' ? 'text-brand-muted/50' : 'font-medium'}">${r.fri}</td>
+          <td class="py-4 px-3 whitespace-pre-line ${r.sat === '休診' ? 'text-brand-muted/50' : 'font-medium'}">${r.sat}</td>
+        </tr>
+      `).join('');
+
+      // 3. 渲染手機版每日卡片（自動標示「今日」）
+      const days = [
+        { key: 'mon', label: '週一', dayNum: 1 },
+        { key: 'tue', label: '週二', dayNum: 2 },
+        { key: 'wed', label: '週三', dayNum: 3 },
+        { key: 'thu', label: '週四', dayNum: 4 },
+        { key: 'fri', label: '週五', dayNum: 5 },
+        { key: 'sat', label: '週六', dayNum: 6 }
+      ];
+      const todayNum = new Date().getDay();
+
+      document.getElementById('schedule-cards-mobile').innerHTML = days.map(d => {
+        const isToday = d.dayNum === todayNum;
+        return `
+          <div class="bg-white rounded-2xl border ${isToday ? 'border-brand-wood ring-1 ring-brand-wood/30' : 'border-brand-sand'} p-4 shadow-sm">
+            <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-brand-sand">
+              <span class="font-serif font-bold text-base text-brand-wood">${d.label}門診</span>
+              ${isToday ? '<span class="px-2.5 py-0.5 rounded-full bg-brand-wood text-white text-[11px] font-bold">今日看診</span>' : ''}
+            </div>
+            <div class="space-y-2 text-sm">
+              ${rows.map(r => {
+                const val = r[d.key].replace(/\n/g, '、');
+                const isClosed = val === '休診';
+                return `
+                  <div class="flex items-start justify-between gap-4">
+                    <span class="text-xs text-brand-muted shrink-0 pt-0.5">${r.shortPeriod}</span>
+                    <span class="text-right ${isClosed ? 'text-brand-muted/50' : 'font-bold text-brand-ink'}">${val}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    switchBranch(currentBranch);
+  </script>
+</body>
+</html>
