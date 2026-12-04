@@ -4,7 +4,7 @@
 
 // 1. 【請在此填入你的 Google 試算表 ID】
 // 留空時會自動顯示下方預設資料；填入後網頁會自動抓取試算表最新內容
-const GOOGLE_SHEET_ID = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRJ7H6ChrhRcGiu_fVIgj2jtDsD_yPXCkQTs0mHQiFJGZsejY5uX4KLR6VIInnGyrn7k89KpBJRXC8v/pubhtml";
+const GOOGLE_SHEET_ID = "16C4w3UN7UQUVilz0F5wDN8DklHAlzxuA7iXsRQc5aJ0";
 
 // 2. 雙院區基本資料（並列稱呼「楠梓院」、「大昌院」）
 const BRANCH_META = {
