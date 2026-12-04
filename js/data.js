@@ -2,11 +2,10 @@
 // 安成中醫診所 - 全站共用資料與 Google 試算表即時同步引擎 (js/data.js)
 // =========================================================
 
-// 1. 【請在此填入你的 Google 試算表 ID】
-// 留空時會自動顯示下方預設資料；填入後網頁會自動抓取試算表最新內容
+// 1. Google 試算表 ID（已填入你的試算表 ID）
 const GOOGLE_SHEET_ID = "16C4w3UN7UQUVilz0F5wDN8DklHAlzxuA7iXsRQc5aJ0";
 
-// 2. 雙院區基本資料（並列稱呼「楠梓院」、「大昌院」）
+// 2. 雙院區基本資料
 const BRANCH_META = {
   nanzi: {
     name: '楠梓院',
@@ -26,7 +25,7 @@ const BRANCH_META = {
   }
 };
 
-// 3. 預設資料（作為離線備援與初始展示）
+// 3. 預設資料（離線備援）
 let DOCTORS_DATA = {
   nanzi: [
     { name: '呂安成', title: '院長', specialty: '內科體質調理、自律神經失調、針傷科疼痛治療', edu: '安成中醫診所楠梓院院長', img: 'images/doc-nanzi-01.jpg' },
@@ -61,36 +60,25 @@ let ARTICLES_DATA = [
     summary: '天氣轉涼，許多民眾習慣吃薑母鴨或麻油雞進補，但若本身屬於燥熱或熬夜陰虛體質，反而容易口乾舌燥、長痘痘...',
     content: '天氣轉涼，許多民眾習慣吃薑母鴨或麻油雞進補，但若本身屬於燥熱或熬夜陰虛體質，反而容易出現口乾舌燥、失眠或便秘等「上火」症狀。\n\n安成中醫提醒您，進補前可先觀察自己的體質：\n1. 手腳冰冷、容易疲倦者：適合平補與溫補，可適量飲用黃耆紅棗茶。\n2. 經常熬夜、口乾口苦者：建議改以「涼潤平補」為主，例如山藥排骨湯或百合銀耳湯。\n\n若不確定自身體質，歡迎至楠梓院或大昌院由醫師為您把脈評估。',
     img: ''
-  },
-  {
-    date: '2026-11-20',
-    category: '婦兒調理',
-    title: '換季鼻過敏好困擾？把握「三九貼」黃金期改善虛寒體質',
-    summary: '每逢早晚溫差大就噴嚏連連、鼻水不止？透過冬季穴位敷貼溫通經絡，有助於提升呼吸道防禦力...',
-    content: '每逢秋冬早晚溫差大，許多大人與孩童便開始出現晨起打噴嚏、流清涕、眼睛癢等過敏症狀。\n\n中醫講求「冬病冬防」，在一年中最寒冷的「三九天」期間，選用溫熱屬性的中藥材製成藥餅，敷貼於背部特定穴位，能幫助驅散體內寒氣、溫補肺脾腎陽氣，減少來年過敏發作頻率。',
-    img: ''
-  },
-  {
-    date: '2026-11-10',
-    category: '筋骨保健',
-    title: '長期低頭滑手機肩頸僵硬？3個辦公室穴道按壓快速舒緩',
-    summary: '長時間維持固定姿勢容易導致氣血瘀滯、頸部肌群緊繃，每天花 3 分鐘按壓風池穴與合谷穴...',
-    content: '現代人長時間使用電腦與手機，頸部前傾會大幅增加頸椎負擔，進而引發緊縮性頭痛與肩背痠痛。\n\n建議每工作 50 分鐘起身活動，並按壓以下穴位：\n• 風池穴：位於後頸部兩側髮際凹陷處，有助於放鬆頸部肌肉與緩解頭脹。\n• 合谷穴：位於手背虎口處，能疏通頭面部與上肢氣血。\n\n若痠痛持續未改善，建議由專業中醫師評估是否需搭配針灸或傷科理筋治療。',
-    img: ''
   }
 ];
 
-// 4. Google 試算表 JSON 讀取與同步引擎
+// 4. 強化版 Google 試算表讀取與同步引擎（自動相容各種標題列格式）
 async function fetchSheetTab(sheetName) {
-  const url = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
+  const url = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(sheetName)}&_t=${Date.now()}`;
   const res = await fetch(url);
   const text = await res.text();
-  // 剝除 Google Visualization API 外層包裝，取得純 JSON
-  const json = JSON.parse(text.substring(47).slice(0, -2));
+  // 精準擷取 setResponse(...) 內的純 JSON 物件
+  const startIdx = text.indexOf('{');
+  const endIdx = text.lastIndexOf('}');
+  const json = JSON.parse(text.substring(startIdx, endIdx + 1));
+
   const cols = json.table.cols.map(c => (c.label || '').trim());
-  return json.table.rows.map(row => {
+  const rows = json.table.rows || [];
+
+  return rows.map(row => {
     const obj = {};
-    row.c.forEach((cell, idx) => {
+    (row.c || []).forEach((cell, idx) => {
       const key = cols[idx] || `col_${idx}`;
       obj[key] = cell ? (cell.f || cell.v || '').toString().trim() : '';
     });
@@ -111,16 +99,22 @@ async function syncAllFromGoogleSheets(onCompleteCallback) {
       fetchSheetTab('Schedule').catch(() => [])
     ]);
 
-    // 同步衛教文章（最新發布的排在最前面）
+    // 同步衛教文章
     if (artRows.length > 0) {
-      const validArts = artRows.filter(r => r['標題']).map(r => ({
-        date: r['日期'] || new Date().toISOString().slice(0, 10),
-        category: r['分類'] || '節氣養生',
-        title: r['標題'],
-        summary: r['摘要'] || (r['內文'] ? r['內文'].slice(0, 60) + '...' : ''),
-        content: r['內文'] || '',
-        img: r['圖片網址'] || ''
-      }));
+      const validArts = artRows
+        .filter(r => (r['標題'] || r['col_2']) && (r['標題'] || r['col_2']) !== '標題')
+        .map(r => {
+          const title = r['標題'] || r['col_2'] || '';
+          const content = r['內文'] || r['col_4'] || '';
+          return {
+            date: r['日期'] || r['col_0'] || new Date().toISOString().slice(0, 10),
+            category: r['分類'] || r['col_1'] || '節氣養生',
+            title: title,
+            summary: r['摘要'] || r['col_3'] || (content ? content.slice(0, 60) + '...' : ''),
+            content: content,
+            img: r['圖片網址'] || r['col_5'] || ''
+          };
+        });
       if (validArts.length > 0) ARTICLES_DATA = validArts.reverse();
     }
 
@@ -128,17 +122,20 @@ async function syncAllFromGoogleSheets(onCompleteCallback) {
     if (docRows.length > 0) {
       const nanziDocs = [];
       const dachangDocs = [];
-      docRows.filter(r => r['姓名']).forEach(r => {
-        const docObj = {
-          name: r['姓名'],
-          title: r['職稱'] || '醫師',
-          edu: r['學經歷'] || '安成中醫診所主治醫師',
-          specialty: r['主治專長'] || '',
-          img: r['照片網址'] || ''
-        };
-        if (r['院區'] === '大昌院') dachangDocs.push(docObj);
-        else nanziDocs.push(docObj);
-      });
+      docRows
+        .filter(r => (r['姓名'] || r['col_1']) && (r['姓名'] || r['col_1']) !== '姓名')
+        .forEach(r => {
+          const branch = r['院區'] || r['col_0'] || '楠梓院';
+          const docObj = {
+            name: r['姓名'] || r['col_1'] || '',
+            title: r['職稱'] || r['col_2'] || '醫師',
+            edu: r['學經歷'] || r['col_3'] || '安成中醫診所主治醫師',
+            specialty: r['主治專長'] || r['col_4'] || '',
+            img: r['照片網址'] || r['col_5'] || ''
+          };
+          if (branch === '大昌院') dachangDocs.push(docObj);
+          else nanziDocs.push(docObj);
+        });
       if (nanziDocs.length > 0) DOCTORS_DATA.nanzi = nanziDocs;
       if (dachangDocs.length > 0) DOCTORS_DATA.dachang = dachangDocs;
     }
@@ -147,26 +144,29 @@ async function syncAllFromGoogleSheets(onCompleteCallback) {
     if (schRows.length > 0) {
       const nanziSch = [];
       const dachangSch = [];
-      schRows.filter(r => r['時段']).forEach(r => {
-        const rawPeriod = r['時段'];
-        const schObj = {
-          period: rawPeriod.replace(' ', '\n'),
-          shortPeriod: rawPeriod,
-          mon: r['週一'] || '休診',
-          tue: r['週二'] || '休診',
-          wed: r['週三'] || '休診',
-          thu: r['週四'] || '休診',
-          fri: r['週五'] || '休診',
-          sat: r['週六'] || '休診'
-        };
-        if (r['院區'] === '大昌院') dachangSch.push(schObj);
-        else nanziSch.push(schObj);
-      });
+      schRows
+        .filter(r => (r['時段'] || r['col_1']) && (r['時段'] || r['col_1']) !== '時段')
+        .forEach(r => {
+          const branch = r['院區'] || r['col_0'] || '楠梓院';
+          const rawPeriod = r['時段'] || r['col_1'] || '';
+          const schObj = {
+            period: rawPeriod.replace(' ', '\n'),
+            shortPeriod: rawPeriod,
+            mon: r['週一'] || r['col_2'] || '休診',
+            tue: r['週二'] || r['col_3'] || '休診',
+            wed: r['週三'] || r['col_4'] || '休診',
+            thu: r['週四'] || r['col_5'] || '休診',
+            fri: r['週五'] || r['col_6'] || '休診',
+            sat: r['週六'] || r['col_7'] || '休診'
+          };
+          if (branch === '大昌院') dachangSch.push(schObj);
+          else nanziSch.push(schObj);
+        });
       if (nanziSch.length > 0) SCHEDULE_DATA.nanzi = nanziSch;
       if (dachangSch.length > 0) SCHEDULE_DATA.dachang = dachangSch;
     }
   } catch (err) {
-    console.warn('Google 試算表讀取失敗，已自動切換為內建預設資料：', err);
+    console.warn('Google 試算表讀取異常：', err);
   }
 
   if (onCompleteCallback) onCompleteCallback();
