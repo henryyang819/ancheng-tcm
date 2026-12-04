@@ -1,11 +1,12 @@
 // =========================================================
 // 安成中醫診所 - 全站共用資料與 Google 試算表即時同步引擎 (js/data.js)
+// （已內建 XSS 資安防護過濾與安全網址檢核）
 // =========================================================
 
-// 1. Google 試算表 ID（已填入你的試算表 ID）
+// 1. Google 試算表 ID
 const GOOGLE_SHEET_ID = "16C4w3UN7UQUVilz0F5wDN8DklHAlzxuA7iXsRQc5aJ0";
 
-// 2. 雙院區基本資料
+// 2. 雙院區基本資料（並列稱呼「楠梓院」、「大昌院」）
 const BRANCH_META = {
   nanzi: {
     name: '楠梓院',
@@ -25,7 +26,7 @@ const BRANCH_META = {
   }
 };
 
-// 3. 預設資料（離線備援）
+// 3. 預設資料（作為離線備援與初始展示）
 let DOCTORS_DATA = {
   nanzi: [
     { name: '呂安成', title: '院長', specialty: '內科體質調理、自律神經失調、針傷科疼痛治療', edu: '安成中醫診所楠梓院院長', img: 'images/doc-nanzi-01.jpg' },
@@ -63,12 +64,33 @@ let ARTICLES_DATA = [
   }
 ];
 
-// 4. 強化版 Google 試算表讀取與同步引擎（自動相容各種標題列格式）
+// 4. 資安過濾工具（防止 XSS 跨站腳本注入與非法圖片協議）
+function sanitizeText(str) {
+  if (!str) return '';
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function sanitizeImageUrl(url) {
+  if (!url) return '';
+  const trimmed = url.trim();
+  // 僅允許相對路徑（如 images/xxx.jpg）或標準 http/https 網址，阻擋 javascript: 惡意協議
+  if (/^(https?:\/\/|images\/|[a-zA-Z0-9_\-./]+\.(jpg|jpeg|png|webp|gif))$/i.test(trimmed)) {
+    return trimmed.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  return '';
+}
+
+// 5. 強化版 Google 試算表讀取與同步引擎
 async function fetchSheetTab(sheetName) {
   const url = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(sheetName)}&_t=${Date.now()}`;
   const res = await fetch(url);
   const text = await res.text();
-  // 精準擷取 setResponse(...) 內的純 JSON 物件
+
   const startIdx = text.indexOf('{');
   const endIdx = text.lastIndexOf('}');
   const json = JSON.parse(text.substring(startIdx, endIdx + 1));
@@ -80,7 +102,13 @@ async function fetchSheetTab(sheetName) {
     const obj = {};
     (row.c || []).forEach((cell, idx) => {
       const key = cols[idx] || `col_${idx}`;
-      obj[key] = cell ? (cell.f || cell.v || '').toString().trim() : '';
+      const rawVal = cell ? (cell.f || cell.v || '').toString().trim() : '';
+      // 若為圖片網址欄位，保留原始字串供 sanitizeImageUrl 驗證；其餘文字欄位全面進行 XSS 轉義
+      if (key === '圖片網址' || key === '照片網址') {
+        obj[key] = rawVal;
+      } else {
+        obj[key] = sanitizeText(rawVal);
+      }
     });
     return obj;
   });
@@ -106,13 +134,14 @@ async function syncAllFromGoogleSheets(onCompleteCallback) {
         .map(r => {
           const title = r['標題'] || r['col_2'] || '';
           const content = r['內文'] || r['col_4'] || '';
+          const rawImg = r['圖片網址'] || r['col_5'] || '';
           return {
             date: r['日期'] || r['col_0'] || new Date().toISOString().slice(0, 10),
             category: r['分類'] || r['col_1'] || '節氣養生',
             title: title,
             summary: r['摘要'] || r['col_3'] || (content ? content.slice(0, 60) + '...' : ''),
             content: content,
-            img: r['圖片網址'] || r['col_5'] || ''
+            img: sanitizeImageUrl(rawImg)
           };
         });
       if (validArts.length > 0) ARTICLES_DATA = validArts.reverse();
@@ -126,12 +155,13 @@ async function syncAllFromGoogleSheets(onCompleteCallback) {
         .filter(r => (r['姓名'] || r['col_1']) && (r['姓名'] || r['col_1']) !== '姓名')
         .forEach(r => {
           const branch = r['院區'] || r['col_0'] || '楠梓院';
+          const rawImg = r['照片網址'] || r['col_5'] || '';
           const docObj = {
             name: r['姓名'] || r['col_1'] || '',
             title: r['職稱'] || r['col_2'] || '醫師',
             edu: r['學經歷'] || r['col_3'] || '安成中醫診所主治醫師',
             specialty: r['主治專長'] || r['col_4'] || '',
-            img: r['照片網址'] || r['col_5'] || ''
+            img: sanitizeImageUrl(rawImg)
           };
           if (branch === '大昌院') dachangDocs.push(docObj);
           else nanziDocs.push(docObj);
@@ -172,7 +202,7 @@ async function syncAllFromGoogleSheets(onCompleteCallback) {
   if (onCompleteCallback) onCompleteCallback();
 }
 
-// 5. Tailwind 主題色設定
+// 6. Tailwind 主題色設定
 window.tailwind = window.tailwind || {};
 window.tailwind.config = {
   theme: {
@@ -197,7 +227,7 @@ window.tailwind.config = {
   }
 };
 
-// 6. 全站共用導覽列、頁尾與手機版底部快捷列
+// 7. 全站共用導覽列、頁尾與手機版底部快捷列
 function renderLayout(activePage) {
   document.body.classList.add('pb-16', 'md:pb-0');
 
