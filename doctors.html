@@ -29,10 +29,10 @@
       <!-- 院區切換鈕（手機版滿版均分，方便單手點擊） -->
       <div class="grid grid-cols-2 sm:inline-flex p-1.5 rounded-full bg-white border border-brand-wood/20 shadow-sm w-full sm:w-auto">
         <button onclick="switchBranch('nanzi')" id="btn-nanzi" class="px-5 py-2.5 rounded-full text-sm font-bold transition bg-brand-wood text-white text-center">
-          楠梓院（4位）
+          楠梓院
         </button>
         <button onclick="switchBranch('dachang')" id="btn-dachang" class="px-5 py-2.5 rounded-full text-sm font-bold transition text-brand-muted hover:text-brand-ink text-center">
-          大昌院（2位）
+          大昌院
         </button>
       </div>
     </div>
@@ -43,7 +43,6 @@
     <h2 class="font-serif text-xl sm:text-2xl font-bold text-brand-ink mb-6 sm:mb-8">
       <span id="doc-branch-label" class="text-brand-wood">楠梓院</span> 醫師團隊
     </h2>
-    <!-- 手機版：橫向圖片+文字卡片更省高度；平板/電腦版：直式專業形象卡 -->
     <div id="doctors-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
   </section>
 
@@ -97,6 +96,9 @@
       const active = 'px-5 py-2.5 rounded-full text-sm font-bold transition bg-brand-wood text-white shadow-sm text-center';
       const inactive = 'px-5 py-2.5 rounded-full text-sm font-bold transition text-brand-muted hover:text-brand-ink text-center';
 
+      nanziBtn.textContent = `楠梓院（${(DOCTORS_DATA.nanzi || []).length}位）`;
+      dachangBtn.textContent = `大昌院（${(DOCTORS_DATA.dachang || []).length}位）`;
+
       if (branch === 'nanzi') {
         nanziBtn.className = active;
         dachangBtn.className = inactive;
@@ -110,7 +112,7 @@
       document.getElementById('sch-branch-label').textContent = meta.name;
       document.getElementById('sch-branch-info').textContent = `${meta.address} ｜ 專線：${meta.phone}`;
 
-      // 1. 渲染醫師卡片（手機版為左圖右文橫向排法，電腦版為上圖下文直式排法）
+      // 1. 渲染醫師卡片
       const list = DOCTORS_DATA[branch] || [];
       document.getElementById('doctors-grid').innerHTML = list.map(doc => `
         <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden card-hover flex flex-row sm:flex-col">
@@ -153,7 +155,7 @@
         </tr>
       `).join('');
 
-      // 3. 渲染手機版每日卡片（自動標示「今日」）
+      // 3. 渲染手機版每日卡片（自動標示「今日看診」）
       const days = [
         { key: 'mon', label: '週一', dayNum: 1 },
         { key: 'tue', label: '週二', dayNum: 2 },
@@ -190,6 +192,9 @@
     }
 
     switchBranch(currentBranch);
+    syncAllFromGoogleSheets(() => {
+      switchBranch(currentBranch);
+    });
   </script>
 </body>
 </html>

@@ -18,11 +18,11 @@
   <header id="site-header" class="sticky top-0 z-40 bg-brand-bg/95 backdrop-blur border-b border-brand-sand"></header>
 
   <!-- 標題與篩選列 -->
-  <section class="bg-brand-sand/60 py-12 border-b border-brand-sand">
+  <section class="bg-brand-sand/60 py-10 sm:py-12 border-b border-brand-sand">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
       <div>
         <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Health Knowledge</span>
-        <h1 class="font-serif text-3xl font-bold mt-2 text-brand-ink">安成中醫衛教專欄</h1>
+        <h1 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">安成中醫衛教專欄</h1>
         <p class="text-sm text-brand-muted mt-1">由安成中醫醫師團隊撰寫的日常體質調養與節氣保健知識</p>
       </div>
 
@@ -41,7 +41,7 @@
   </section>
 
   <!-- 文章網格列表 -->
-  <section class="py-14 max-w-6xl mx-auto px-4 sm:px-6">
+  <section class="py-12 sm:py-14 max-w-6xl mx-auto px-4 sm:px-6">
     <div id="articles-grid" class="grid md:grid-cols-3 gap-6"></div>
   </section>
 
@@ -54,7 +54,7 @@
       </div>
       <div class="p-6 sm:p-8 overflow-y-auto space-y-4">
         <div id="modal-date" class="text-xs text-brand-muted"></div>
-        <h3 id="modal-title" class="font-serif text-2xl font-bold text-brand-ink"></h3>
+        <h3 id="modal-title" class="font-serif text-xl sm:text-2xl font-bold text-brand-ink"></h3>
         <img id="modal-img" src="" alt="" class="w-full h-56 object-cover rounded-xl hidden">
         <div id="modal-content" class="text-brand-ink/90 text-base leading-relaxed whitespace-pre-line pt-2"></div>
       </div>
@@ -128,12 +128,13 @@
     }
 
     renderList();
-
-    // 若從首頁點擊文章連過來 (?article=0)，自動打開該篇文章
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.has('article')) {
-      openModal(parseInt(urlParams.get('article'), 10));
-    }
+    syncAllFromGoogleSheets(() => {
+      renderList();
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.has('article')) {
+        openModal(parseInt(urlParams.get('article'), 10));
+      }
+    });
   </script>
 </body>
 </html>

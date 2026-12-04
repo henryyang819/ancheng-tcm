@@ -136,23 +136,30 @@
 
   <script>
     renderLayout('home');
-    // 首頁顯示最新 3 篇文章並連結至 articles.html
-    const homeGrid = document.getElementById('home-articles-grid');
-    homeGrid.innerHTML = ARTICLES_DATA.slice(0, 3).map((art, idx) => `
-      <a href="articles.html?article=${idx}" class="bg-white rounded-2xl border border-brand-sand overflow-hidden card-hover flex flex-col">
-        <div class="aspect-video bg-brand-sand/60 flex items-center justify-center">
-          ${art.img ? `<img src="${art.img}" class="w-full h-full object-cover">` : `<span class="text-brand-wood/40 font-serif text-sm tracking-widest">安成中醫・衛教專欄</span>`}
-        </div>
-        <div class="p-6 flex-1 flex flex-col">
-          <div class="flex items-center justify-between text-xs mb-3">
-            <span class="px-2.5 py-0.5 rounded-full bg-brand-sage/15 text-brand-sage font-bold">${art.category}</span>
-            <span class="text-brand-muted">${art.date}</span>
+
+    function renderHomeArticles() {
+      const homeGrid = document.getElementById('home-articles-grid');
+      homeGrid.innerHTML = ARTICLES_DATA.slice(0, 3).map((art, idx) => `
+        <a href="articles.html?article=${idx}" class="bg-white rounded-2xl border border-brand-sand overflow-hidden card-hover flex flex-col">
+          <div class="aspect-video bg-brand-sand/60 flex items-center justify-center">
+            ${art.img ? `<img src="${art.img}" class="w-full h-full object-cover">` : `<span class="text-brand-wood/40 font-serif text-sm tracking-widest">安成中醫・衛教專欄</span>`}
           </div>
-          <h3 class="font-serif text-lg font-bold text-brand-ink mb-2 line-clamp-2">${art.title}</h3>
-          <p class="text-sm text-brand-muted line-clamp-2 flex-1">${art.summary}</p>
-        </div>
-      </a>
-    `).join('');
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex items-center justify-between text-xs mb-3">
+              <span class="px-2.5 py-0.5 rounded-full bg-brand-sage/15 text-brand-sage font-bold">${art.category}</span>
+              <span class="text-brand-muted">${art.date}</span>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-brand-ink mb-2 line-clamp-2">${art.title}</h3>
+            <p class="text-sm text-brand-muted line-clamp-2 flex-1">${art.summary}</p>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    renderHomeArticles();
+    syncAllFromGoogleSheets(() => {
+      renderHomeArticles();
+    });
   </script>
 </body>
 </html>

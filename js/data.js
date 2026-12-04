@@ -1,10 +1,10 @@
 // =========================================================
-// 安成中醫診所 - 全站共用資料與導覽元件 (js/data.js)
-// 已針對手機版單手操作、一鍵撥號與清晰字級最佳化
+// 安成中醫診所 - 全站共用資料與 Google 試算表即時同步引擎 (js/data.js)
 // =========================================================
 
-// 1. Google 試算表串接設定（未來建好試算表填入 ID 即可自動同步全站）
-const GOOGLE_SHEET_ID = "";
+// 1. 【請在此填入你的 Google 試算表 ID】
+// 留空時會自動顯示下方預設資料；填入後網頁會自動抓取試算表最新內容
+const GOOGLE_SHEET_ID = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRJ7H6ChrhRcGiu_fVIgj2jtDsD_yPXCkQTs0mHQiFJGZsejY5uX4KLR6VIInnGyrn7k89KpBJRXC8v/pubhtml";
 
 // 2. 雙院區基本資料（並列稱呼「楠梓院」、「大昌院」）
 const BRANCH_META = {
@@ -26,7 +26,7 @@ const BRANCH_META = {
   }
 };
 
-// 3. 醫師陣容資料
+// 3. 預設資料（作為離線備援與初始展示）
 let DOCTORS_DATA = {
   nanzi: [
     { name: '呂安成', title: '院長', specialty: '內科體質調理、自律神經失調、針傷科疼痛治療', edu: '安成中醫診所楠梓院院長', img: 'images/doc-nanzi-01.jpg' },
@@ -40,7 +40,6 @@ let DOCTORS_DATA = {
   ]
 };
 
-// 4. 每週門診時間表
 let SCHEDULE_DATA = {
   nanzi: [
     { period: '早診\n09:00-12:00', shortPeriod: '早診 (09:00-12:00)', mon: '呂安成院長', tue: '陳爾庭醫師', wed: '呂安成院長\n陳映涵醫師', thu: '劉元員醫師', fri: '呂安成院長', sat: '呂安成院長\n劉元員醫師' },
@@ -54,7 +53,6 @@ let SCHEDULE_DATA = {
   ]
 };
 
-// 5. 衛教文章資料
 let ARTICLES_DATA = [
   {
     date: '2026-12-01',
@@ -82,7 +80,99 @@ let ARTICLES_DATA = [
   }
 ];
 
-// 6. Tailwind 主題色設定
+// 4. Google 試算表 JSON 讀取與同步引擎
+async function fetchSheetTab(sheetName) {
+  const url = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
+  const res = await fetch(url);
+  const text = await res.text();
+  // 剝除 Google Visualization API 外層包裝，取得純 JSON
+  const json = JSON.parse(text.substring(47).slice(0, -2));
+  const cols = json.table.cols.map(c => (c.label || '').trim());
+  return json.table.rows.map(row => {
+    const obj = {};
+    row.c.forEach((cell, idx) => {
+      const key = cols[idx] || `col_${idx}`;
+      obj[key] = cell ? (cell.f || cell.v || '').toString().trim() : '';
+    });
+    return obj;
+  });
+}
+
+async function syncAllFromGoogleSheets(onCompleteCallback) {
+  if (!GOOGLE_SHEET_ID) {
+    if (onCompleteCallback) onCompleteCallback();
+    return;
+  }
+
+  try {
+    const [artRows, docRows, schRows] = await Promise.all([
+      fetchSheetTab('Articles').catch(() => []),
+      fetchSheetTab('Doctors').catch(() => []),
+      fetchSheetTab('Schedule').catch(() => [])
+    ]);
+
+    // 同步衛教文章（最新發布的排在最前面）
+    if (artRows.length > 0) {
+      const validArts = artRows.filter(r => r['標題']).map(r => ({
+        date: r['日期'] || new Date().toISOString().slice(0, 10),
+        category: r['分類'] || '節氣養生',
+        title: r['標題'],
+        summary: r['摘要'] || (r['內文'] ? r['內文'].slice(0, 60) + '...' : ''),
+        content: r['內文'] || '',
+        img: r['圖片網址'] || ''
+      }));
+      if (validArts.length > 0) ARTICLES_DATA = validArts.reverse();
+    }
+
+    // 同步雙院區醫師陣容
+    if (docRows.length > 0) {
+      const nanziDocs = [];
+      const dachangDocs = [];
+      docRows.filter(r => r['姓名']).forEach(r => {
+        const docObj = {
+          name: r['姓名'],
+          title: r['職稱'] || '醫師',
+          edu: r['學經歷'] || '安成中醫診所主治醫師',
+          specialty: r['主治專長'] || '',
+          img: r['照片網址'] || ''
+        };
+        if (r['院區'] === '大昌院') dachangDocs.push(docObj);
+        else nanziDocs.push(docObj);
+      });
+      if (nanziDocs.length > 0) DOCTORS_DATA.nanzi = nanziDocs;
+      if (dachangDocs.length > 0) DOCTORS_DATA.dachang = dachangDocs;
+    }
+
+    // 同步雙院區門診表
+    if (schRows.length > 0) {
+      const nanziSch = [];
+      const dachangSch = [];
+      schRows.filter(r => r['時段']).forEach(r => {
+        const rawPeriod = r['時段'];
+        const schObj = {
+          period: rawPeriod.replace(' ', '\n'),
+          shortPeriod: rawPeriod,
+          mon: r['週一'] || '休診',
+          tue: r['週二'] || '休診',
+          wed: r['週三'] || '休診',
+          thu: r['週四'] || '休診',
+          fri: r['週五'] || '休診',
+          sat: r['週六'] || '休診'
+        };
+        if (r['院區'] === '大昌院') dachangSch.push(schObj);
+        else nanziSch.push(schObj);
+      });
+      if (nanziSch.length > 0) SCHEDULE_DATA.nanzi = nanziSch;
+      if (dachangSch.length > 0) SCHEDULE_DATA.dachang = dachangSch;
+    }
+  } catch (err) {
+    console.warn('Google 試算表讀取失敗，已自動切換為內建預設資料：', err);
+  }
+
+  if (onCompleteCallback) onCompleteCallback();
+}
+
+// 5. Tailwind 主題色設定
 window.tailwind = window.tailwind || {};
 window.tailwind.config = {
   theme: {
@@ -107,9 +197,8 @@ window.tailwind.config = {
   }
 };
 
-// 7. 自動渲染全站共用導覽列、頁尾與「手機版底部快捷列」
+// 6. 全站共用導覽列、頁尾與手機版底部快捷列
 function renderLayout(activePage) {
-  // 確保手機版底部有留白，避免內容被底部快捷列遮擋
   document.body.classList.add('pb-16', 'md:pb-0');
 
   const navItems = [
@@ -133,7 +222,6 @@ function renderLayout(activePage) {
           </div>
         </a>
 
-        <!-- 電腦版導覽 -->
         <nav class="hidden md:flex items-center gap-8 text-[15px] font-medium">
           ${navItems.map(item => `
             <a href="${item.href}" class="${activePage === item.id ? 'text-brand-wood font-bold border-b-2 border-brand-wood pb-1' : 'text-brand-ink hover:text-brand-wood transition'}">
@@ -145,7 +233,6 @@ function renderLayout(activePage) {
           </a>
         </nav>
 
-        <!-- 手機版漢堡選單按鈕 -->
         <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" aria-label="開啟選單" class="md:hidden p-2.5 rounded-xl text-brand-wood bg-white border border-brand-sand shadow-sm active:scale-95 transition">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
@@ -153,7 +240,6 @@ function renderLayout(activePage) {
         </button>
       </div>
 
-      <!-- 手機版下拉選單 -->
       <div id="mobile-menu" class="hidden md:hidden bg-brand-bg border-b border-brand-sand px-4 py-4 space-y-2 shadow-lg">
         ${navItems.map(item => `
           <a href="${item.href}" class="block py-3 px-4 rounded-xl text-base ${activePage === item.id ? 'bg-brand-wood text-white font-bold' : 'text-brand-ink hover:bg-brand-sand/60 font-medium'}">
@@ -202,7 +288,6 @@ function renderLayout(activePage) {
         </div>
       </div>
 
-      <!-- 手機版專屬底部常駐快捷列（電腦版自動隱藏） -->
       <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur border-t border-brand-sand shadow-[0_-4px_16px_rgba(46,41,37,0.08)] grid grid-cols-3 divide-x divide-brand-sand">
         <a href="tel:073551550" class="flex flex-col items-center justify-center py-2.5 text-brand-wood active:bg-brand-sand/40">
           <span class="text-[11px] font-bold">撥打楠梓院</span>
