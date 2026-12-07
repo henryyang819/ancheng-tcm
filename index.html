@@ -18,9 +18,9 @@
   <header id="site-header" class="sticky top-0 z-40 bg-brand-bg/95 backdrop-blur border-b border-brand-sand"></header>
 
   <!-- 主視覺 Banner -->
-  <section class="bg-gradient-to-br from-[#F3ECE1] via-[#FAF7F2] to-[#E8DEC8] py-16 sm:py-24 border-b border-brand-sand">
+  <section class="bg-gradient-to-br from-[#F3ECE1] via-[#FAF7F2] to-[#E8DEC8] py-12 sm:py-24 border-b border-brand-sand">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-10 items-center">
-      <div class="md:col-span-7 space-y-6">
+      <div class="md:col-span-7 space-y-5 sm:space-y-6">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-brand-wood/20 text-brand-wood text-xs font-medium tracking-widest">
           <span>專業 Vocational</span><span>・</span><span>謙和 Modesty</span><span>・</span><span>尊重 Respect</span>
         </div>
@@ -30,7 +30,8 @@
         <p class="text-brand-muted text-base sm:text-lg leading-relaxed max-w-xl">
           秉持傳統漢方底蘊與現代精準診療，安成中醫以溫潤細膩的問診空間，陪伴您與家人從日常體質調理找回身心平衡。
         </p>
-        <div class="flex flex-wrap gap-4 pt-2">
+        <!-- 手機版隱藏此兩顆按鈕（因底部已有快捷列），電腦版（md 以上）維持顯示 -->
+        <div class="hidden md:flex flex-wrap gap-4 pt-2">
           <button type="button" onclick="openScheduleModal('nanzi')" class="px-7 py-3.5 rounded-full bg-brand-wood text-white font-medium hover:bg-brand-woodLight transition shadow-md">
             查看門診時間表
           </button>
@@ -40,8 +41,8 @@
         </div>
       </div>
 
-      <!-- 雙院區快速卡片（簡潔不擁擠，點擊直達該院區預約資訊） -->
-      <div class="md:col-span-5 space-y-4">
+      <!-- 雙院區快速卡片：手機版隱藏，電腦版（md 以上）維持顯示 -->
+      <div class="hidden md:block md:col-span-5 space-y-4">
         <a href="contact.html#nanzi" class="block bg-white/95 p-6 rounded-2xl border border-brand-sand shadow-sm card-hover">
           <div class="flex items-center justify-between mb-2">
             <span class="px-3 py-1 rounded-md bg-brand-wood/10 text-brand-wood text-xs font-bold">楠梓院</span>
@@ -64,23 +65,23 @@
   </section>
 
   <!-- 三大核心理念 -->
-  <section class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="text-center max-w-2xl mx-auto mb-12">
+  <section class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
       <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Our Philosophy</span>
       <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">安成中醫的三大核心價值</h2>
     </div>
     <div class="grid md:grid-cols-3 gap-6">
-      <div class="bg-white p-8 rounded-2xl border border-brand-sand card-hover">
+      <div class="bg-white p-7 sm:p-8 rounded-2xl border border-brand-sand card-hover">
         <div class="w-12 h-12 rounded-xl bg-brand-sand flex items-center justify-center text-brand-wood font-serif font-bold text-xl mb-5">專</div>
         <h3 class="font-serif text-xl font-bold text-brand-ink">專業 Vocational</h3>
         <p class="text-brand-muted text-sm leading-relaxed mt-3">結合中醫四診辨證與現代醫學觀點，針對不同年齡層與體質差異，擬定個人化調理方案。</p>
       </div>
-      <div class="bg-white p-8 rounded-2xl border border-brand-sand card-hover">
+      <div class="bg-white p-7 sm:p-8 rounded-2xl border border-brand-sand card-hover">
         <div class="w-12 h-12 rounded-xl bg-brand-sand flex items-center justify-center text-brand-wood font-serif font-bold text-xl mb-5">謙</div>
         <h3 class="font-serif text-xl font-bold text-brand-ink">謙和 Modesty</h3>
         <p class="text-brand-muted text-sm leading-relaxed mt-3">親切傾聽每一位病患的身體不適與生活作息，用淺顯易懂的說明取代艱澀醫學術語。</p>
       </div>
-      <div class="bg-white p-8 rounded-2xl border border-brand-sand card-hover">
+      <div class="bg-white p-7 sm:p-8 rounded-2xl border border-brand-sand card-hover">
         <div class="w-12 h-12 rounded-xl bg-brand-sand flex items-center justify-center text-brand-wood font-serif font-bold text-xl mb-5">尊</div>
         <h3 class="font-serif text-xl font-bold text-brand-ink">尊重 Respect</h3>
         <p class="text-brand-muted text-sm leading-relaxed mt-3">重視診間隱私與就診舒適度，尊重每位患者的身體感受與治療步調，建立長久信賴。</p>
@@ -89,9 +90,9 @@
   </section>
 
   <!-- 全方位診療項目 -->
-  <section class="py-16 sm:py-20 bg-brand-sand/50 border-y border-brand-sand">
+  <section class="py-14 sm:py-20 bg-brand-sand/50 border-y border-brand-sand">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
         <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Medical Services</span>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">全方位中醫診療項目</h2>
       </div>
@@ -121,8 +122,8 @@
   </section>
 
   <!-- 最新衛教精選 -->
-  <section class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="flex items-end justify-between mb-10">
+  <section class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex items-end justify-between mb-8 sm:mb-10">
       <div>
         <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Health Column</span>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">最新中醫衛教專欄</h2>
