@@ -512,11 +512,11 @@ function renderLayout(activePage) {
         </div>
       </div>
 
-      <!-- 手機版底部固定快捷列：精簡為兩大互補核心功能 -->
-      <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur border-t border-brand-sand shadow-[0_-4px_16px_rgba(46,41,37,0.08)] grid grid-cols-2 divide-x divide-brand-sand">
-        <a href="contact.html" class="flex flex-col items-center justify-center py-2.5 text-brand-wood active:bg-brand-sand/40">
+      <!-- 手機版底部固定快捷列：採用網站主色系雙色（鼠尾草綠＋木質深棕），顯眼且與整體美學完全協調 -->
+      <div class="fixed bottom-0 inset-x-0 z-40 md:hidden shadow-[0_-4px_16px_rgba(46,41,37,0.12)] grid grid-cols-2 divide-x divide-white/20">
+        <a href="contact.html" class="flex flex-col items-center justify-center py-2.5 bg-brand-sage text-white active:opacity-90">
           <span class="text-xs font-bold">院區與交通</span>
-          <span class="text-[10px] text-brand-muted">地址 / 地圖導航</span>
+          <span class="text-[10px] text-white/85">地址 / 地圖導航</span>
         </a>
         <button type="button" onclick="openScheduleModal('nanzi')" class="flex flex-col items-center justify-center py-2.5 bg-brand-wood text-white active:opacity-90">
           <span class="text-xs font-bold">門診表與預約</span>
