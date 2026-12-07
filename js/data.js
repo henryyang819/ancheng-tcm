@@ -1,6 +1,6 @@
 // =========================================================
 // 安成中醫診所 - 全站共用資料與 Google 試算表即時同步引擎 (js/data.js)
-// （內建 XSS 資安防護、固定置頂院區資訊列＋正方形 LINE 預約方塊、全站門診表浮動視窗）
+// （內建 XSS 資安防護、固定置頂院區資訊列＋正方形 LINE 預約方塊、全站門診表與 LINE 選擇視窗）
 // =========================================================
 
 // 1. Google 試算表 ID
@@ -231,6 +231,34 @@ window.tailwind.config = {
   }
 };
 
+// 共用元件：左兩列（院別＋電話 / 地址）＋ 右正方形 LINE 預約方塊
+function buildBranchCompactCardHtml(branchKey) {
+  const meta = BRANCH_META[branchKey];
+  const squareLineBoxHtml = meta.lineUrl
+    ? `<a href="${meta.lineUrl}" target="_blank" rel="noopener noreferrer" class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-[#06C755] hover:opacity-90 text-white flex flex-col items-center justify-center shrink-0 shadow-sm active:scale-95 transition">
+         <span class="text-xs sm:text-sm font-bold leading-tight tracking-wide">LINE</span>
+         <span class="text-[11px] sm:text-xs font-bold leading-tight mt-0.5">預約</span>
+       </a>`
+    : `<div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-brand-sand/80 text-brand-muted flex flex-col items-center justify-center shrink-0 border border-brand-sand">
+         <span class="text-[11px] font-bold leading-tight">LINE</span>
+         <span class="text-[10px] leading-tight mt-0.5">籌備中</span>
+       </div>`;
+
+  return `
+    <div class="bg-white px-3.5 py-2.5 rounded-xl border border-brand-sand flex items-center justify-between gap-3">
+      <div class="min-w-0 space-y-1">
+        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs sm:text-sm">
+          <span class="font-bold text-brand-ink">${meta.name}</span>
+          <span class="text-brand-sand">|</span>
+          <a href="${meta.phoneHref}" class="font-bold text-brand-wood underline">${meta.phone}</a>
+        </div>
+        <div class="text-xs text-brand-muted truncate">${meta.address}</div>
+      </div>
+      ${squareLineBoxHtml}
+    </div>
+  `;
+}
+
 // 7. 全站通用「門診時間表浮動視窗（Modal）」引擎
 let CURRENT_MODAL_BRANCH = 'nanzi';
 
@@ -298,7 +326,6 @@ function ensureScheduleModalExists() {
 
 function renderScheduleModalContent(branch) {
   CURRENT_MODAL_BRANCH = branch;
-  const meta = BRANCH_META[branch];
   const rows = SCHEDULE_DATA[branch] || [];
 
   const nanziTab = document.getElementById('modal-tab-nanzi');
@@ -315,31 +342,7 @@ function renderScheduleModalContent(branch) {
     nanziTab.className = inactiveTabClass;
   }
 
-  // 右側正方形 LINE 預約方塊（不顯示 @ID，僅兩行精簡文字）
-  const squareLineBoxHtml = meta.lineUrl
-    ? `<a href="${meta.lineUrl}" target="_blank" rel="noopener noreferrer" class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-[#06C755] hover:opacity-90 text-white flex flex-col items-center justify-center shrink-0 shadow-sm active:scale-95 transition">
-         <span class="text-xs sm:text-sm font-bold leading-tight tracking-wide">LINE</span>
-         <span class="text-[11px] sm:text-xs font-bold leading-tight mt-0.5">預約</span>
-       </a>`
-    : `<div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-brand-sand/80 text-brand-muted flex flex-col items-center justify-center shrink-0 border border-brand-sand">
-         <span class="text-[11px] font-bold leading-tight">LINE</span>
-         <span class="text-[10px] leading-tight mt-0.5">籌備中</span>
-       </div>`;
-
-  // 左側兩列（第一列：院別＋電話；第二列：住址）＋ 右側正方形 LINE 方塊
-  document.getElementById('modal-sch-meta').innerHTML = `
-    <div class="bg-white px-3.5 py-2.5 rounded-xl border border-brand-sand flex items-center justify-between gap-3">
-      <div class="min-w-0 space-y-1">
-        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs sm:text-sm">
-          <span class="font-bold text-brand-ink">${meta.name}</span>
-          <span class="text-brand-sand">|</span>
-          <a href="${meta.phoneHref}" class="font-bold text-brand-wood underline">${meta.phone}</a>
-        </div>
-        <div class="text-xs text-brand-muted truncate">${meta.address}</div>
-      </div>
-      ${squareLineBoxHtml}
-    </div>
-  `;
+  document.getElementById('modal-sch-meta').innerHTML = buildBranchCompactCardHtml(branch);
 
   document.getElementById('modal-sch-tbody').innerHTML = rows.map(r => `
     <tr class="hover:bg-brand-bg/60 transition">
@@ -407,7 +410,7 @@ function closeScheduleModal() {
   document.body.style.overflow = '';
 }
 
-// 8. 全站通用「雙院區 LINE 預約選擇浮動視窗（Modal）」
+// 8. 全站通用「雙院區 LINE 預約選擇浮動視窗（Modal）」（同步採用左兩列＋右正方形方塊設計）
 function openLineModal() {
   let modal = document.getElementById('global-line-modal');
   if (!modal) {
@@ -420,33 +423,6 @@ function openLineModal() {
     document.body.appendChild(modal);
   }
 
-  const branches = [
-    { key: 'nanzi', badgeClass: 'bg-brand-wood text-white' },
-    { key: 'dachang', badgeClass: 'bg-brand-sage text-white' }
-  ];
-
-  const cardsHtml = branches.map(b => {
-    const meta = BRANCH_META[b.key];
-    const lineAction = meta.lineUrl
-      ? `<a href="${meta.lineUrl}" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-[#06C755] hover:opacity-90 text-white text-center text-sm font-bold transition shadow-sm">
-           前往${meta.name} LINE
-         </a>`
-      : `<div class="w-full py-2.5 rounded-xl bg-brand-sand/70 text-brand-muted text-center text-xs font-medium">
-           ${meta.name} LINE 官方帳號籌備中
-         </div>`;
-
-    return `
-      <div class="bg-white p-4 rounded-xl border border-brand-sand space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="px-2.5 py-0.5 rounded-md text-xs font-bold ${b.badgeClass}">${meta.name}</span>
-          <a href="${meta.phoneHref}" class="text-xs font-bold text-brand-wood underline">電話：${meta.phone}</a>
-        </div>
-        <p class="text-xs text-brand-muted">${meta.address}</p>
-        ${lineAction}
-      </div>
-    `;
-  }).join('');
-
   modal.innerHTML = `
     <div class="bg-[#FAF7F2] max-w-md w-full rounded-2xl overflow-hidden shadow-2xl border border-brand-sand">
       <div class="px-5 py-3.5 bg-white border-b border-brand-sand flex items-center justify-between">
@@ -456,7 +432,8 @@ function openLineModal() {
         </button>
       </div>
       <div class="p-4 space-y-3">
-        ${cardsHtml}
+        ${buildBranchCompactCardHtml('nanzi')}
+        ${buildBranchCompactCardHtml('dachang')}
       </div>
     </div>
   `;
