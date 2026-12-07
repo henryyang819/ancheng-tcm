@@ -18,7 +18,7 @@
   <header id="site-header" class="sticky top-0 z-40 bg-brand-bg/95 backdrop-blur border-b border-brand-sand"></header>
 
   <!-- 減重專區主視覺 -->
-  <section class="bg-gradient-to-br from-[#EFE8DC] via-[#FAF7F2] to-[#E5ECE4] py-14 sm:py-20 border-b border-brand-sand">
+  <section class="bg-gradient-to-br from-[#EFE8DC] via-[#FAF7F2] to-[#E5ECE4] py-12 sm:py-20 border-b border-brand-sand">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-8 items-center">
       <div class="md:col-span-7 space-y-5">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-brand-sage/30 text-brand-sage text-xs font-bold tracking-widest">
@@ -30,7 +30,8 @@
         <p class="text-brand-muted text-base sm:text-lg leading-relaxed">
           不靠極端節食、不傷脾胃氣血。安成中醫由專業醫師四診辨證，針對水腫型、氣虛代謝慢、壓力過食與產後體態等不同體質，量身打造安心且不易復胖的體重管理計畫。
         </p>
-        <div class="flex flex-wrap gap-3.5 pt-2">
+        <!-- 手機版隱藏此兩顆按鈕（因底部已有快捷列），電腦版（md 以上）維持顯示 -->
+        <div class="hidden md:flex flex-wrap gap-3.5 pt-2">
           <a href="#weight-booking" class="px-7 py-3.5 rounded-full bg-brand-wood text-white font-medium hover:bg-brand-woodLight transition shadow-md">
             立即預約減重門診
           </a>
@@ -133,7 +134,7 @@
     </div>
   </section>
 
-  <!-- 雙院區減重門診立即預約區（統一三按鈕邏輯） -->
+  <!-- 雙院區減重門診立即預約區（與「院區與交通」卡片版面與三按鈕邏輯完全一致） -->
   <section id="weight-booking" class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
     <div class="text-center max-w-2xl mx-auto mb-10">
       <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Appointment</span>
@@ -141,7 +142,7 @@
       <p class="text-sm text-brand-muted mt-1">楠梓院與大昌院皆提供專業體重管理門診服務</p>
     </div>
 
-    <div id="weight-branch-cards" class="grid md:grid-cols-2 gap-6"></div>
+    <div id="weight-branch-cards" class="grid md:grid-cols-2 gap-8"></div>
   </section>
 
   <footer id="site-footer"></footer>
@@ -166,21 +167,28 @@
            </span>`;
 
       return `
-        <div class="bg-white rounded-2xl border border-brand-sand p-6 sm:p-8 shadow-sm space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="font-serif text-xl font-bold text-brand-ink">安成中醫診所｜${meta.name}</h3>
-            <span class="px-3 py-1 rounded-full text-xs font-bold ${b.badgeClass}">${meta.name}</span>
-          </div>
-          <p class="text-sm text-brand-muted">地址：${meta.address}</p>
-          <p class="text-sm text-brand-muted">電話：<a href="${meta.phoneHref}" class="font-bold text-brand-wood underline">${meta.phone}</a></p>
-          <div class="pt-2 grid grid-cols-3 gap-2.5">
-            ${lineAction}
-            <button type="button" onclick="openScheduleModal('${b.key}')" class="py-3 px-4 rounded-xl ${b.scheduleBtnClass} text-center text-xs sm:text-sm font-bold transition shadow-sm">
-              ${meta.name}門診表
-            </button>
-            <a href="${meta.mapUrl}" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl border border-brand-wood/30 text-brand-wood hover:bg-brand-sand/50 text-center text-xs sm:text-sm font-medium transition">
-              交通與地圖
-            </a>
+        <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm flex flex-col">
+          <div class="p-6 sm:p-8 space-y-4 flex-1">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full ${b.badgeClass} text-xs font-bold">${meta.name}</span>
+              <a href="doctors.html?branch=${b.key}" class="text-xs font-bold text-brand-wood hover:underline">查看醫師陣容 →</a>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-brand-ink">安成中醫診所｜${meta.name}</h3>
+            <div class="space-y-2 text-sm text-brand-muted">
+              <p><strong class="text-brand-ink">診所地址：</strong>${meta.address}</p>
+              <p><strong class="text-brand-ink">預約電話：</strong><a href="${meta.phoneHref}" class="text-brand-wood font-bold text-base underline">${meta.phone}</a></p>
+              <p><strong class="text-brand-ink">門診時段：</strong>週一至週六 早／午／晚診（週日休診）</p>
+            </div>
+
+            <div class="pt-3 grid grid-cols-3 gap-2.5">
+              ${lineAction}
+              <button type="button" onclick="openScheduleModal('${b.key}')" class="py-3 px-4 rounded-xl ${b.scheduleBtnClass} text-center text-xs sm:text-sm font-bold transition shadow-sm">
+                ${meta.name}門診表
+              </button>
+              <a href="${meta.mapUrl}" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl border border-brand-wood/30 text-brand-wood hover:bg-brand-sand/50 text-center text-xs sm:text-sm font-medium transition">
+                交通與地圖
+              </a>
+            </div>
           </div>
         </div>
       `;
