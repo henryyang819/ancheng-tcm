@@ -31,30 +31,30 @@
           秉持傳統漢方底蘊與現代精準診療，安成中醫以溫潤細膩的問診空間，陪伴您與家人從日常體質調理找回身心平衡。
         </p>
         <div class="flex flex-wrap gap-4 pt-2">
-          <a href="doctors.html" class="px-7 py-3.5 rounded-full bg-brand-wood text-white font-medium hover:bg-brand-woodLight transition shadow-md">
-            查看醫師與門診表
-          </a>
+          <button type="button" onclick="openScheduleModal('nanzi')" class="px-7 py-3.5 rounded-full bg-brand-wood text-white font-medium hover:bg-brand-woodLight transition shadow-md">
+            查看門診時間表
+          </button>
           <a href="contact.html" class="px-7 py-3.5 rounded-full bg-white text-brand-wood border border-brand-wood/30 font-medium hover:bg-brand-sand/50 transition">
             院區交通與掛號
           </a>
         </div>
       </div>
 
-      <!-- 雙院區快速卡片 -->
+      <!-- 雙院區快速卡片（簡潔不擁擠，點擊直達該院區預約資訊） -->
       <div class="md:col-span-5 space-y-4">
-        <a href="doctors.html?branch=nanzi" class="block bg-white/95 p-6 rounded-2xl border border-brand-sand shadow-sm card-hover">
+        <a href="contact.html#nanzi" class="block bg-white/95 p-6 rounded-2xl border border-brand-sand shadow-sm card-hover">
           <div class="flex items-center justify-between mb-2">
             <span class="px-3 py-1 rounded-md bg-brand-wood/10 text-brand-wood text-xs font-bold">楠梓院</span>
-            <span class="text-brand-wood font-bold text-sm">07-3551550 →</span>
+            <span class="text-brand-wood font-bold text-sm">立即預約 →</span>
           </div>
           <p class="text-sm text-brand-muted">高雄市楠梓區清豐二路320號</p>
           <p class="text-xs text-brand-muted mt-1">醫師：呂安成 院長、陳爾庭、陳映涵、劉元員</p>
         </a>
 
-        <a href="doctors.html?branch=dachang" class="block bg-white/95 p-6 rounded-2xl border border-brand-sand shadow-sm card-hover">
+        <a href="contact.html#dachang" class="block bg-white/95 p-6 rounded-2xl border border-brand-sand shadow-sm card-hover">
           <div class="flex items-center justify-between mb-2">
             <span class="px-3 py-1 rounded-md bg-brand-sage/15 text-brand-sage text-xs font-bold">大昌院</span>
-            <span class="text-brand-sage font-bold text-sm">07-3955101 →</span>
+            <span class="text-brand-sage font-bold text-sm">立即預約 →</span>
           </div>
           <p class="text-sm text-brand-muted">高雄市三民區大昌二路101號</p>
           <p class="text-xs text-brand-muted mt-1">醫師：蔡沛均 院長、陳韻涵</p>
@@ -111,11 +111,11 @@
           <h3 class="font-serif text-lg font-bold mb-2">針灸傷科復健</h3>
           <p class="text-brand-muted text-sm leading-relaxed">肩頸僵硬、腰背痠痛、坐骨神經痛、運動傷害扭挫傷、五十肩及肌筋膜疼痛舒緩。</p>
         </div>
-        <div class="bg-white p-6 rounded-2xl border border-brand-sand card-hover">
-          <div class="text-brand-sage font-bold text-xs mb-2">04 / WELLNESS & CARE</div>
-          <h3 class="font-serif text-lg font-bold mb-2">特別門診與節氣保健</h3>
-          <p class="text-brand-muted text-sm leading-relaxed">健康體重管理、美顏針灸、三伏貼與三九貼穴位敷貼、客製化漢方茶飲與水藥調理。</p>
-        </div>
+        <a href="weight-loss.html" class="block bg-white p-6 rounded-2xl border border-brand-sand card-hover">
+          <div class="text-brand-sage font-bold text-xs mb-2">04 / WEIGHT MANAGEMENT</div>
+          <h3 class="font-serif text-lg font-bold mb-2 text-brand-wood">健康減重與節氣保健 →</h3>
+          <p class="text-brand-muted text-sm leading-relaxed">個人化體質減重、穴位埋線雕塑、三伏貼與三九貼穴位敷貼、客製化漢方茶飲調理。</p>
+        </a>
       </div>
     </div>
   </section>

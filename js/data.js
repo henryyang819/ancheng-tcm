@@ -1,6 +1,6 @@
 // =========================================================
 // 安成中醫診所 - 全站共用資料與 Google 試算表即時同步引擎 (js/data.js)
-// （已內建 XSS 資安防護過濾、減重專區導覽與雙院區 LINE 預約）
+// （內建 XSS 資安防護、全站門診時間表浮動視窗、雙院區統一按鈕邏輯）
 // =========================================================
 
 // 1. Google 試算表 ID
@@ -67,6 +67,8 @@ let ARTICLES_DATA = [
     img: ''
   }
 ];
+
+let IS_SHEETS_SYNCED = false;
 
 // 4. 資安過濾工具（防止 XSS 跨站腳本注入與非法圖片協議）
 function sanitizeText(str) {
@@ -194,6 +196,8 @@ async function syncAllFromGoogleSheets(onCompleteCallback) {
       if (nanziSch.length > 0) SCHEDULE_DATA.nanzi = nanziSch;
       if (dachangSch.length > 0) SCHEDULE_DATA.dachang = dachangSch;
     }
+
+    IS_SHEETS_SYNCED = true;
   } catch (err) {
     console.warn('Google 試算表讀取異常：', err);
   }
@@ -227,7 +231,190 @@ window.tailwind.config = {
   }
 };
 
-// 7. 全站共用導覽列、頁尾與手機版底部快捷列
+// 7. 全站通用「門診時間表浮動視窗（Modal）」引擎（點擊門診表不跳走原網頁）
+let CURRENT_MODAL_BRANCH = 'nanzi';
+
+function ensureScheduleModalExists() {
+  if (document.getElementById('global-schedule-modal')) return;
+
+  const modalWrapper = document.createElement('div');
+  modalWrapper.id = 'global-schedule-modal';
+  modalWrapper.className = 'fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5';
+  modalWrapper.onclick = function (e) {
+    if (e.target === modalWrapper) closeScheduleModal();
+  };
+
+  modalWrapper.innerHTML = `
+    <div class="bg-[#FAF7F2] max-w-4xl w-full max-h-[88vh] rounded-2xl overflow-hidden flex flex-col shadow-2xl border border-brand-sand">
+      <!-- 彈窗頂部標題與關閉鈕 -->
+      <div class="px-5 sm:px-6 py-4 bg-white border-b border-brand-sand flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2 sm:gap-3">
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">安成中醫門診時間表</h3>
+          <div class="inline-flex p-1 rounded-full bg-brand-sand/70 border border-brand-sand">
+            <button type="button" id="modal-tab-nanzi" onclick="renderScheduleModalContent('nanzi')" class="px-3.5 py-1 rounded-full text-xs font-bold transition bg-brand-wood text-white">
+              楠梓院
+            </button>
+            <button type="button" id="modal-tab-dachang" onclick="renderScheduleModalContent('dachang')" class="px-3.5 py-1 rounded-full text-xs font-bold transition text-brand-muted hover:text-brand-ink">
+              大昌院
+            </button>
+          </div>
+        </div>
+        <button type="button" onclick="closeScheduleModal()" aria-label="關閉視窗" class="w-9 h-9 rounded-full bg-brand-sand/60 hover:bg-brand-sand text-brand-ink flex items-center justify-center text-xl leading-none transition">
+          &times;
+        </button>
+      </div>
+
+      <!-- 彈窗內容區（可捲動） -->
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
+        <div id="modal-sch-meta" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white px-4 py-3 rounded-xl border border-brand-sand text-xs sm:text-sm"></div>
+
+        <!-- 電腦版完整表格 -->
+        <div class="hidden md:block bg-white rounded-xl border border-brand-sand overflow-hidden shadow-sm">
+          <table class="w-full text-center border-collapse">
+            <thead>
+              <tr class="bg-brand-wood text-white text-xs sm:text-sm">
+                <th class="py-3.5 px-2 font-medium w-32">門診時段</th>
+                <th class="py-3.5 px-2 font-medium">週一</th>
+                <th class="py-3.5 px-2 font-medium">週二</th>
+                <th class="py-3.5 px-2 font-medium">週三</th>
+                <th class="py-3.5 px-2 font-medium">週四</th>
+                <th class="py-3.5 px-2 font-medium">週五</th>
+                <th class="py-3.5 px-2 font-medium">週六</th>
+              </tr>
+            </thead>
+            <tbody id="modal-sch-tbody" class="divide-y divide-brand-sand text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+
+        <!-- 手機版每日卡片（免橫向滑動） -->
+        <div id="modal-sch-mobile" class="md:hidden space-y-2.5"></div>
+
+        <p class="text-[11px] text-brand-muted leading-relaxed">※ 週日全天休診。實際看診醫師若遇國定假日或臨時調診，請以診所公告或 LINE / 電話洽詢為準。</p>
+      </div>
+
+      <!-- 彈窗底部快捷操作列 -->
+      <div id="modal-sch-footer" class="px-5 sm:px-6 py-3.5 bg-white border-t border-brand-sand flex flex-wrap items-center justify-between gap-2.5 shrink-0"></div>
+    </div>
+  `;
+
+  document.body.appendChild(modalWrapper);
+}
+
+function renderScheduleModalContent(branch) {
+  CURRENT_MODAL_BRANCH = branch;
+  const meta = BRANCH_META[branch];
+  const rows = SCHEDULE_DATA[branch] || [];
+
+  const nanziTab = document.getElementById('modal-tab-nanzi');
+  const dachangTab = document.getElementById('modal-tab-dachang');
+  const activeTabClass = 'px-3.5 py-1 rounded-full text-xs font-bold transition bg-brand-wood text-white shadow-sm';
+  const activeDachangClass = 'px-3.5 py-1 rounded-full text-xs font-bold transition bg-brand-sage text-white shadow-sm';
+  const inactiveTabClass = 'px-3.5 py-1 rounded-full text-xs font-bold transition text-brand-muted hover:text-brand-ink';
+
+  if (branch === 'nanzi') {
+    nanziTab.className = activeTabClass;
+    dachangTab.className = inactiveTabClass;
+  } else {
+    dachangTab.className = activeDachangClass;
+    nanziTab.className = inactiveTabClass;
+  }
+
+  document.getElementById('modal-sch-meta').innerHTML = `
+    <div>
+      <span class="font-bold text-brand-ink">${meta.name}</span>
+      <span class="text-brand-muted ml-2">${meta.address}</span>
+    </div>
+    <div>
+      <span class="text-brand-muted">預約專線：</span>
+      <a href="${meta.phoneHref}" class="font-bold text-brand-wood underline">${meta.phone}</a>
+    </div>
+  `;
+
+  // 電腦版表格
+  document.getElementById('modal-sch-tbody').innerHTML = rows.map(r => `
+    <tr class="hover:bg-brand-bg/60 transition">
+      <td class="py-3.5 px-2 font-bold text-brand-wood bg-brand-bg/40 whitespace-pre-line">${r.period}</td>
+      <td class="py-3.5 px-2 whitespace-pre-line ${r.mon === '休診' ? 'text-brand-muted/50' : 'font-medium'}">${r.mon}</td>
+      <td class="py-3.5 px-2 whitespace-pre-line ${r.tue === '休診' ? 'text-brand-muted/50' : 'font-medium'}">${r.tue}</td>
+      <td class="py-3.5 px-2 whitespace-pre-line ${r.wed === '休診' ? 'text-brand-muted/50' : 'font-medium'}">${r.wed}</td>
+      <td class="py-3.5 px-2 whitespace-pre-line ${r.thu === '休診' ? 'text-brand-muted/50' : 'font-medium'}">${r.thu}</td>
+      <td class="py-3.5 px-2 whitespace-pre-line ${r.fri === '休診' ? 'text-brand-muted/50' : 'font-medium'}">${r.fri}</td>
+      <td class="py-3.5 px-2 whitespace-pre-line ${r.sat === '休診' ? 'text-brand-muted/50' : 'font-medium'}">${r.sat}</td>
+    </tr>
+  `).join('');
+
+  // 手機版每日卡片
+  const days = [
+    { key: 'mon', label: '週一', dayNum: 1 },
+    { key: 'tue', label: '週二', dayNum: 2 },
+    { key: 'wed', label: '週三', dayNum: 3 },
+    { key: 'thu', label: '週四', dayNum: 4 },
+    { key: 'fri', label: '週五', dayNum: 5 },
+    { key: 'sat', label: '週六', dayNum: 6 }
+  ];
+  const todayNum = new Date().getDay();
+
+  document.getElementById('modal-sch-mobile').innerHTML = days.map(d => {
+    const isToday = d.dayNum === todayNum;
+    return `
+      <div class="bg-white rounded-xl border ${isToday ? 'border-brand-wood ring-1 ring-brand-wood/30' : 'border-brand-sand'} p-3.5">
+        <div class="flex items-center justify-between pb-2 mb-2 border-b border-brand-sand">
+          <span class="font-serif font-bold text-sm text-brand-wood">${d.label}門診</span>
+          ${isToday ? '<span class="px-2 py-0.5 rounded-full bg-brand-wood text-white text-[10px] font-bold">今日看診</span>' : ''}
+        </div>
+        <div class="space-y-1.5 text-xs">
+          ${rows.map(r => {
+            const val = r[d.key].replace(/\n/g, '、');
+            const isClosed = val === '休診';
+            return `
+              <div class="flex items-start justify-between gap-3">
+                <span class="text-brand-muted shrink-0">${r.shortPeriod}</span>
+                <span class="text-right ${isClosed ? 'text-brand-muted/50' : 'font-bold text-brand-ink'}">${val}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // 彈窗底部快捷按鈕（LINE預約 / 醫師專長介紹 / 關閉）
+  const lineAction = meta.lineUrl
+    ? `<a href="${meta.lineUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-[#06C755] hover:opacity-90 text-white text-xs font-bold transition">LINE 預約 (${meta.lineId})</a>`
+    : `<a href="${meta.phoneHref}" class="px-4 py-2 rounded-lg bg-brand-sage hover:opacity-90 text-white text-xs font-bold transition">電話預約 (${meta.phone})</a>`;
+
+  document.getElementById('modal-sch-footer').innerHTML = `
+    <div class="flex flex-wrap items-center gap-2">
+      ${lineAction}
+      <a href="doctors.html?branch=${branch}" class="px-4 py-2 rounded-lg bg-brand-sand/70 hover:bg-brand-sand text-brand-ink text-xs font-medium transition">查看醫師團隊介紹 →</a>
+    </div>
+    <button type="button" onclick="closeScheduleModal()" class="px-4 py-2 rounded-lg border border-brand-sand text-brand-muted hover:text-brand-ink text-xs font-medium transition">
+      關閉視窗
+    </button>
+  `;
+}
+
+function openScheduleModal(branch = 'nanzi') {
+  ensureScheduleModalExists();
+  renderScheduleModalContent(branch);
+  document.getElementById('global-schedule-modal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+
+  // 若尚未從 Google 試算表同步過，開啟時順便在背景抓取最新班表並即時更新彈窗
+  if (!IS_SHEETS_SYNCED && GOOGLE_SHEET_ID) {
+    syncAllFromGoogleSheets(() => {
+      renderScheduleModalContent(CURRENT_MODAL_BRANCH);
+    });
+  }
+}
+
+function closeScheduleModal() {
+  const modal = document.getElementById('global-schedule-modal');
+  if (modal) modal.classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+// 8. 全站共用導覽列、頁尾與手機版底部快捷列
 function renderLayout(activePage) {
   document.body.classList.add('pb-16', 'md:pb-0');
 
@@ -285,7 +472,8 @@ function renderLayout(activePage) {
   if (footerEl) {
     const nanziLineBtn = BRANCH_META.nanzi.lineUrl
       ? `<a href="${BRANCH_META.nanzi.lineUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg bg-[#06C755] hover:opacity-90 text-xs font-bold text-white transition">LINE 預約</a>`
-      : '';
+      : `<span class="px-4 py-2.5 rounded-lg bg-white/5 text-xs text-[#9E958C] border border-white/10">LINE 籌備中</span>`;
+
     const dachangLineBtn = BRANCH_META.dachang.lineUrl
       ? `<a href="${BRANCH_META.dachang.lineUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg bg-[#06C755] hover:opacity-90 text-xs font-bold text-white transition">LINE 預約</a>`
       : `<span class="px-4 py-2.5 rounded-lg bg-white/5 text-xs text-[#9E958C] border border-white/10">LINE 籌備中</span>`;
@@ -302,7 +490,7 @@ function renderLayout(activePage) {
             <p class="text-sm text-[#C7BEB5]">電話：<a href="tel:073551550" class="text-white underline">07-3551550</a></p>
             <div class="pt-2 flex flex-wrap gap-2.5">
               ${nanziLineBtn}
-              <a href="doctors.html?branch=nanzi" class="px-4 py-2.5 rounded-lg bg-brand-wood hover:bg-brand-woodLight text-xs text-white transition">楠梓院門診表</a>
+              <button type="button" onclick="openScheduleModal('nanzi')" class="px-4 py-2.5 rounded-lg bg-brand-wood hover:bg-brand-woodLight text-xs text-white transition">楠梓院門診表</button>
               <a href="contact.html#nanzi" class="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white transition">交通與地圖</a>
             </div>
           </div>
@@ -316,7 +504,7 @@ function renderLayout(activePage) {
             <p class="text-sm text-[#C7BEB5]">電話：<a href="tel:073955101" class="text-white underline">07-3955101</a></p>
             <div class="pt-2 flex flex-wrap gap-2.5">
               ${dachangLineBtn}
-              <a href="doctors.html?branch=dachang" class="px-4 py-2.5 rounded-lg bg-brand-sage hover:opacity-90 text-xs text-white transition">大昌院門診表</a>
+              <button type="button" onclick="openScheduleModal('dachang')" class="px-4 py-2.5 rounded-lg bg-brand-sage hover:opacity-90 text-xs text-white transition">大昌院門診表</button>
               <a href="contact.html#dachang" class="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white transition">交通與地圖</a>
             </div>
           </div>
@@ -328,19 +516,20 @@ function renderLayout(activePage) {
         </div>
       </div>
 
+      <!-- 手機版底部固定快捷列（門診表亦改為浮動視窗開啟） -->
       <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur border-t border-brand-sand shadow-[0_-4px_16px_rgba(46,41,37,0.08)] grid grid-cols-3 divide-x divide-brand-sand">
         <a href="https://line.me/R/ti/p/@yrn4525n" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center py-2.5 bg-[#06C755] text-white active:opacity-90">
           <span class="text-[11px] font-bold">楠梓院 LINE</span>
           <span class="text-[10px] text-white/90">線上預約</span>
         </a>
         <a href="contact.html" class="flex flex-col items-center justify-center py-2.5 text-brand-wood active:bg-brand-sand/40">
-          <span class="text-[11px] font-bold">雙院區電話</span>
-          <span class="text-[10px] text-brand-muted">楠梓 / 大昌</span>
+          <span class="text-[11px] font-bold">雙院區預約</span>
+          <span class="text-[10px] text-brand-muted">電話 / 地圖</span>
         </a>
-        <a href="doctors.html" class="flex flex-col items-center justify-center py-2.5 bg-brand-wood text-white active:opacity-90">
+        <button type="button" onclick="openScheduleModal('nanzi')" class="flex flex-col items-center justify-center py-2.5 bg-brand-wood text-white active:opacity-90">
           <span class="text-xs font-bold">門診時間表</span>
-          <span class="text-[10px] text-white/80">線上查詢</span>
-        </a>
+          <span class="text-[10px] text-white/80">即時查看</span>
+        </button>
       </div>
     `;
   }

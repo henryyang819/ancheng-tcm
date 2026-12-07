@@ -34,9 +34,9 @@
           <a href="#weight-booking" class="px-7 py-3.5 rounded-full bg-brand-wood text-white font-medium hover:bg-brand-woodLight transition shadow-md">
             立即預約減重門診
           </a>
-          <a href="doctors.html" class="px-7 py-3.5 rounded-full bg-white text-brand-wood border border-brand-wood/30 font-medium hover:bg-brand-sand/50 transition">
-            查詢門診時間
-          </a>
+          <button type="button" onclick="openScheduleModal('nanzi')" class="px-7 py-3.5 rounded-full bg-white text-brand-wood border border-brand-wood/30 font-medium hover:bg-brand-sand/50 transition">
+            查看門診時間表
+          </button>
         </div>
       </div>
 
@@ -133,7 +133,7 @@
     </div>
   </section>
 
-  <!-- 雙院區減重門診立即預約區 -->
+  <!-- 雙院區減重門診立即預約區（統一三按鈕邏輯） -->
   <section id="weight-booking" class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
     <div class="text-center max-w-2xl mx-auto mb-10">
       <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Appointment</span>
@@ -151,32 +151,35 @@
 
     const container = document.getElementById('weight-branch-cards');
     const branches = [
-      { key: 'nanzi', badgeClass: 'bg-brand-wood text-white', btnClass: 'bg-brand-wood hover:bg-brand-woodLight text-white' },
-      { key: 'dachang', badgeClass: 'bg-brand-sage text-white', btnClass: 'bg-brand-sage hover:opacity-90 text-white' }
+      { key: 'nanzi', badgeClass: 'bg-brand-wood text-white', scheduleBtnClass: 'bg-brand-wood hover:bg-brand-woodLight text-white' },
+      { key: 'dachang', badgeClass: 'bg-brand-sage text-white', scheduleBtnClass: 'bg-brand-sage hover:opacity-90 text-white' }
     ];
 
     container.innerHTML = branches.map(b => {
       const meta = BRANCH_META[b.key];
       const lineAction = meta.lineUrl
-        ? `<a href="${meta.lineUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-3 px-4 rounded-xl bg-[#06C755] hover:opacity-90 text-white text-sm font-bold transition shadow-sm">
-             LINE 線上預約 (${meta.lineId})
+        ? `<a href="${meta.lineUrl}" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-[#06C755] hover:opacity-90 text-white text-center text-xs sm:text-sm font-bold transition shadow-sm">
+             LINE 預約
            </a>`
-        : `<div class="flex-1 text-center py-3 px-4 rounded-xl bg-brand-sand/70 text-brand-muted text-sm font-medium">
-             大昌院 LINE 官方帳號籌備中
-           </div>`;
+        : `<span class="py-3 px-4 rounded-xl bg-brand-sand/60 text-brand-muted text-center text-xs sm:text-sm font-medium">
+             LINE 籌備中
+           </span>`;
 
       return `
         <div class="bg-white rounded-2xl border border-brand-sand p-6 sm:p-8 shadow-sm space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="font-serif text-xl font-bold text-brand-ink">安成中醫｜${meta.name}</h3>
+            <h3 class="font-serif text-xl font-bold text-brand-ink">安成中醫診所｜${meta.name}</h3>
             <span class="px-3 py-1 rounded-full text-xs font-bold ${b.badgeClass}">${meta.name}</span>
           </div>
           <p class="text-sm text-brand-muted">地址：${meta.address}</p>
-          <p class="text-sm text-brand-muted">預約專線：<a href="${meta.phoneHref}" class="font-bold text-brand-wood underline">${meta.phone}</a></p>
-          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+          <p class="text-sm text-brand-muted">電話：<a href="${meta.phoneHref}" class="font-bold text-brand-wood underline">${meta.phone}</a></p>
+          <div class="pt-2 grid grid-cols-3 gap-2.5">
             ${lineAction}
-            <a href="${meta.phoneHref}" class="py-3 px-5 rounded-xl ${b.btnClass} text-center text-sm font-bold transition">
-              撥打電話預約
+            <button type="button" onclick="openScheduleModal('${b.key}')" class="py-3 px-4 rounded-xl ${b.scheduleBtnClass} text-center text-xs sm:text-sm font-bold transition shadow-sm">
+              ${meta.name}門診表
+            </button>
+            <a href="${meta.mapUrl}" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl border border-brand-wood/30 text-brand-wood hover:bg-brand-sand/50 text-center text-xs sm:text-sm font-medium transition">
+              交通與地圖
             </a>
           </div>
         </div>
