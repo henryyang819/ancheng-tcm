@@ -1,6 +1,6 @@
 // =========================================================
 // 安成中醫診所 - 全站共用資料與 Google 試算表即時同步引擎 (js/data.js)
-// （內建 XSS 資安防護、固定置頂院區資訊列＋正方形 LINE 預約方塊、全站門診表浮動視窗）
+// （內建 XSS 資安防護、固定置頂院區資訊列＋響應式 LINE 預約方塊、全站門診表浮動視窗）
 // =========================================================
 
 // 1. Google 試算表 ID
@@ -231,21 +231,21 @@ window.tailwind.config = {
   }
 };
 
-// 共用元件：左兩列（院別＋電話 / 地址）＋ 右正方形 LINE 預約方塊
+// 共用元件：左兩列（院別＋電話 / 地址）＋ 右側 LINE 預約方塊（手機正方形、電腦加寬橫向膠囊方塊）
 function buildBranchCompactCardHtml(branchKey) {
   const meta = BRANCH_META[branchKey];
   const squareLineBoxHtml = meta.lineUrl
-    ? `<a href="${meta.lineUrl}" target="_blank" rel="noopener noreferrer" class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-[#06C755] hover:opacity-90 text-white flex flex-col items-center justify-center shrink-0 shadow-sm active:scale-95 transition">
+    ? `<a href="${meta.lineUrl}" target="_blank" rel="noopener noreferrer" class="w-14 h-14 sm:w-36 sm:h-12 rounded-xl bg-[#06C755] hover:opacity-90 text-white flex flex-col sm:flex-row items-center justify-center sm:gap-1.5 shrink-0 shadow-sm active:scale-95 transition">
          <span class="text-xs sm:text-sm font-bold leading-tight tracking-wide">LINE</span>
-         <span class="text-[11px] sm:text-xs font-bold leading-tight mt-0.5">預約</span>
+         <span class="text-[11px] sm:text-sm font-bold leading-tight mt-0.5 sm:mt-0">預約</span>
        </a>`
-    : `<div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-brand-sand/80 text-brand-muted flex flex-col items-center justify-center shrink-0 border border-brand-sand">
-         <span class="text-[11px] font-bold leading-tight">LINE</span>
-         <span class="text-[10px] leading-tight mt-0.5">籌備中</span>
+    : `<div class="w-14 h-14 sm:w-36 sm:h-12 rounded-xl bg-brand-sand/80 text-brand-muted flex flex-col sm:flex-row items-center justify-center sm:gap-1 shrink-0 border border-brand-sand">
+         <span class="text-[11px] sm:text-xs font-bold leading-tight">LINE</span>
+         <span class="text-[10px] sm:text-xs leading-tight mt-0.5 sm:mt-0">籌備中</span>
        </div>`;
 
   return `
-    <div class="bg-white px-3.5 py-2.5 rounded-xl border border-brand-sand flex items-center justify-between gap-3">
+    <div class="bg-white px-3.5 sm:px-4 py-2.5 rounded-xl border border-brand-sand flex items-center justify-between gap-3">
       <div class="min-w-0 space-y-1">
         <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs sm:text-sm">
           <span class="font-bold text-brand-ink">${meta.name}</span>
@@ -292,7 +292,7 @@ function ensureScheduleModalExists() {
         </button>
       </div>
 
-      <!-- 固定頂部區 2：院別＋電話＋住址（左兩列）與 正方形 LINE 預約方塊（右），捲動門診表時固定不動 -->
+      <!-- 固定頂部區 2：院別＋電話＋住址（左兩列）與 響應式 LINE 預約方塊（右），捲動門診表時固定不動 -->
       <div id="modal-sch-meta" class="px-3.5 sm:px-5 py-2.5 bg-brand-bg/95 border-b border-brand-sand shrink-0"></div>
 
       <!-- 僅下方的門診時段表單獨捲動 -->
@@ -512,7 +512,7 @@ function renderLayout(activePage) {
         </div>
       </div>
 
-      <!-- 手機版底部固定快捷列：採用網站主色系雙色（鼠尾草綠＋木質深棕），顯眼且與整體美學完全協調 -->
+      <!-- 手機版底部固定快捷列：採用網站主色系雙色（鼠尾草綠＋木質深棕） -->
       <div class="fixed bottom-0 inset-x-0 z-40 md:hidden shadow-[0_-4px_16px_rgba(46,41,37,0.12)] grid grid-cols-2 divide-x divide-white/20">
         <a href="contact.html" class="flex flex-col items-center justify-center py-2.5 bg-brand-sage text-white active:opacity-90">
           <span class="text-xs font-bold">院區與交通</span>
