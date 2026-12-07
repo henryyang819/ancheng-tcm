@@ -1,6 +1,6 @@
 // =========================================================
 // 安成中醫診所 - 全站共用資料與 Google 試算表即時同步引擎 (js/data.js)
-// （內建 XSS 資安防護、固定置頂院區資訊列＋正方形 LINE 預約方塊、全站門診表與 LINE 選擇視窗）
+// （內建 XSS 資安防護、固定置頂院區資訊列＋正方形 LINE 預約方塊、全站門診表浮動視窗）
 // =========================================================
 
 // 1. Google 試算表 ID
@@ -410,45 +410,7 @@ function closeScheduleModal() {
   document.body.style.overflow = '';
 }
 
-// 8. 全站通用「雙院區 LINE 預約選擇浮動視窗（Modal）」（同步採用左兩列＋右正方形方塊設計）
-function openLineModal() {
-  let modal = document.getElementById('global-line-modal');
-  if (!modal) {
-    modal = document.createElement('div');
-    modal.id = 'global-line-modal';
-    modal.className = 'fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4';
-    modal.onclick = function (e) {
-      if (e.target === modal) closeLineModal();
-    };
-    document.body.appendChild(modal);
-  }
-
-  modal.innerHTML = `
-    <div class="bg-[#FAF7F2] max-w-md w-full rounded-2xl overflow-hidden shadow-2xl border border-brand-sand">
-      <div class="px-5 py-3.5 bg-white border-b border-brand-sand flex items-center justify-between">
-        <h3 class="font-serif text-lg font-bold text-brand-ink">選擇 LINE 線上預約院區</h3>
-        <button type="button" onclick="closeLineModal()" aria-label="關閉視窗" class="w-8 h-8 rounded-full bg-brand-sand/80 hover:bg-brand-sand text-brand-ink flex items-center justify-center text-xl leading-none transition">
-          &times;
-        </button>
-      </div>
-      <div class="p-4 space-y-3">
-        ${buildBranchCompactCardHtml('nanzi')}
-        ${buildBranchCompactCardHtml('dachang')}
-      </div>
-    </div>
-  `;
-
-  modal.classList.remove('hidden');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeLineModal() {
-  const modal = document.getElementById('global-line-modal');
-  if (modal) modal.classList.add('hidden');
-  document.body.style.overflow = '';
-}
-
-// 9. 全站共用導覽列、頁尾與手機版底部快捷列
+// 8. 全站共用導覽列、頁尾與手機版底部快捷列
 function renderLayout(activePage) {
   document.body.classList.add('pb-16', 'md:pb-0');
 
@@ -550,18 +512,15 @@ function renderLayout(activePage) {
         </div>
       </div>
 
-      <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur border-t border-brand-sand shadow-[0_-4px_16px_rgba(46,41,37,0.08)] grid grid-cols-3 divide-x divide-brand-sand">
-        <button type="button" onclick="openLineModal()" class="flex flex-col items-center justify-center py-2.5 bg-[#06C755] text-white active:opacity-90">
-          <span class="text-[11px] font-bold">LINE 預約</span>
-          <span class="text-[10px] text-white/90">選擇院區</span>
-        </button>
+      <!-- 手機版底部固定快捷列：精簡為兩大互補核心功能 -->
+      <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur border-t border-brand-sand shadow-[0_-4px_16px_rgba(46,41,37,0.08)] grid grid-cols-2 divide-x divide-brand-sand">
         <a href="contact.html" class="flex flex-col items-center justify-center py-2.5 text-brand-wood active:bg-brand-sand/40">
-          <span class="text-[11px] font-bold">雙院區預約</span>
-          <span class="text-[10px] text-brand-muted">電話 / 地圖</span>
+          <span class="text-xs font-bold">院區與交通</span>
+          <span class="text-[10px] text-brand-muted">地址 / 地圖導航</span>
         </a>
         <button type="button" onclick="openScheduleModal('nanzi')" class="flex flex-col items-center justify-center py-2.5 bg-brand-wood text-white active:opacity-90">
-          <span class="text-xs font-bold">門診時間表</span>
-          <span class="text-[10px] text-white/80">即時查看</span>
+          <span class="text-xs font-bold">門診表與預約</span>
+          <span class="text-[10px] text-white/85">LINE / 電話掛號</span>
         </button>
       </div>
     `;
