@@ -1,18 +1,20 @@
 // =========================================================
 // 安成中醫診所 - 全站共用資料與 Google 試算表即時同步引擎 (js/data.js)
-// （已內建 XSS 資安防護過濾與安全網址檢核）
+// （已內建 XSS 資安防護過濾、減重專區導覽與雙院區 LINE 預約）
 // =========================================================
 
 // 1. Google 試算表 ID
 const GOOGLE_SHEET_ID = "16C4w3UN7UQUVilz0F5wDN8DklHAlzxuA7iXsRQc5aJ0";
 
-// 2. 雙院區基本資料（並列稱呼「楠梓院」、「大昌院」）
+// 2. 雙院區基本資料（未來大昌院 LINE 確定後，直接貼進 dachang 的 lineUrl 單引號內即可全站生效）
 const BRANCH_META = {
   nanzi: {
     name: '楠梓院',
     address: '高雄市楠梓區清豐二路320號',
     phone: '07-3551550',
     phoneHref: 'tel:073551550',
+    lineUrl: 'https://line.me/R/ti/p/@yrn4525n',
+    lineId: '@yrn4525n',
     mapUrl: 'https://maps.google.com/?q=高雄市楠梓區清豐二路320號',
     mapEmbed: 'https://maps.google.com/maps?q=高雄市楠梓區清豐二路320號&t=&z=16&ie=UTF8&iwloc=&output=embed'
   },
@@ -21,6 +23,8 @@ const BRANCH_META = {
     address: '高雄市三民區大昌二路101號',
     phone: '07-3955101',
     phoneHref: 'tel:073955101',
+    lineUrl: '',
+    lineId: '',
     mapUrl: 'https://maps.google.com/?q=高雄市三民區大昌二路101號',
     mapEmbed: 'https://maps.google.com/maps?q=高雄市三民區大昌二路101號&t=&z=16&ie=UTF8&iwloc=&output=embed'
   }
@@ -78,7 +82,6 @@ function sanitizeText(str) {
 function sanitizeImageUrl(url) {
   if (!url) return '';
   const trimmed = url.trim();
-  // 僅允許相對路徑（如 images/xxx.jpg）或標準 http/https 網址，阻擋 javascript: 惡意協議
   if (/^(https?:\/\/|images\/|[a-zA-Z0-9_\-./]+\.(jpg|jpeg|png|webp|gif))$/i.test(trimmed)) {
     return trimmed.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
@@ -103,7 +106,6 @@ async function fetchSheetTab(sheetName) {
     (row.c || []).forEach((cell, idx) => {
       const key = cols[idx] || `col_${idx}`;
       const rawVal = cell ? (cell.f || cell.v || '').toString().trim() : '';
-      // 若為圖片網址欄位，保留原始字串供 sanitizeImageUrl 驗證；其餘文字欄位全面進行 XSS 轉義
       if (key === '圖片網址' || key === '照片網址') {
         obj[key] = rawVal;
       } else {
@@ -127,7 +129,6 @@ async function syncAllFromGoogleSheets(onCompleteCallback) {
       fetchSheetTab('Schedule').catch(() => [])
     ]);
 
-    // 同步衛教文章
     if (artRows.length > 0) {
       const validArts = artRows
         .filter(r => (r['標題'] || r['col_2']) && (r['標題'] || r['col_2']) !== '標題')
@@ -147,7 +148,6 @@ async function syncAllFromGoogleSheets(onCompleteCallback) {
       if (validArts.length > 0) ARTICLES_DATA = validArts.reverse();
     }
 
-    // 同步雙院區醫師陣容
     if (docRows.length > 0) {
       const nanziDocs = [];
       const dachangDocs = [];
@@ -170,7 +170,6 @@ async function syncAllFromGoogleSheets(onCompleteCallback) {
       if (dachangDocs.length > 0) DOCTORS_DATA.dachang = dachangDocs;
     }
 
-    // 同步雙院區門診表
     if (schRows.length > 0) {
       const nanziSch = [];
       const dachangSch = [];
@@ -216,7 +215,8 @@ window.tailwind.config = {
           woodLight: '#9C7B5E',
           sage: '#6B7F6A',
           ink: '#2E2925',
-          muted: '#6E655F'
+          muted: '#6E655F',
+          line: '#06C755'
         }
       },
       fontFamily: {
@@ -234,6 +234,7 @@ function renderLayout(activePage) {
   const navItems = [
     { id: 'home', label: '首頁', href: 'index.html' },
     { id: 'doctors', label: '醫師與門診', href: 'doctors.html' },
+    { id: 'weight-loss', label: '減重專區', href: 'weight-loss.html' },
     { id: 'articles', label: '中醫衛教', href: 'articles.html' },
     { id: 'contact', label: '院區與預約', href: 'contact.html' }
   ];
@@ -252,7 +253,7 @@ function renderLayout(activePage) {
           </div>
         </a>
 
-        <nav class="hidden md:flex items-center gap-8 text-[15px] font-medium">
+        <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-[15px] font-medium">
           ${navItems.map(item => `
             <a href="${item.href}" class="${activePage === item.id ? 'text-brand-wood font-bold border-b-2 border-brand-wood pb-1' : 'text-brand-ink hover:text-brand-wood transition'}">
               ${item.label}
@@ -282,6 +283,13 @@ function renderLayout(activePage) {
 
   const footerEl = document.getElementById('site-footer');
   if (footerEl) {
+    const nanziLineBtn = BRANCH_META.nanzi.lineUrl
+      ? `<a href="${BRANCH_META.nanzi.lineUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg bg-[#06C755] hover:opacity-90 text-xs font-bold text-white transition">LINE 預約</a>`
+      : '';
+    const dachangLineBtn = BRANCH_META.dachang.lineUrl
+      ? `<a href="${BRANCH_META.dachang.lineUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg bg-[#06C755] hover:opacity-90 text-xs font-bold text-white transition">LINE 預約</a>`
+      : `<span class="px-4 py-2.5 rounded-lg bg-white/5 text-xs text-[#9E958C] border border-white/10">LINE 籌備中</span>`;
+
     footerEl.innerHTML = `
       <div class="bg-[#2E2925] text-[#EAE3D9] pt-12 sm:pt-14 pb-10">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-6 sm:gap-8 pb-10 border-b border-white/10">
@@ -292,9 +300,10 @@ function renderLayout(activePage) {
             </div>
             <p class="text-sm text-[#C7BEB5]">地址：高雄市楠梓區清豐二路320號</p>
             <p class="text-sm text-[#C7BEB5]">電話：<a href="tel:073551550" class="text-white underline">07-3551550</a></p>
-            <div class="pt-2 flex flex-wrap gap-3">
-              <a href="contact.html#nanzi" class="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white transition">交通與地圖</a>
+            <div class="pt-2 flex flex-wrap gap-2.5">
+              ${nanziLineBtn}
               <a href="doctors.html?branch=nanzi" class="px-4 py-2.5 rounded-lg bg-brand-wood hover:bg-brand-woodLight text-xs text-white transition">楠梓院門診表</a>
+              <a href="contact.html#nanzi" class="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white transition">交通與地圖</a>
             </div>
           </div>
 
@@ -305,9 +314,10 @@ function renderLayout(activePage) {
             </div>
             <p class="text-sm text-[#C7BEB5]">地址：高雄市三民區大昌二路101號</p>
             <p class="text-sm text-[#C7BEB5]">電話：<a href="tel:073955101" class="text-white underline">07-3955101</a></p>
-            <div class="pt-2 flex flex-wrap gap-3">
-              <a href="contact.html#dachang" class="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white transition">交通與地圖</a>
+            <div class="pt-2 flex flex-wrap gap-2.5">
+              ${dachangLineBtn}
               <a href="doctors.html?branch=dachang" class="px-4 py-2.5 rounded-lg bg-brand-sage hover:opacity-90 text-xs text-white transition">大昌院門診表</a>
+              <a href="contact.html#dachang" class="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white transition">交通與地圖</a>
             </div>
           </div>
         </div>
@@ -319,13 +329,13 @@ function renderLayout(activePage) {
       </div>
 
       <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur border-t border-brand-sand shadow-[0_-4px_16px_rgba(46,41,37,0.08)] grid grid-cols-3 divide-x divide-brand-sand">
-        <a href="tel:073551550" class="flex flex-col items-center justify-center py-2.5 text-brand-wood active:bg-brand-sand/40">
-          <span class="text-[11px] font-bold">撥打楠梓院</span>
-          <span class="text-[10px] text-brand-muted">07-3551550</span>
+        <a href="https://line.me/R/ti/p/@yrn4525n" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center py-2.5 bg-[#06C755] text-white active:opacity-90">
+          <span class="text-[11px] font-bold">楠梓院 LINE</span>
+          <span class="text-[10px] text-white/90">線上預約</span>
         </a>
-        <a href="tel:073955101" class="flex flex-col items-center justify-center py-2.5 text-brand-sage active:bg-brand-sand/40">
-          <span class="text-[11px] font-bold">撥打大昌院</span>
-          <span class="text-[10px] text-brand-muted">07-3955101</span>
+        <a href="contact.html" class="flex flex-col items-center justify-center py-2.5 text-brand-wood active:bg-brand-sand/40">
+          <span class="text-[11px] font-bold">雙院區電話</span>
+          <span class="text-[10px] text-brand-muted">楠梓 / 大昌</span>
         </a>
         <a href="doctors.html" class="flex flex-col items-center justify-center py-2.5 bg-brand-wood text-white active:opacity-90">
           <span class="text-xs font-bold">門診時間表</span>

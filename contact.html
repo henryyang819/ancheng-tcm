@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>院區交通與預約｜安成中醫診所</title>
+  <title>院區資訊與線上預約｜安成中醫診所</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="js/data.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
@@ -15,81 +15,28 @@
 
   <header id="site-header" class="sticky top-0 z-40 bg-brand-bg/95 backdrop-blur border-b border-brand-sand"></header>
 
-  <section class="bg-brand-sand/60 py-12 border-b border-brand-sand">
+  <!-- 頁面標題 -->
+  <section class="bg-brand-sand/60 py-10 sm:py-12 border-b border-brand-sand">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Locations & Appointment</span>
-      <h1 class="font-serif text-3xl font-bold mt-2 text-brand-ink">院區交通與預約資訊</h1>
-      <p class="text-sm text-brand-muted mt-1">提供電話預約與現場掛號服務，歡迎選擇鄰近院區就診</p>
+      <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Locations & Booking</span>
+      <h1 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">雙院區交通與掛號預約</h1>
+      <p class="text-sm text-brand-muted mt-1">歡迎透過 LINE 官方帳號或直接撥打各院區專線預約看診</p>
     </div>
   </section>
 
-  <!-- 雙院區並列詳細卡片與地圖 -->
-  <section class="py-14 max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-8">
-    
-    <!-- 楠梓院 -->
-    <div id="nanzi" class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm flex flex-col">
-      <div class="p-7 space-y-4 flex-1">
-        <div class="flex items-center justify-between">
-          <h2 class="font-serif text-2xl font-bold text-brand-ink">安成中醫診所｜楠梓院</h2>
-          <span class="px-3 py-1 rounded-full bg-brand-wood/10 text-brand-wood text-xs font-bold">楠梓院</span>
-        </div>
-        <div class="space-y-2 text-sm text-brand-muted">
-          <p><strong class="text-brand-ink">院區地址：</strong>高雄市楠梓區清豐二路320號</p>
-          <p><strong class="text-brand-ink">預約專線：</strong><a href="tel:073551550" class="text-brand-wood font-bold underline">07-3551550</a></p>
-          <p><strong class="text-brand-ink">門診時段：</strong>週一至週六 早診 09:00-12:00 / 午診 14:30-17:30 / 晚診 18:30-21:30（週六晚診及週日休診）</p>
-        </div>
-        <div class="pt-2 flex flex-wrap gap-3">
-          <a href="tel:073551550" class="px-5 py-2.5 rounded-full bg-brand-wood text-white text-sm font-medium hover:bg-brand-woodLight transition">
-            撥打楠梓院電話
-          </a>
-          <a href="doctors.html?branch=nanzi" class="px-5 py-2.5 rounded-full bg-brand-sand text-brand-wood text-sm font-medium hover:opacity-90 transition">
-            查看楠梓院班表
-          </a>
-        </div>
-      </div>
-      <div class="h-64 bg-brand-sand">
-        <iframe src="https://maps.google.com/maps?q=高雄市楠梓區清豐二路320號&t=&z=16&ie=UTF8&iwloc=&output=embed" 
-                class="w-full h-full border-0" loading="lazy"></iframe>
-      </div>
-    </div>
-
-    <!-- 大昌院 -->
-    <div id="dachang" class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm flex flex-col">
-      <div class="p-7 space-y-4 flex-1">
-        <div class="flex items-center justify-between">
-          <h2 class="font-serif text-2xl font-bold text-brand-ink">安成中醫診所｜大昌院</h2>
-          <span class="px-3 py-1 rounded-full bg-brand-sage/15 text-brand-sage text-xs font-bold">大昌院</span>
-        </div>
-        <div class="space-y-2 text-sm text-brand-muted">
-          <p><strong class="text-brand-ink">院區地址：</strong>高雄市三民區大昌二路101號</p>
-          <p><strong class="text-brand-ink">預約專線：</strong><a href="tel:073955101" class="text-brand-sage font-bold underline">07-3955101</a></p>
-          <p><strong class="text-brand-ink">門診時段：</strong>週一至週五 早/午/晚診；週六 早診 09:00-12:00（週六午晚診及週日休診）</p>
-        </div>
-        <div class="pt-2 flex flex-wrap gap-3">
-          <a href="tel:073955101" class="px-5 py-2.5 rounded-full bg-brand-sage text-white text-sm font-medium hover:opacity-90 transition">
-            撥打大昌院電話
-          </a>
-          <a href="doctors.html?branch=dachang" class="px-5 py-2.5 rounded-full bg-brand-sand text-brand-ink text-sm font-medium hover:opacity-90 transition">
-            查看大昌院班表
-          </a>
-        </div>
-      </div>
-      <div class="h-64 bg-brand-sand">
-        <iframe src="https://maps.google.com/maps?q=高雄市三民區大昌二路101號&t=&z=16&ie=UTF8&iwloc=&output=embed" 
-                class="w-full h-full border-0" loading="lazy"></iframe>
-      </div>
-    </div>
-
+  <!-- 雙院區並列卡片 + 地圖 -->
+  <section class="py-12 sm:py-14 max-w-6xl mx-auto px-4 sm:px-6">
+    <div id="branches-container" class="grid md:grid-cols-2 gap-8"></div>
   </section>
 
-  <!-- 就診與初診須知 -->
-  <section class="pb-16 max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="bg-white p-8 rounded-2xl border border-brand-sand space-y-4">
-      <h3 class="font-serif text-xl font-bold text-brand-wood">就診與預約溫馨提醒</h3>
-      <ul class="text-sm text-brand-muted space-y-2 list-disc list-inside leading-relaxed">
-        <li>初診患者請攜帶<strong>健保卡</strong>與<strong>身分證件</strong>，建議於門診結束前 30 分鐘完成報到。</li>
-        <li>若需進行針灸、傷科理筋或埋線治療，建議穿著寬鬆舒適之衣物以便診療。</li>
-        <li>後續若診所開通官方 LINE 線上預約系統，我們也可直接將 LINE 預約按鈕嵌入此頁面與導覽列中。</li>
+  <!-- 就診小叮嚀 -->
+  <section class="py-12 bg-brand-sand/40 border-t border-brand-sand">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 bg-white p-6 sm:p-8 rounded-2xl border border-brand-sand">
+      <h2 class="font-serif text-xl font-bold text-brand-wood mb-4">初診與就診小叮嚀</h2>
+      <ul class="space-y-2.5 text-sm text-brand-ink/85 list-disc list-inside leading-relaxed">
+        <li>就診請務必攜帶<strong>健保卡</strong>；若為初診病患，建議提前 10 分鐘至櫃檯填寫初診資料表。</li>
+        <li>若需針灸或傷科理筋治療，建議穿著<strong>寬鬆舒適、方便捲起袖口與褲管</strong>的衣物。</li>
+        <li>週一至週六門診時段：早診 09:00–12:00、午診 14:30–17:30、晚診 18:30–21:30（週日全天休診；實際時段請以門診表為準）。</li>
       </ul>
     </div>
   </section>
@@ -98,6 +45,55 @@
 
   <script>
     renderLayout('contact');
+
+    const branchesConfig = [
+      { key: 'nanzi', badgeClass: 'bg-brand-wood text-white', primaryBtnClass: 'bg-brand-wood hover:bg-brand-woodLight text-white' },
+      { key: 'dachang', badgeClass: 'bg-brand-sage text-white', primaryBtnClass: 'bg-brand-sage hover:opacity-90 text-white' }
+    ];
+
+    document.getElementById('branches-container').innerHTML = branchesConfig.map(b => {
+      const meta = BRANCH_META[b.key];
+      const lineBtnHtml = meta.lineUrl
+        ? `<a href="${meta.lineUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-xl bg-[#06C755] hover:opacity-90 text-white text-center text-sm font-bold transition shadow-sm flex items-center justify-center gap-2">
+             <span>加入 ${meta.name} LINE 官方帳號預約 (${meta.lineId})</span>
+           </a>`
+        : `<div class="w-full py-3 rounded-xl bg-brand-sand/60 text-brand-muted text-center text-xs font-medium">
+             ${meta.name} LINE 官方帳號籌備中（目前請使用電話預約）
+           </div>`;
+
+      return `
+        <div id="${b.key}" class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm flex flex-col">
+          <div class="p-6 sm:p-8 space-y-4 flex-1">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full ${b.badgeClass} text-xs font-bold">${meta.name}</span>
+              <a href="doctors.html?branch=${b.key}" class="text-xs font-bold text-brand-wood hover:underline">查看${meta.name}門診表 →</a>
+            </div>
+            <h2 class="font-serif text-2xl font-bold text-brand-ink">安成中醫診所｜${meta.name}</h2>
+            <div class="space-y-2 text-sm text-brand-muted">
+              <p><strong class="text-brand-ink">診所地址：</strong>${meta.address}</p>
+              <p><strong class="text-brand-ink">預約電話：</strong><a href="${meta.phoneHref}" class="text-brand-wood font-bold text-base underline">${meta.phone}</a></p>
+              <p><strong class="text-brand-ink">門診時段：</strong>週一至週六 早／午／晚診（週日休診）</p>
+            </div>
+
+            <div class="pt-3 space-y-2.5">
+              ${lineBtnHtml}
+              <div class="grid grid-cols-2 gap-3">
+                <a href="${meta.phoneHref}" class="py-3 rounded-xl ${b.primaryBtnClass} text-center text-sm font-medium transition">
+                  撥打電話掛號
+                </a>
+                <a href="${meta.mapUrl}" target="_blank" rel="noopener noreferrer" class="py-3 rounded-xl border border-brand-wood/30 text-brand-wood hover:bg-brand-sand/50 text-center text-sm font-medium transition">
+                  Google 地圖導航
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="h-64 bg-brand-sand">
+            <iframe class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${meta.mapEmbed}"></iframe>
+          </div>
+        </div>
+      `;
+    }).join('');
   </script>
 </body>
 </html>
