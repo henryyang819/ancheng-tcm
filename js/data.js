@@ -1,6 +1,6 @@
 // =========================================================
 // 安成中醫診所 - 全站共用資料與 Google 試算表即時同步引擎 (js/data.js)
-// （內建 XSS 資安防護、全站門診時間表浮動視窗、雙院區 LINE 選擇視窗）
+// （內建 XSS 資安防護、固定置頂院區資訊列＋正方形 LINE 預約方塊、全站門診表浮動視窗）
 // =========================================================
 
 // 1. Google 試算表 ID
@@ -246,6 +246,7 @@ function ensureScheduleModalExists() {
 
   modalWrapper.innerHTML = `
     <div class="bg-[#FAF7F2] max-w-4xl w-full max-h-[82dvh] sm:max-h-[92vh] rounded-2xl overflow-hidden flex flex-col shadow-2xl border border-brand-sand">
+      <!-- 固定頂部區 1：標題、院別切換與關閉鈕 -->
       <div class="px-3.5 sm:px-5 py-2.5 sm:py-3.5 bg-white border-b border-brand-sand flex items-center justify-between gap-2 shrink-0">
         <div class="flex items-center gap-2 sm:gap-3 min-w-0">
           <h3 class="font-serif text-base sm:text-xl font-bold text-brand-ink truncate">門診時間表</h3>
@@ -263,9 +264,11 @@ function ensureScheduleModalExists() {
         </button>
       </div>
 
-      <div class="p-3 sm:p-4 overflow-y-auto space-y-2.5 sm:space-y-3">
-        <div id="modal-sch-meta" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white px-3.5 sm:px-4 py-2.5 rounded-xl border border-brand-sand text-xs sm:text-sm"></div>
+      <!-- 固定頂部區 2：院別＋電話＋住址（左兩列）與 正方形 LINE 預約方塊（右），捲動門診表時固定不動 -->
+      <div id="modal-sch-meta" class="px-3.5 sm:px-5 py-2.5 bg-brand-bg/95 border-b border-brand-sand shrink-0"></div>
 
+      <!-- 僅下方的門診時段表單獨捲動 -->
+      <div class="p-3 sm:p-4 overflow-y-auto space-y-2.5 sm:space-y-3">
         <div class="hidden md:block bg-white rounded-xl border border-brand-sand overflow-hidden shadow-sm">
           <table class="w-full text-center border-collapse">
             <thead>
@@ -312,25 +315,29 @@ function renderScheduleModalContent(branch) {
     nanziTab.className = inactiveTabClass;
   }
 
-  const lineBadgeHtml = meta.lineUrl
-    ? `<a href="${meta.lineUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3 py-1 rounded-lg bg-[#06C755] hover:opacity-90 text-white text-xs font-bold transition shadow-sm">
-         LINE 預約 (${meta.lineId})
+  // 右側正方形 LINE 預約方塊（不顯示 @ID，僅兩行精簡文字）
+  const squareLineBoxHtml = meta.lineUrl
+    ? `<a href="${meta.lineUrl}" target="_blank" rel="noopener noreferrer" class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-[#06C755] hover:opacity-90 text-white flex flex-col items-center justify-center shrink-0 shadow-sm active:scale-95 transition">
+         <span class="text-xs sm:text-sm font-bold leading-tight tracking-wide">LINE</span>
+         <span class="text-[11px] sm:text-xs font-bold leading-tight mt-0.5">預約</span>
        </a>`
-    : `<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-brand-sand/70 text-brand-muted text-xs font-medium">
-         LINE 籌備中
-       </span>`;
+    : `<div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-brand-sand/80 text-brand-muted flex flex-col items-center justify-center shrink-0 border border-brand-sand">
+         <span class="text-[11px] font-bold leading-tight">LINE</span>
+         <span class="text-[10px] leading-tight mt-0.5">籌備中</span>
+       </div>`;
 
+  // 左側兩列（第一列：院別＋電話；第二列：住址）＋ 右側正方形 LINE 方塊
   document.getElementById('modal-sch-meta').innerHTML = `
-    <div>
-      <span class="font-bold text-brand-ink">${meta.name}</span>
-      <span class="text-brand-muted ml-1.5">${meta.address}</span>
-    </div>
-    <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
-      ${lineBadgeHtml}
-      <div>
-        <span class="text-brand-muted">預約專線：</span>
-        <a href="${meta.phoneHref}" class="font-bold text-brand-wood underline">${meta.phone}</a>
+    <div class="bg-white px-3.5 py-2.5 rounded-xl border border-brand-sand flex items-center justify-between gap-3">
+      <div class="min-w-0 space-y-1">
+        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs sm:text-sm">
+          <span class="font-bold text-brand-ink">${meta.name}</span>
+          <span class="text-brand-sand">|</span>
+          <a href="${meta.phoneHref}" class="font-bold text-brand-wood underline">${meta.phone}</a>
+        </div>
+        <div class="text-xs text-brand-muted truncate">${meta.address}</div>
       </div>
+      ${squareLineBoxHtml}
     </div>
   `;
 
