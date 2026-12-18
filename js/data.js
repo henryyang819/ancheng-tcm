@@ -1,12 +1,12 @@
 // =========================================================
 // 安成中醫診所 - 全站共用資料與 Google 試算表即時同步引擎 (js/data.js)
-// （內建 XSS 資安防護、固定置頂院區資訊列＋響應式 LINE 預約方塊、全站門診表浮動視窗）
+// （內建 XSS 資安防護、Logo 自動讀取與防呆、雙院區 LINE 預約、全站門診表浮動視窗）
 // =========================================================
 
 // 1. Google 試算表 ID
 const GOOGLE_SHEET_ID = "16C4w3UN7UQUVilz0F5wDN8DklHAlzxuA7iXsRQc5aJ0";
 
-// 2. 雙院區基本資料（未來大昌院 LINE 確定後，直接貼進 dachang 的 lineUrl 單引號內即可全站生效）
+// 2. 雙院區基本資料
 const BRANCH_META = {
   nanzi: {
     name: '楠梓院',
@@ -23,7 +23,7 @@ const BRANCH_META = {
     address: '高雄市三民區大昌二路101號',
     phone: '07-3955101',
     phoneHref: 'tel:073955101',
-    lineUrl: '',
+    lineUrl: 'https://lin.ee/RWKYEEN',
     lineId: '',
     mapUrl: 'https://maps.google.com/?q=高雄市三民區大昌二路101號',
     mapEmbed: 'https://maps.google.com/maps?q=高雄市三民區大昌二路101號&t=&z=16&ie=UTF8&iwloc=&output=embed'
@@ -414,12 +414,13 @@ function closeScheduleModal() {
 function renderLayout(activePage) {
   document.body.classList.add('pb-16', 'md:pb-0');
 
+  // 導覽列順序：首頁、減重專區、中醫衛教、醫師與門診、院區與交通、（右側）立即預約
   const navItems = [
     { id: 'home', label: '首頁', href: 'index.html' },
-    { id: 'doctors', label: '醫師與門診', href: 'doctors.html' },
     { id: 'weight-loss', label: '減重專區', href: 'weight-loss.html' },
     { id: 'articles', label: '中醫衛教', href: 'articles.html' },
-    { id: 'contact', label: '院區與預約', href: 'contact.html' }
+    { id: 'doctors', label: '醫師與門診', href: 'doctors.html' },
+    { id: 'contact', label: '院區與交通', href: 'contact.html' }
   ];
 
   const headerEl = document.getElementById('site-header');
@@ -427,8 +428,12 @@ function renderLayout(activePage) {
     headerEl.innerHTML = `
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
         <a href="index.html" class="flex items-center gap-2.5 sm:gap-3">
-          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-brand-wood text-brand-bg flex items-center justify-center font-serif font-bold text-lg sm:text-xl shadow-sm">
-            安
+          <!-- 自動讀取 images/logo.png，若檔案尚未放入則自動顯示預設「安」字方塊 -->
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg overflow-hidden shrink-0 flex items-center justify-center">
+            <img src="images/logo.png" alt="安成中醫診所 Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div style="display:none;" class="w-full h-full rounded-lg bg-brand-wood text-brand-bg items-center justify-center font-serif font-bold text-lg sm:text-xl shadow-sm">
+              安
+            </div>
           </div>
           <div>
             <div class="font-serif font-bold text-lg sm:text-xl tracking-wider text-brand-wood leading-tight">安成中醫診所</div>
