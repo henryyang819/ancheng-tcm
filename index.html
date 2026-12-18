@@ -34,36 +34,35 @@
 
   <header id="site-header" class="sticky top-0 z-40 bg-brand-bg/95 backdrop-blur border-b border-brand-sand"></header>
 
-  <!-- 全寬底圖輪播主視覺 Banner -->
-  <section class="relative w-full min-h-[420px] sm:min-h-[540px] lg:min-h-[600px] flex items-center overflow-hidden bg-gradient-to-br from-[#3A312A] via-[#4A3D32] to-[#2E2925] border-b border-brand-sand">
-    <!-- 背景輪播圖層（自動偵測 images/banner-01.jpg 起，支援多種副檔名） -->
+  <!-- 全寬底圖輪播主視覺 Banner：手機版固定 16:9 橫式比例，電腦版適中高度不切按鈕 -->
+  <section class="relative w-full aspect-[16/9] md:aspect-auto md:min-h-[440px] lg:min-h-[480px] flex items-center overflow-hidden bg-gradient-to-br from-[#3A312A] via-[#4A3D32] to-[#2E2925] border-b border-brand-sand">
+    <!-- 背景輪播圖層（自動偵測 images/banner-01 ~ banner-99） -->
     <div id="hero-slides-container" class="absolute inset-0 z-0 pointer-events-none"></div>
 
-    <!-- 半透明溫潤暗色遮罩，確保前景文字高對比清晰易讀 -->
-    <div class="absolute inset-0 z-10 bg-gradient-to-r from-[#2E2925]/75 via-[#2E2925]/45 to-[#2E2925]/35 pointer-events-none"></div>
+    <!-- 半透明溫潤暗色遮罩（手機版較淡以保留照片質感，電腦版維持文字高對比） -->
+    <div class="absolute inset-0 z-10 bg-[#2E2925]/15 md:bg-gradient-to-r md:from-[#2E2925]/75 md:via-[#2E2925]/45 md:to-[#2E2925]/30 pointer-events-none"></div>
 
-    <!-- 前景核心文字與按鈕 -->
-    <div class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 w-full py-16 sm:py-24">
-      <div class="max-w-2xl space-y-5 sm:space-y-6">
+    <!-- 電腦版前景文字與按鈕（手機版移至圖片下方避免遮擋 16:9 照片） -->
+    <div class="hidden md:block relative z-20 max-w-6xl mx-auto px-6 w-full py-10">
+      <div class="max-w-2xl space-y-4">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-white/95 text-xs font-medium tracking-widest">
           <span>專業 Vocational</span><span>・</span><span>謙和 Modesty</span><span>・</span><span>尊重 Respect</span>
         </div>
 
-        <h1 class="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight drop-shadow-sm">
+        <h1 class="font-serif text-4xl lg:text-5xl font-bold text-white leading-tight drop-shadow-sm">
           安成中醫專精於<br />
           <span class="text-[#F0DFC8]">中醫減重及體質調理</span>
         </h1>
 
-        <p class="text-white/90 text-base sm:text-lg leading-relaxed max-w-xl drop-shadow-sm">
+        <p class="text-white/90 text-base lg:text-lg leading-relaxed max-w-xl drop-shadow-sm">
           秉持傳統漢方底蘊與現代精準診療，以溫潤細膩的問診空間，陪伴您與家人從日常體質調理找回身心平衡。
         </p>
 
-        <!-- 手機版隱藏此兩顆按鈕（因底部已有快捷列），電腦版（md 以上）維持顯示 -->
-        <div class="hidden md:flex flex-wrap gap-4 pt-2">
-          <button type="button" onclick="openScheduleModal('nanzi')" class="px-7 py-3.5 rounded-full bg-brand-wood text-white font-medium hover:bg-brand-woodLight transition shadow-lg">
+        <div class="flex flex-wrap gap-4 pt-2">
+          <button type="button" onclick="openScheduleModal('nanzi')" class="px-7 py-3 rounded-full bg-brand-wood text-white font-medium hover:bg-brand-woodLight transition shadow-lg">
             查看門診時間表
           </button>
-          <a href="contact.html" class="px-7 py-3.5 rounded-full bg-white/15 backdrop-blur-sm text-white border border-white/40 font-medium hover:bg-white/25 transition">
+          <a href="contact.html" class="px-7 py-3 rounded-full bg-white/15 backdrop-blur-sm text-white border border-white/40 font-medium hover:bg-white/25 transition">
             院區交通與掛號
           </a>
         </div>
@@ -71,12 +70,26 @@
     </div>
 
     <!-- 輪播進度圓點（2 張以上時自動顯示） -->
-    <div id="hero-dots" class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"></div>
+    <div id="hero-dots" class="absolute bottom-3 md:bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"></div>
+  </section>
+
+  <!-- 手機版專屬文字區（緊接在 16:9 輪播圖下方，不壓住照片） -->
+  <section class="md:hidden bg-gradient-to-b from-[#F3ECE1] to-[#FAF7F2] px-4 py-6 border-b border-brand-sand space-y-3">
+    <div class="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 px-3 py-1 rounded-full bg-white border border-brand-wood/20 text-brand-wood text-[11px] font-medium tracking-wider">
+      <span>專業 Vocational</span><span>・</span><span>謙和 Modesty</span><span>・</span><span>尊重 Respect</span>
+    </div>
+    <h1 class="font-serif text-2xl font-bold text-brand-ink leading-snug">
+      安成中醫專精於<br />
+      <span class="text-brand-wood">中醫減重及體質調理</span>
+    </h1>
+    <p class="text-brand-muted text-sm leading-relaxed">
+      秉持傳統漢方底蘊與現代精準診療，以溫潤細膩的問診空間，陪伴您與家人從日常體質調理找回身心平衡。
+    </p>
   </section>
 
   <!-- 三大核心理念 -->
-  <section class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+  <section class="py-12 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
       <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Our Philosophy</span>
       <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">安成中醫的三大核心價值</h2>
     </div>
@@ -100,9 +113,9 @@
   </section>
 
   <!-- 全方位診療項目 -->
-  <section class="py-14 sm:py-20 bg-brand-sand/50 border-y border-brand-sand">
+  <section class="py-12 sm:py-20 bg-brand-sand/50 border-y border-brand-sand">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
         <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Medical Services</span>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">全方位中醫診療項目</h2>
       </div>
@@ -132,7 +145,7 @@
   </section>
 
   <!-- 最新衛教精選 -->
-  <section class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+  <section class="py-12 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
     <div class="flex items-end justify-between mb-8 sm:mb-10">
       <div>
         <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Health Column</span>
