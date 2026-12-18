@@ -89,6 +89,43 @@
     const urlParams = new URLSearchParams(window.location.search);
     let currentBranch = urlParams.get('branch') === 'dachang' ? 'dachang' : 'nanzi';
 
+    // 自動從 SCHEDULE_DATA 反查單一醫師的門診時間（早／午／晚診分列）
+    function getDoctorScheduleLines(branch, doctorName) {
+      const rows = SCHEDULE_DATA[branch] || [];
+      const dayMap = [
+        { key: 'mon', label: '(一)' },
+        { key: 'tue', label: '(二)' },
+        { key: 'wed', label: '(三)' },
+        { key: 'thu', label: '(四)' },
+        { key: 'fri', label: '(五)' },
+        { key: 'sat', label: '(六)' }
+      ];
+
+      const results = [];
+
+      rows.forEach(r => {
+        const periodText = r.shortPeriod || r.period || '';
+        let periodLabel = '門診';
+        if (periodText.includes('早')) periodLabel = '早診';
+        else if (periodText.includes('午')) periodLabel = '午診';
+        else if (periodText.includes('晚')) periodLabel = '晚診';
+
+        const matchedDays = [];
+        dayMap.forEach(d => {
+          const cellText = r[d.key] || '';
+          if (doctorName && cellText.includes(doctorName)) {
+            matchedDays.push(d.label);
+          }
+        });
+
+        if (matchedDays.length > 0) {
+          results.push(`▹ 每週${matchedDays.join('、')}${periodLabel}`);
+        }
+      });
+
+      return results;
+    }
+
     function switchBranch(branch) {
       currentBranch = branch;
       const nanziBtn = document.getElementById('btn-nanzi');
@@ -112,34 +149,49 @@
       document.getElementById('sch-branch-label').textContent = meta.name;
       document.getElementById('sch-branch-info').textContent = `${meta.address} ｜ 專線：${meta.phone}`;
 
-      // 1. 渲染醫師卡片
+      // 1. 渲染醫師卡片（含自動抓取的門診時間）
       const list = DOCTORS_DATA[branch] || [];
-      document.getElementById('doctors-grid').innerHTML = list.map(doc => `
-        <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden card-hover flex flex-row sm:flex-col">
-          <div class="w-28 sm:w-full sm:aspect-[4/5] bg-brand-sand/70 relative overflow-hidden flex items-center justify-center shrink-0">
-            <img src="${doc.img}" alt="${doc.name}${doc.title}" 
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                 class="w-full h-full object-cover">
-            <div class="hidden flex-col items-center justify-center text-brand-wood/60 p-3 text-center">
-              <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white flex items-center justify-center font-serif text-xl sm:text-2xl font-bold text-brand-wood mb-1 shadow-sm">
-                ${doc.name.charAt(0)}
+      document.getElementById('doctors-grid').innerHTML = list.map(doc => {
+        const schLines = getDoctorScheduleLines(branch, doc.name);
+        const schHtml = schLines.length > 0
+          ? schLines.map(line => `<div>${line}</div>`).join('')
+          : '<div class="text-brand-muted">門診時間請參閱門診表</div>';
+
+        return `
+          <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden card-hover flex flex-row sm:flex-col">
+            <div class="w-28 sm:w-full sm:aspect-[4/5] bg-brand-sand/70 relative overflow-hidden flex items-center justify-center shrink-0">
+              <img src="${doc.img}" alt="${doc.name}${doc.title}" 
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                   class="w-full h-full object-cover">
+              <div class="hidden flex-col items-center justify-center text-brand-wood/60 p-3 text-center">
+                <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white flex items-center justify-center font-serif text-xl sm:text-2xl font-bold text-brand-wood mb-1 shadow-sm">
+                  ${doc.name.charAt(0)}
+                </div>
+                <span class="text-[10px] hidden sm:inline">(${doc.img})</span>
               </div>
-              <span class="text-[10px] hidden sm:inline">(${doc.img})</span>
+            </div>
+            <div class="p-4 sm:p-6 flex-1 flex flex-col">
+              <div class="flex items-center gap-2 mb-1">
+                <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">${doc.name}</h3>
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-brand-wood/10 text-brand-wood">${doc.title}</span>
+              </div>
+              <p class="text-xs text-brand-muted mb-2 sm:mb-3">${doc.edu}</p>
+              <div class="pt-2 sm:pt-3 border-t border-brand-sand mt-auto space-y-2.5">
+                <div>
+                  <div class="text-[11px] font-bold text-brand-sage mb-0.5">主治專長</div>
+                  <p class="text-xs text-brand-ink/85 leading-relaxed">${doc.specialty}</p>
+                </div>
+                <div class="pt-2 border-t border-brand-sand/70">
+                  <div class="text-[11px] font-bold text-brand-wood mb-1">門診時間</div>
+                  <div class="space-y-0.5 text-xs text-brand-ink/90 leading-snug">
+                    ${schHtml}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="p-4 sm:p-6 flex-1 flex flex-col justify-center">
-            <div class="flex items-center gap-2 mb-1">
-              <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">${doc.name}</h3>
-              <span class="text-xs font-bold px-2 py-0.5 rounded bg-brand-wood/10 text-brand-wood">${doc.title}</span>
-            </div>
-            <p class="text-xs text-brand-muted mb-2 sm:mb-3">${doc.edu}</p>
-            <div class="pt-2 sm:pt-3 border-t border-brand-sand mt-auto">
-              <div class="text-[11px] font-bold text-brand-sage mb-0.5">主治專長</div>
-              <p class="text-xs text-brand-ink/85 leading-relaxed">${doc.specialty}</p>
-            </div>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
       // 2. 渲染電腦版門診表格
       const rows = SCHEDULE_DATA[branch] || [];
