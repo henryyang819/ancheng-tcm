@@ -11,57 +11,67 @@
     body { background-color: #FAF7F2; color: #2E2925; }
     .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease; }
     .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 28px -8px rgba(122, 92, 67, 0.14); }
+
+    /* 全寬輪播底圖：緩慢向右微幅平移＋刷淡 */
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.06) translateX(-1.5%);
+      transition: opacity 1.2s ease-in-out, transform 6.5s ease-out;
+      will-change: opacity, transform;
+    }
+    .hero-slide.is-active {
+      opacity: 1;
+      transform: scale(1.06) translateX(1.5%);
+    }
   </style>
 </head>
 <body class="font-sans antialiased">
 
   <header id="site-header" class="sticky top-0 z-40 bg-brand-bg/95 backdrop-blur border-b border-brand-sand"></header>
 
-  <!-- 主視覺 Banner -->
-  <section class="bg-gradient-to-br from-[#F3ECE1] via-[#FAF7F2] to-[#E8DEC8] py-12 sm:py-24 border-b border-brand-sand">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-10 items-center">
-      <div class="md:col-span-7 space-y-5 sm:space-y-6">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-brand-wood/20 text-brand-wood text-xs font-medium tracking-widest">
+  <!-- 全寬底圖輪播主視覺 Banner -->
+  <section class="relative w-full min-h-[420px] sm:min-h-[540px] lg:min-h-[600px] flex items-center overflow-hidden bg-gradient-to-br from-[#3A312A] via-[#4A3D32] to-[#2E2925] border-b border-brand-sand">
+    <!-- 背景輪播圖層（自動偵測 images/banner-01.jpg 起） -->
+    <div id="hero-slides-container" class="absolute inset-0 z-0 pointer-events-none"></div>
+
+    <!-- 半透明溫潤暗色遮罩，確保前景文字高對比清晰易讀 -->
+    <div class="absolute inset-0 z-10 bg-gradient-to-r from-[#2E2925]/75 via-[#2E2925]/45 to-[#2E2925]/35 pointer-events-none"></div>
+
+    <!-- 前景核心文字與按鈕 -->
+    <div class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 w-full py-16 sm:py-24">
+      <div class="max-w-2xl space-y-5 sm:space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-white/95 text-xs font-medium tracking-widest">
           <span>專業 Vocational</span><span>・</span><span>謙和 Modesty</span><span>・</span><span>尊重 Respect</span>
         </div>
-        <h1 class="font-serif text-3xl sm:text-5xl font-bold text-brand-ink leading-tight">
-          提供高品質的<br class="sm:hidden" /><span class="text-brand-wood">醫療照護計劃</span>
+
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight drop-shadow-sm">
+          安成中醫專精於<br />
+          <span class="text-[#F0DFC8]">中醫減重及體質調理</span>
         </h1>
-        <p class="text-brand-muted text-base sm:text-lg leading-relaxed max-w-xl">
-          秉持傳統漢方底蘊與現代精準診療，安成中醫以溫潤細膩的問診空間，陪伴您與家人從日常體質調理找回身心平衡。
+
+        <p class="text-white/90 text-base sm:text-lg leading-relaxed max-w-xl drop-shadow-sm">
+          秉持傳統漢方底蘊與現代精準診療，以溫潤細膩的問診空間，陪伴您與家人從日常體質調理找回身心平衡。
         </p>
+
         <!-- 手機版隱藏此兩顆按鈕（因底部已有快捷列），電腦版（md 以上）維持顯示 -->
         <div class="hidden md:flex flex-wrap gap-4 pt-2">
-          <button type="button" onclick="openScheduleModal('nanzi')" class="px-7 py-3.5 rounded-full bg-brand-wood text-white font-medium hover:bg-brand-woodLight transition shadow-md">
+          <button type="button" onclick="openScheduleModal('nanzi')" class="px-7 py-3.5 rounded-full bg-brand-wood text-white font-medium hover:bg-brand-woodLight transition shadow-lg">
             查看門診時間表
           </button>
-          <a href="contact.html" class="px-7 py-3.5 rounded-full bg-white text-brand-wood border border-brand-wood/30 font-medium hover:bg-brand-sand/50 transition">
+          <a href="contact.html" class="px-7 py-3.5 rounded-full bg-white/15 backdrop-blur-sm text-white border border-white/40 font-medium hover:bg-white/25 transition">
             院區交通與掛號
           </a>
         </div>
       </div>
-
-      <!-- 雙院區快速卡片：手機版隱藏，電腦版（md 以上）維持顯示 -->
-      <div class="hidden md:block md:col-span-5 space-y-4">
-        <a href="contact.html#nanzi" class="block bg-white/95 p-6 rounded-2xl border border-brand-sand shadow-sm card-hover">
-          <div class="flex items-center justify-between mb-2">
-            <span class="px-3 py-1 rounded-md bg-brand-wood/10 text-brand-wood text-xs font-bold">楠梓院</span>
-            <span class="text-brand-wood font-bold text-sm">立即預約 →</span>
-          </div>
-          <p class="text-sm text-brand-muted">高雄市楠梓區清豐二路320號</p>
-          <p class="text-xs text-brand-muted mt-1">醫師：呂安成 院長、陳爾庭、陳映涵、劉元員</p>
-        </a>
-
-        <a href="contact.html#dachang" class="block bg-white/95 p-6 rounded-2xl border border-brand-sand shadow-sm card-hover">
-          <div class="flex items-center justify-between mb-2">
-            <span class="px-3 py-1 rounded-md bg-brand-sage/15 text-brand-sage text-xs font-bold">大昌院</span>
-            <span class="text-brand-sage font-bold text-sm">立即預約 →</span>
-          </div>
-          <p class="text-sm text-brand-muted">高雄市三民區大昌二路101號</p>
-          <p class="text-xs text-brand-muted mt-1">醫師：蔡沛均 院長、陳韻涵</p>
-        </a>
-      </div>
     </div>
+
+    <!-- 輪播進度圓點（2 張以上時自動顯示） -->
+    <div id="hero-dots" class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"></div>
   </section>
 
   <!-- 三大核心理念 -->
@@ -138,6 +148,102 @@
   <script>
     renderLayout('home');
 
+    // =========================================================
+    // 全寬底圖輪播引擎（自動偵測 images/banner-01.jpg ~ banner-99.jpg）
+    // =========================================================
+    (function initHeroSlider() {
+      const container = document.getElementById('hero-slides-container');
+      const dotsContainer = document.getElementById('hero-dots');
+      const maxCheck = 99; // 最多偵測到 banner-99.jpg
+      const validUrls = [];
+      let currentIdx = 0;
+      let slideEls = [];
+      let dotEls = [];
+      let timer = null;
+
+      function formatNum(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function probeImage(index) {
+        if (index > maxCheck) {
+          startSlider();
+          return;
+        }
+        const url = `images/banner-${formatNum(index)}.jpg`;
+        const img = new Image();
+        img.onload = function () {
+          validUrls.push(url);
+          probeImage(index + 1);
+        };
+        img.onerror = function () {
+          // 遇到第一個不存在的編號即停止偵測
+          startSlider();
+        };
+        img.src = url;
+      }
+
+      function showSlide(idx) {
+        currentIdx = idx;
+        slideEls.forEach((el, i) => {
+          if (i === idx) {
+            el.classList.add('is-active');
+          } else {
+            el.classList.remove('is-active');
+          }
+        });
+        dotEls.forEach((dot, i) => {
+          if (i === idx) {
+            dot.className = 'w-6 h-1.5 rounded-full bg-white transition-all duration-300';
+          } else {
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-white/45 hover:bg-white/75 transition-all duration-300';
+          }
+        });
+      }
+
+      function startTimer() {
+        if (timer) clearInterval(timer);
+        timer = setInterval(() => {
+          const next = (currentIdx + 1) % slideEls.length;
+          showSlide(next);
+        }, 4500); // 每張停留 4.5 秒
+      }
+
+      function startSlider() {
+        if (validUrls.length === 0) return;
+
+        container.innerHTML = validUrls
+          .map((src, i) => `<img src="${src}" alt="安成中醫診所環境與特色 ${i + 1}" class="hero-slide">`)
+          .join('');
+        slideEls = Array.from(container.querySelectorAll('.hero-slide'));
+
+        if (validUrls.length > 1) {
+          dotsContainer.innerHTML = validUrls
+            .map((_, i) => `<button type="button" aria-label="切換至第 ${i + 1} 張圖片" class="w-1.5 h-1.5 rounded-full bg-white/45 transition-all duration-300"></button>`)
+            .join('');
+          dotEls = Array.from(dotsContainer.querySelectorAll('button'));
+          dotEls.forEach((btn, i) => {
+            btn.addEventListener('click', () => {
+              showSlide(i);
+              startTimer();
+            });
+          });
+        }
+
+        // 稍微延遲 50ms 觸發第一張的平移動畫
+        requestAnimationFrame(() => {
+          showSlide(0);
+        });
+
+        if (validUrls.length > 1) {
+          startTimer();
+        }
+      }
+
+      probeImage(1);
+    })();
+
+    // 最新衛教文章渲染
     function renderHomeArticles() {
       const homeGrid = document.getElementById('home-articles-grid');
       homeGrid.innerHTML = ARTICLES_DATA.slice(0, 3).map((art, idx) => `
