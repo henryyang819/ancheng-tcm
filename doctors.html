@@ -149,7 +149,7 @@
       document.getElementById('sch-branch-label').textContent = meta.name;
       document.getElementById('sch-branch-info').textContent = `${meta.address} ｜ 專線：${meta.phone}`;
 
-      // 1. 渲染醫師卡片（含自動抓取的門診時間）
+      // 1. 渲染醫師卡片（手機版兩列：第一列「照片＋基本資訊」，第二列滿版「門診時間」；電腦版維持上圖下文）
       const list = DOCTORS_DATA[branch] || [];
       document.getElementById('doctors-grid').innerHTML = list.map(doc => {
         const schLines = getDoctorScheduleLines(branch, doc.name);
@@ -158,35 +158,38 @@
           : '<div class="text-brand-muted">門診時間請參閱門診表</div>';
 
         return `
-          <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden card-hover flex flex-row sm:flex-col">
-            <div class="w-28 sm:w-full sm:aspect-[4/5] bg-brand-sand/70 relative overflow-hidden flex items-center justify-center shrink-0">
-              <img src="${doc.img}" alt="${doc.name}${doc.title}" 
-                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                   class="w-full h-full object-cover">
-              <div class="hidden flex-col items-center justify-center text-brand-wood/60 p-3 text-center">
-                <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white flex items-center justify-center font-serif text-xl sm:text-2xl font-bold text-brand-wood mb-1 shadow-sm">
-                  ${doc.name.charAt(0)}
+          <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden card-hover flex flex-col">
+            <!-- 第一列：手機版左右兩欄（照片＋基本資訊），電腦版垂直排列 -->
+            <div class="flex flex-row sm:flex-col flex-1">
+              <div class="w-28 sm:w-full sm:aspect-[4/5] bg-brand-sand/70 relative overflow-hidden flex items-center justify-center shrink-0">
+                <img src="${doc.img}" alt="${doc.name}${doc.title}" 
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                     class="w-full h-full object-cover">
+                <div class="hidden flex-col items-center justify-center text-brand-wood/60 p-3 text-center">
+                  <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white flex items-center justify-center font-serif text-xl sm:text-2xl font-bold text-brand-wood mb-1 shadow-sm">
+                    ${doc.name.charAt(0)}
+                  </div>
+                  <span class="text-[10px] hidden sm:inline">(${doc.img})</span>
                 </div>
-                <span class="text-[10px] hidden sm:inline">(${doc.img})</span>
               </div>
-            </div>
-            <div class="p-4 sm:p-6 flex-1 flex flex-col">
-              <div class="flex items-center gap-2 mb-1">
-                <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">${doc.name}</h3>
-                <span class="text-xs font-bold px-2 py-0.5 rounded bg-brand-wood/10 text-brand-wood">${doc.title}</span>
-              </div>
-              <p class="text-xs text-brand-muted mb-2 sm:mb-3">${doc.edu}</p>
-              <div class="pt-2 sm:pt-3 border-t border-brand-sand mt-auto space-y-2.5">
-                <div>
+              <div class="p-4 sm:px-6 sm:pt-6 sm:pb-3 flex-1 flex flex-col justify-center">
+                <div class="flex items-center gap-2 mb-1">
+                  <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">${doc.name}</h3>
+                  <span class="text-xs font-bold px-2 py-0.5 rounded bg-brand-wood/10 text-brand-wood">${doc.title}</span>
+                </div>
+                <p class="text-xs text-brand-muted mb-2 sm:mb-3">${doc.edu}</p>
+                <div class="pt-2 sm:pt-3 border-t border-brand-sand mt-auto">
                   <div class="text-[11px] font-bold text-brand-sage mb-0.5">主治專長</div>
                   <p class="text-xs text-brand-ink/85 leading-relaxed">${doc.specialty}</p>
                 </div>
-                <div class="pt-2 border-t border-brand-sand/70">
-                  <div class="text-[11px] font-bold text-brand-wood mb-1">門診時間</div>
-                  <div class="space-y-0.5 text-xs text-brand-ink/90 leading-snug">
-                    ${schHtml}
-                  </div>
-                </div>
+              </div>
+            </div>
+
+            <!-- 第二列：單欄滿版門診時間（手機版橫跨整張卡片，避免換行；電腦版對齊文字區） -->
+            <div class="px-4 py-3 sm:px-6 sm:pt-3 sm:pb-6 bg-brand-bg/50 sm:bg-white border-t border-brand-sand">
+              <div class="text-[11px] font-bold text-brand-wood mb-1">門診時間</div>
+              <div class="space-y-0.5 text-xs text-brand-ink/90 leading-snug">
+                ${schHtml}
               </div>
             </div>
           </div>
