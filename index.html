@@ -12,6 +12,10 @@
     .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease; }
     .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 28px -8px rgba(122, 92, 67, 0.14); }
 
+    /* 隱藏手機版橫向滑動的捲軸 */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
     /* 全寬輪播底圖：3秒切換，微幅平移＋刷淡 */
     .hero-slide {
       position: absolute;
@@ -90,27 +94,29 @@
     </div>
   </section>
 
-  <!-- 三大核心理念 -->
+  <!-- 三大核心理念（手機版左右滑動、電腦版橫向三欄並列） -->
   <section class="py-10 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+    <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-12">
       <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Our Philosophy</span>
       <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">安成中醫的三大核心價值</h2>
+      <p class="md:hidden text-xs text-brand-muted/80 mt-2">← 左右滑動瀏覽 →</p>
     </div>
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="bg-white p-7 sm:p-8 rounded-2xl border border-brand-sand card-hover">
-        <div class="w-12 h-12 rounded-xl bg-brand-sand flex items-center justify-center text-brand-wood font-serif font-bold text-xl mb-5">專</div>
-        <h3 class="font-serif text-xl font-bold text-brand-ink">專業 Vocational</h3>
-        <p class="text-brand-muted text-sm leading-relaxed mt-3">結合中醫四診辨證與現代醫學觀點，針對不同年齡層與體質差異，擬定個人化調理方案。</p>
+
+    <div class="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-2 md:pb-0">
+      <div class="w-[82%] shrink-0 snap-center md:w-auto bg-white p-6 sm:p-8 rounded-2xl border border-brand-sand card-hover">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-brand-sand flex items-center justify-center text-brand-wood font-serif font-bold text-lg sm:text-xl mb-4 sm:mb-5">專</div>
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">專業 Vocational</h3>
+        <p class="text-brand-muted text-sm leading-relaxed mt-2.5 sm:mt-3">結合中醫四診辨證與現代醫學觀點，針對不同年齡層與體質差異，擬定個人化調理方案。</p>
       </div>
-      <div class="bg-white p-7 sm:p-8 rounded-2xl border border-brand-sand card-hover">
-        <div class="w-12 h-12 rounded-xl bg-brand-sand flex items-center justify-center text-brand-wood font-serif font-bold text-xl mb-5">謙</div>
-        <h3 class="font-serif text-xl font-bold text-brand-ink">謙和 Modesty</h3>
-        <p class="text-brand-muted text-sm leading-relaxed mt-3">親切傾聽每一位病患的身體不適與生活作息，用淺顯易懂的說明取代艱澀醫學術語。</p>
+      <div class="w-[82%] shrink-0 snap-center md:w-auto bg-white p-6 sm:p-8 rounded-2xl border border-brand-sand card-hover">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-brand-sand flex items-center justify-center text-brand-wood font-serif font-bold text-lg sm:text-xl mb-4 sm:mb-5">謙</div>
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">謙和 Modesty</h3>
+        <p class="text-brand-muted text-sm leading-relaxed mt-2.5 sm:mt-3">親切傾聽每一位病患的身體不適與生活作息，用淺顯易懂的說明取代艱澀醫學術語。</p>
       </div>
-      <div class="bg-white p-7 sm:p-8 rounded-2xl border border-brand-sand card-hover">
-        <div class="w-12 h-12 rounded-xl bg-brand-sand flex items-center justify-center text-brand-wood font-serif font-bold text-xl mb-5">尊</div>
-        <h3 class="font-serif text-xl font-bold text-brand-ink">尊重 Respect</h3>
-        <p class="text-brand-muted text-sm leading-relaxed mt-3">重視診間隱私與就診舒適度，尊重每位患者的身體感受與治療步調，建立長久信賴。</p>
+      <div class="w-[82%] shrink-0 snap-center md:w-auto bg-white p-6 sm:p-8 rounded-2xl border border-brand-sand card-hover">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-brand-sand flex items-center justify-center text-brand-wood font-serif font-bold text-lg sm:text-xl mb-4 sm:mb-5">尊</div>
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">尊重 Respect</h3>
+        <p class="text-brand-muted text-sm leading-relaxed mt-2.5 sm:mt-3">重視診間隱私與就診舒適度，尊重每位患者的身體感受與治療步調，建立長久信賴。</p>
       </div>
     </div>
   </section>
