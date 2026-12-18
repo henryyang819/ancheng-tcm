@@ -1,6 +1,6 @@
 // =========================================================
 // 安成中醫診所 - 全站共用資料與 Google 試算表即時同步引擎 (js/data.js)
-// （內建 XSS 資安防護、Logo 自動讀取與防呆、雙院區 LINE 預約、全站門診表浮動視窗）
+// （內建 XSS 資安防護、橫版書法 Logo 自動讀取與防呆、雙院區 LINE 預約、全站門診表浮動視窗）
 // =========================================================
 
 // 1. Google 試算表 ID
@@ -427,17 +427,12 @@ function renderLayout(activePage) {
   if (headerEl) {
     headerEl.innerHTML = `
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-        <a href="index.html" class="flex items-center gap-2.5 sm:gap-3">
-          <!-- 自動讀取 images/logo.png，若檔案尚未放入則自動顯示預設「安」字方塊 -->
-          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg overflow-hidden shrink-0 flex items-center justify-center">
-            <img src="images/logo.png" alt="安成中醫診所 Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div style="display:none;" class="w-full h-full rounded-lg bg-brand-wood text-brand-bg items-center justify-center font-serif font-bold text-lg sm:text-xl shadow-sm">
-              安
-            </div>
-          </div>
-          <div>
-            <div class="font-serif font-bold text-lg sm:text-xl tracking-wider text-brand-wood leading-tight">安成中醫診所</div>
-            <div class="text-[10px] sm:text-[11px] tracking-[0.2em] text-brand-muted uppercase">An Cheng TCM</div>
+        <a href="index.html" class="flex items-center shrink-0">
+          <!-- 直接使用橫版書法 Logo（images/logo.png），依導覽列高度等比例縮放 -->
+          <img src="images/logo.png" alt="安成中醫診所" class="h-9 sm:h-11 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div style="display:none;" class="items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-brand-wood text-brand-bg flex items-center justify-center font-serif font-bold text-lg shadow-sm">安</div>
+            <div class="font-serif font-bold text-lg tracking-wider text-brand-wood">安成中醫診所</div>
           </div>
         </a>
 
