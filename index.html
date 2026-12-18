@@ -34,23 +34,23 @@
 
   <header id="site-header" class="sticky top-0 z-40 bg-brand-bg/95 backdrop-blur border-b border-brand-sand"></header>
 
-  <!-- 全寬底圖輪播主視覺 Banner：手機版固定 16:9 壓主標，電腦版純淨呈現標語與空間 -->
+  <!-- 全寬底圖輪播主視覺 Banner：手機版固定 16:9，手機與電腦皆將「專業｜謙和｜尊重」與主標放在 Banner 上 -->
   <section class="relative w-full aspect-[16/9] md:aspect-auto md:min-h-[420px] lg:min-h-[480px] flex items-end md:items-center overflow-hidden bg-gradient-to-br from-[#3A312A] via-[#4A3D32] to-[#2E2925] border-b border-brand-sand">
     <!-- 背景輪播圖層（自動偵測 images/banner-01 ~ banner-99） -->
     <div id="hero-slides-container" class="absolute inset-0 z-0 pointer-events-none"></div>
 
     <!-- 半透明溫潤暗色漸層遮罩（手機版加強下方對比讓文字清晰，電腦版加強左側對比） -->
-    <div class="absolute inset-0 z-10 bg-gradient-to-t from-[#2E2925]/80 via-[#2E2925]/25 to-transparent md:bg-gradient-to-r md:from-[#2E2925]/75 md:via-[#2E2925]/40 md:to-transparent pointer-events-none"></div>
+    <div class="absolute inset-0 z-10 bg-gradient-to-t from-[#2E2925]/80 via-[#2E2925]/30 to-transparent md:bg-gradient-to-r md:from-[#2E2925]/75 md:via-[#2E2925]/40 md:to-transparent pointer-events-none"></div>
 
     <!-- 前景核心文字（手機與電腦皆直接壓在 Banner 上） -->
     <div class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 w-full pb-7 md:py-12">
-      <div class="max-w-2xl space-y-2 md:space-y-4">
-        <!-- 電腦版顯示：俐落無框的細線標語（取代原本笨重膠囊框） -->
-        <div class="hidden md:flex items-center gap-3 text-white/90 text-xs tracking-[0.2em] font-medium">
+      <div class="max-w-2xl space-y-1.5 md:space-y-4">
+        <!-- 俐落無框的細線標語（手機與電腦版皆顯示在 Banner 上） -->
+        <div class="flex items-center gap-2.5 md:gap-3 text-white/90 text-[11px] md:text-xs tracking-[0.2em] font-medium drop-shadow-sm">
           <span>專業</span>
-          <span class="w-px h-3 bg-white/40"></span>
+          <span class="w-px h-2.5 md:h-3 bg-white/40"></span>
           <span>謙和</span>
-          <span class="w-px h-3 bg-white/40"></span>
+          <span class="w-px h-2.5 md:h-3 bg-white/40"></span>
           <span>尊重</span>
         </div>
 
@@ -69,46 +69,29 @@
     <div id="hero-dots" class="absolute bottom-2.5 md:bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 md:gap-2"></div>
   </section>
 
-  <!-- Banner 下方資訊條：電腦版顯示兩顆主按鈕；手機版顯示清爽的三詞價值與簡介 -->
-  <section class="bg-gradient-to-b from-[#F3ECE1] to-[#FAF7F2] border-b border-brand-sand">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 md:py-5">
-      <!-- 手機版：俐落三詞橫排＋簡介 -->
-      <div class="md:hidden space-y-2">
-        <div class="flex items-center justify-center gap-3 text-xs tracking-[0.2em] text-brand-wood font-bold">
-          <span>專業</span>
-          <span class="w-px h-3 bg-brand-wood/30"></span>
-          <span>謙和</span>
-          <span class="w-px h-3 bg-brand-wood/30"></span>
-          <span>尊重</span>
-        </div>
-        <p class="text-brand-muted text-xs leading-relaxed text-center">
-          秉持傳統漢方底蘊與現代精準診療，以溫潤細膩的問診空間，陪伴您與家人從日常體質調理找回身心平衡。
-        </p>
+  <!-- Banner 下方資訊條：僅電腦版顯示兩顆主按鈕（手機版完全隱藏，畫面更精簡） -->
+  <section class="hidden md:block bg-gradient-to-b from-[#F3ECE1] to-[#FAF7F2] border-b border-brand-sand">
+    <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between gap-4">
+      <div class="text-sm text-brand-muted tracking-wider">
+        <span class="font-bold text-brand-wood">專業 Vocational</span>
+        <span class="mx-2 text-brand-sand">|</span>
+        <span class="font-bold text-brand-wood">謙和 Modesty</span>
+        <span class="mx-2 text-brand-sand">|</span>
+        <span class="font-bold text-brand-wood">尊重 Respect</span>
       </div>
-
-      <!-- 電腦版：移出 Banner 的兩顆主按鈕 -->
-      <div class="hidden md:flex items-center justify-between gap-4">
-        <div class="text-sm text-brand-muted tracking-wider">
-          <span class="font-bold text-brand-wood">專業 Vocational</span>
-          <span class="mx-2 text-brand-sand">|</span>
-          <span class="font-bold text-brand-wood">謙和 Modesty</span>
-          <span class="mx-2 text-brand-sand">|</span>
-          <span class="font-bold text-brand-wood">尊重 Respect</span>
-        </div>
-        <div class="flex items-center gap-3">
-          <button type="button" onclick="openScheduleModal('nanzi')" class="px-6 py-2.5 rounded-full bg-brand-wood text-white text-sm font-medium hover:bg-brand-woodLight transition shadow-sm">
-            查看門診時間表
-          </button>
-          <a href="contact.html" class="px-6 py-2.5 rounded-full bg-white text-brand-wood border border-brand-wood/30 text-sm font-medium hover:bg-brand-sand/50 transition">
-            院區交通與掛號
-          </a>
-        </div>
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="openScheduleModal('nanzi')" class="px-6 py-2.5 rounded-full bg-brand-wood text-white text-sm font-medium hover:bg-brand-woodLight transition shadow-sm">
+          查看門診時間表
+        </button>
+        <a href="contact.html" class="px-6 py-2.5 rounded-full bg-white text-brand-wood border border-brand-wood/30 text-sm font-medium hover:bg-brand-sand/50 transition">
+          院區交通與掛號
+        </a>
       </div>
     </div>
   </section>
 
   <!-- 三大核心理念 -->
-  <section class="py-12 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+  <section class="py-10 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
     <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
       <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Our Philosophy</span>
       <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">安成中醫的三大核心價值</h2>
