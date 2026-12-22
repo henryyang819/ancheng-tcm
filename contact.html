@@ -45,9 +45,9 @@
   </section>
 
   <!-- 動態分院內容容器 -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10 sm:space-y-14">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10 sm:space-y-12">
 
-    <!-- (1) 輪播圖片 -->
+    <!-- (1) 環境輪播圖片 -->
     <section>
       <div class="relative w-full aspect-[16/9] rounded-2xl overflow-hidden bg-brand-sand/70 border border-brand-sand shadow-sm flex items-center justify-center">
         <div id="clinic-slider-container" class="absolute inset-0 z-0"></div>
@@ -61,78 +61,91 @@
       </div>
     </section>
 
-    <!-- (2) 分院簡介（修正手機版標籤與標題斷行） -->
-    <section class="bg-white rounded-2xl border border-brand-sand p-5 sm:p-9 shadow-sm">
-      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-4">
-        <span id="intro-badge" class="px-3 py-1 rounded-full text-white text-xs font-bold whitespace-nowrap shrink-0"></span>
-        <h2 id="intro-title" class="font-serif text-lg sm:text-2xl font-bold text-brand-ink leading-snug"></h2>
+    <!-- (2) 分院簡介（標題統一拉到框外） -->
+    <section>
+      <h2 id="intro-heading" class="font-serif text-xl sm:text-2xl font-bold mb-4"></h2>
+      <div class="bg-white rounded-2xl border border-brand-sand p-5 sm:p-8 shadow-sm">
+        <p id="intro-body" class="text-sm sm:text-base text-brand-ink/85 leading-loose"></p>
       </div>
-      <p id="intro-body" class="text-sm sm:text-base text-brand-ink/85 leading-loose"></p>
     </section>
 
-    <!-- (3) 交通資訊 ＆ (4) 停車資訊（無圖時亦可點擊預覽放大視窗） -->
+    <!-- (3) 交通資訊 ＆ (4) 停車資訊（標題統一拉到框外） -->
     <section class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
       <!-- 交通資訊 -->
-      <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm flex flex-col">
-        <div class="px-6 py-4 border-b border-brand-sand flex items-center justify-between">
-          <h2 id="traffic-heading" class="font-serif text-lg sm:text-xl font-bold text-brand-ink">交通資訊</h2>
-          <span class="text-[11px] text-brand-muted">點擊圖片可放大</span>
+      <div>
+        <div class="flex items-baseline justify-between mb-4">
+          <h2 id="traffic-heading" class="font-serif text-xl sm:text-2xl font-bold">交通資訊</h2>
+          <span class="text-xs text-brand-muted">點擊圖片可放大</span>
         </div>
-        <div id="traffic-img-wrap" onclick="handleInfoCardClick('traffic')" class="aspect-[3/2] bg-brand-bg flex items-center justify-center relative overflow-hidden cursor-pointer group hover:bg-brand-sand/30 transition">
-          <img id="traffic-img" src="" alt="交通資訊" class="hidden w-full h-full object-contain p-2 group-hover:scale-[1.02] transition" />
-          <div id="traffic-placeholder" class="text-center px-6 text-brand-muted">
-            <div class="text-sm font-bold text-brand-wood mb-1">交通資訊圖準備中</div>
-            <div id="traffic-hint" class="text-xs opacity-75">請上傳 images/traffic-nanzi.jpg</div>
-            <span class="inline-block mt-3 px-3 py-1 rounded-full bg-white/90 text-brand-wood text-[11px] font-bold shadow-sm group-hover:bg-brand-wood group-hover:text-white transition">點擊預覽放大效果</span>
+        <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm">
+          <div id="traffic-img-wrap" onclick="handleInfoCardClick('traffic')" class="aspect-[16/10] bg-brand-bg/70 flex items-center justify-center relative overflow-hidden cursor-pointer group hover:bg-brand-sand/30 transition">
+            <img id="traffic-img" src="" alt="交通資訊" class="hidden w-full h-full object-contain p-2 group-hover:scale-[1.02] transition" />
+            <div id="traffic-placeholder" class="text-center px-6 text-brand-muted">
+              <div class="text-sm font-bold text-brand-wood mb-1">交通資訊圖準備中</div>
+              <div id="traffic-hint" class="text-xs opacity-75">請上傳 images/traffic-nanzi.jpg</div>
+              <span class="inline-block mt-3 px-3 py-1 rounded-full bg-white/90 text-brand-wood text-[11px] font-bold shadow-sm group-hover:bg-brand-wood group-hover:text-white transition">點擊預覽放大效果</span>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- 停車資訊 -->
-      <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm flex flex-col">
-        <div class="px-6 py-4 border-b border-brand-sand flex items-center justify-between">
-          <h2 id="parking-heading" class="font-serif text-lg sm:text-xl font-bold text-brand-ink">停車資訊</h2>
-          <span class="text-[11px] text-brand-muted">點擊圖片可放大</span>
+      <div>
+        <div class="flex items-baseline justify-between mb-4">
+          <h2 id="parking-heading" class="font-serif text-xl sm:text-2xl font-bold">停車資訊</h2>
+          <span class="text-xs text-brand-muted">點擊圖片可放大</span>
         </div>
-        <div id="parking-img-wrap" onclick="handleInfoCardClick('parking')" class="aspect-[3/2] bg-brand-bg flex items-center justify-center relative overflow-hidden cursor-pointer group hover:bg-brand-sand/30 transition">
-          <img id="parking-img" src="" alt="停車資訊" class="hidden w-full h-full object-contain p-2 group-hover:scale-[1.02] transition" />
-          <div id="parking-placeholder" class="text-center px-6 text-brand-muted">
-            <div class="text-sm font-bold text-brand-wood mb-1">停車資訊圖準備中</div>
-            <div id="parking-hint" class="text-xs opacity-75">請上傳 images/parking-nanzi.jpg</div>
-            <span class="inline-block mt-3 px-3 py-1 rounded-full bg-white/90 text-brand-wood text-[11px] font-bold shadow-sm group-hover:bg-brand-wood group-hover:text-white transition">點擊預覽放大效果</span>
+        <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm">
+          <div id="parking-img-wrap" onclick="handleInfoCardClick('parking')" class="aspect-[16/10] bg-brand-bg/70 flex items-center justify-center relative overflow-hidden cursor-pointer group hover:bg-brand-sand/30 transition">
+            <img id="parking-img" src="" alt="停車資訊" class="hidden w-full h-full object-contain p-2 group-hover:scale-[1.02] transition" />
+            <div id="parking-placeholder" class="text-center px-6 text-brand-muted">
+              <div class="text-sm font-bold text-brand-wood mb-1">停車資訊圖準備中</div>
+              <div id="parking-hint" class="text-xs opacity-75">請上傳 images/parking-nanzi.jpg</div>
+              <span class="inline-block mt-3 px-3 py-1 rounded-full bg-white/90 text-brand-wood text-[11px] font-bold shadow-sm group-hover:bg-brand-wood group-hover:text-white transition">點擊預覽放大效果</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- (5) 看診資訊（地址不掉字、加 Google 地圖導航鈕與 LINE 預約鈕） -->
+    <!-- (5) 看診資訊（文字與按鈕分離、斷行清晰、按鈕等寬對齊） -->
     <section>
-      <h2 id="visit-info-heading" class="font-serif text-xl sm:text-2xl font-bold text-brand-ink mb-4"></h2>
-      <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-brand-sand">
-        <div class="p-5 sm:p-7 space-y-3 text-[13px] sm:text-base">
-          <div class="flex flex-wrap items-center gap-x-2.5 gap-y-2">
+      <h2 id="visit-info-heading" class="font-serif text-xl sm:text-2xl font-bold mb-4"></h2>
+      <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm">
+        <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-brand-sand">
+          <!-- 左欄：地址與電話 -->
+          <div class="p-5 sm:p-7 space-y-3 text-sm sm:text-base">
             <p class="whitespace-nowrap"><strong class="text-brand-ink">診所地址：</strong><span id="info-address" class="text-brand-ink/85"></span></p>
-            <button type="button" id="info-map-btn" class="px-3 py-1 rounded-lg bg-brand-sand/80 hover:bg-brand-sand text-brand-ink text-xs font-bold transition shadow-sm shrink-0">
-              google地圖導航
-            </button>
-          </div>
-          <div class="flex flex-wrap items-center gap-x-2.5 gap-y-2">
             <p class="whitespace-nowrap"><strong class="text-brand-ink">預約電話：</strong><a id="info-phone" href="#" class="font-bold underline"></a></p>
-            <a id="info-line-btn" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-[#06C755] hover:opacity-90 text-white text-xs font-bold transition shadow-sm shrink-0">
-              LINE 預約
-            </a>
+          </div>
+          <!-- 右欄：門診時段與三行看診時間 -->
+          <div class="p-5 sm:p-7 space-y-2.5 text-sm sm:text-base">
+            <p><strong class="text-brand-ink">門診時段：</strong><span class="text-brand-ink/85">週一至週六 早／午／晚診</span><span class="whitespace-nowrap text-brand-muted text-xs sm:text-sm ml-1">（週日休診）</span></p>
+            <div class="flex items-start gap-0.5 text-brand-ink/85">
+              <strong class="text-brand-ink shrink-0">看診時間：</strong>
+              <div class="space-y-0.5 leading-snug text-sm sm:text-base">
+                <div>早診 08:30 – 12:00</div>
+                <div>午診 13:30 – 17:00</div>
+                <div>晚診 18:00 – 21:30</div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="p-5 sm:p-7 space-y-3 text-[13px] sm:text-base">
-          <p><strong class="text-brand-ink">門診時段：</strong><span class="text-brand-ink/85">週一至週六 早／午／晚診（週日休診）</span></p>
-          <p><strong class="text-brand-ink">看診時間：</strong><span class="text-brand-ink/85">08:30 ~ 12:00 / 13:30 ~ 17:00 / 18:00 ~ 21:30</span></p>
+        <!-- 底部統一動作列：兩顆按鈕等寬並排 -->
+        <div class="px-5 sm:px-7 py-4 bg-brand-bg/60 border-t border-brand-sand grid grid-cols-2 md:flex md:items-center md:justify-end gap-3">
+          <button type="button" id="info-map-btn" class="w-full md:w-44 py-2.5 px-4 rounded-xl text-white hover:opacity-90 text-xs sm:text-sm font-bold text-center transition shadow-sm">
+            google地圖導航
+          </button>
+          <a id="info-line-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full md:w-44 py-2.5 px-4 rounded-xl bg-[#06C755] hover:opacity-90 text-white text-xs sm:text-sm font-bold text-center transition shadow-sm">
+            LINE 預約
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- (6) 初診與就診小叮嚀（標題拉到框框外） -->
+    <!-- (6) 初診與就診小叮嚀（標題統一拉到框外） -->
     <section>
-      <h2 id="notice-heading" class="font-serif text-xl sm:text-2xl font-bold text-brand-wood mb-4">初診與就診小叮嚀</h2>
+      <h2 id="notice-heading" class="font-serif text-xl sm:text-2xl font-bold mb-4">初診與就診小叮嚀</h2>
       <div class="bg-white p-5 sm:p-8 rounded-2xl border border-brand-sand shadow-sm">
         <ul class="space-y-2.5 text-sm text-brand-ink/85 list-disc list-inside leading-relaxed">
           <li>本院採<strong>全預約制度</strong>（當診亦開放預約掛號），預約名額<strong>保留 3 分鐘，逾時不候</strong>：
@@ -150,11 +163,11 @@
 
   </main>
 
-  <!-- 圖片放大燈箱（支援真實圖片與尚未上傳照片時的預覽視窗） -->
+  <!-- 圖片放大燈箱 -->
   <div id="img-lightbox" onclick="closeImgLightbox(event)" class="hidden fixed inset-0 z-50 bg-[#2E2925]/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8">
     <button type="button" onclick="closeImgLightbox()" aria-label="關閉放大視窗" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-brand-ink text-2xl leading-none shadow-lg flex items-center justify-center transition">×</button>
     <img id="img-lightbox-target" src="" alt="放大檢視" class="hidden max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain bg-white lb-animate" onclick="event.stopPropagation()" />
-    <div id="img-lightbox-placeholder" class="hidden w-full max-w-2xl aspect-[3/2] rounded-2xl shadow-2xl bg-gradient-to-br from-[#F4EAD9] to-[#E8D9C3] flex flex-col items-center justify-center p-8 text-center lb-animate" onclick="event.stopPropagation()">
+    <div id="img-lightbox-placeholder" class="hidden w-full max-w-2xl aspect-[16/10] rounded-2xl shadow-2xl bg-gradient-to-br from-[#F4EAD9] to-[#E8D9C3] flex flex-col items-center justify-center p-8 text-center lb-animate" onclick="event.stopPropagation()">
       <span id="img-lightbox-ph-title" class="font-serif text-2xl sm:text-3xl font-bold text-brand-wood"></span>
       <span id="img-lightbox-ph-hint" class="text-sm text-brand-muted mt-3"></span>
     </div>
@@ -308,11 +321,10 @@
       // 2. 環境輪播
       initClinicSlider(branch, theme);
 
-      // 3. 分院簡介
-      const introBadge = document.getElementById('intro-badge');
-      introBadge.textContent = meta.name;
-      introBadge.style.backgroundColor = theme.bg;
-      document.getElementById('intro-title').textContent = `安成中醫診所｜${meta.name} 簡介`;
+      // 3. 分院簡介（框外標題＋純淨內文）
+      const introHeading = document.getElementById('intro-heading');
+      introHeading.textContent = `${meta.name} 簡介`;
+      introHeading.style.color = theme.text;
       document.getElementById('intro-body').textContent = meta.intro || BRANCH_INTRO[branch] || '';
 
       // 4. 交通資訊圖 ＆ 停車資訊圖
@@ -321,19 +333,20 @@
       loadSingleBranchImg(`images/traffic-${branch}`, 'traffic-img', 'traffic-placeholder', 'traffic-hint', `請上傳 images/traffic-${branch}.jpg（建議 1200×800 px）`);
       loadSingleBranchImg(`images/parking-${branch}`, 'parking-img', 'parking-placeholder', 'parking-hint', `請上傳 images/parking-${branch}.jpg（建議 1200×800 px）`);
 
-      // 5. 看診資訊（＋ Google 地圖導航按鈕 ＋ LINE 預約按鈕）
+      // 5. 看診資訊（底部統一動作列：依院區主色呈現 google地圖導航）
       const visitHeading = document.getElementById('visit-info-heading');
       visitHeading.textContent = `${meta.name} 看診資訊`;
       visitHeading.style.color = theme.text;
       document.getElementById('info-address').textContent = meta.address;
 
-      const mapBtn = document.getElementById('info-map-btn');
-      mapBtn.onclick = () => openMapModal(branch);
-
       const phoneEl = document.getElementById('info-phone');
       phoneEl.textContent = meta.phone;
       phoneEl.href = meta.phoneHref || `tel:${meta.phone.replace(/-/g, '')}`;
       phoneEl.style.color = theme.text;
+
+      const mapBtn = document.getElementById('info-map-btn');
+      mapBtn.style.backgroundColor = theme.bg;
+      mapBtn.onclick = () => openMapModal(branch);
 
       const lineBtn = document.getElementById('info-line-btn');
       if (meta.lineUrl) {
@@ -347,7 +360,7 @@
       document.getElementById('notice-heading').style.color = theme.text;
     }
 
-    // 交通／停車資訊卡點擊：有圖片顯示圖片，無圖片顯示預覽放大視窗
+    // 交通／停車資訊卡點擊
     function handleInfoCardClick(type) {
       const imgEl = document.getElementById(`${type}-img`);
       const label = type === 'traffic' ? '交通資訊' : '停車資訊';
