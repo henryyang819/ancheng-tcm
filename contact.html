@@ -3,35 +3,123 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>院區資訊與線上預約｜安成中醫診所</title>
+  <title>院區與交通｜安成中醫診所</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="js/data.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
   <style>
     body { background-color: #FAF7F2; color: #2E2925; }
+    .c-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.7s ease-in-out;
+    }
+    .c-slide.is-active { opacity: 1; }
+    @keyframes lbFadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .lb-animate { animation: lbFadeIn 0.2s ease-out forwards; }
   </style>
 </head>
 <body class="font-sans antialiased">
 
   <header id="site-header" class="sticky top-0 z-40 bg-brand-bg/95 backdrop-blur border-b border-brand-sand"></header>
 
-  <!-- 頁面標題 -->
+  <!-- 頁面標題與院區切換器（比照 doctors.html 動態產生） -->
   <section class="bg-brand-sand/60 py-10 sm:py-12 border-b border-brand-sand">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Locations & Booking</span>
-      <h1 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">雙院區交通</h1>
-      <p class="text-sm text-brand-muted mt-1 leading-relaxed">安成中醫用心守護您的健康，也關心您就診的每一個小細節，我們歡迎您的到來</p>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div>
+        <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Locations & Traffic</span>
+        <h1 class="font-serif text-2xl sm:text-3xl font-bold mt-1.5 text-brand-ink">雙院區交通</h1>
+        <p class="text-sm text-brand-muted mt-1 leading-relaxed">安成中醫用心守護您的健康，也關心您就診的每一個小細節，我們歡迎您的到來</p>
+      </div>
+
+      <!-- 動態院區切換鈕 -->
+      <div id="branch-switcher" class="flex flex-wrap sm:inline-flex p-1.5 rounded-full bg-white border border-brand-wood/20 shadow-sm w-full sm:w-auto gap-1 shrink-0"></div>
     </div>
   </section>
 
-  <!-- 雙院區並列卡片 + 地圖 -->
-  <section class="py-12 sm:py-14 max-w-6xl mx-auto px-4 sm:px-6">
-    <div id="branches-container" class="grid md:grid-cols-2 gap-8"></div>
-  </section>
+  <!-- 動態分院內容容器 -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10 sm:space-y-14">
 
-  <!-- 就診小叮嚀 -->
-  <section class="py-12 bg-brand-sand/40 border-t border-brand-sand">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 bg-white p-6 sm:p-8 rounded-2xl border border-brand-sand">
+    <!-- (1) 輪播圖片 -->
+    <section>
+      <div class="relative w-full aspect-[16/9] rounded-2xl overflow-hidden bg-brand-sand/70 border border-brand-sand shadow-sm flex items-center justify-center">
+        <div id="clinic-slider-container" class="absolute inset-0 z-0"></div>
+        <div id="clinic-slider-placeholder" class="relative z-10 text-center px-6 text-brand-muted">
+          <div id="slider-ph-title" class="font-serif text-lg sm:text-xl text-brand-wood mb-1">院區環境照片準備中</div>
+          <div id="slider-ph-hint" class="text-xs opacity-75">請上傳 images/clinic-nanzi-01.jpg（建議 16:9，1600×900 px）</div>
+        </div>
+        <button id="clinic-prev" type="button" aria-label="上一張" class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-brand-wood shadow flex items-center justify-center transition">‹</button>
+        <button id="clinic-next" type="button" aria-label="下一張" class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-brand-wood shadow flex items-center justify-center transition">›</button>
+        <div id="clinic-slider-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"></div>
+      </div>
+    </section>
+
+    <!-- (2) 分院簡介 -->
+    <section class="bg-white rounded-2xl border border-brand-sand p-6 sm:p-9 shadow-sm">
+      <div class="flex items-center gap-3 mb-4">
+        <span id="intro-badge" class="px-3 py-1 rounded-full text-white text-xs font-bold"></span>
+        <h2 id="intro-title" class="font-serif text-xl sm:text-2xl font-bold text-brand-ink"></h2>
+      </div>
+      <p id="intro-body" class="text-sm sm:text-base text-brand-ink/85 leading-loose"></p>
+    </section>
+
+    <!-- (3) 交通資訊 ＆ (4) 停車資訊（圖片顯示，點擊可放大） -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+      <!-- 交通資訊 -->
+      <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm flex flex-col">
+        <div class="px-6 py-4 border-b border-brand-sand flex items-center justify-between">
+          <h2 id="traffic-heading" class="font-serif text-lg sm:text-xl font-bold text-brand-ink">交通資訊</h2>
+          <span class="text-[11px] text-brand-muted">點擊圖片可放大</span>
+        </div>
+        <div id="traffic-img-wrap" class="aspect-[3/2] bg-brand-bg flex items-center justify-center relative overflow-hidden cursor-pointer group">
+          <img id="traffic-img" src="" alt="交通資訊" class="hidden w-full h-full object-contain p-2 group-hover:scale-[1.02] transition" onclick="openImgLightbox(this.src)" />
+          <div id="traffic-placeholder" class="text-center px-6 text-brand-muted">
+            <div class="text-sm font-bold text-brand-wood mb-1">交通資訊圖準備中</div>
+            <div id="traffic-hint" class="text-xs opacity-75">請上傳 images/traffic-nanzi.jpg</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 停車資訊 -->
+      <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm flex flex-col">
+        <div class="px-6 py-4 border-b border-brand-sand flex items-center justify-between">
+          <h2 id="parking-heading" class="font-serif text-lg sm:text-xl font-bold text-brand-ink">停車資訊</h2>
+          <span class="text-[11px] text-brand-muted">點擊圖片可放大</span>
+        </div>
+        <div id="parking-img-wrap" class="aspect-[3/2] bg-brand-bg flex items-center justify-center relative overflow-hidden cursor-pointer group">
+          <img id="parking-img" src="" alt="停車資訊" class="hidden w-full h-full object-contain p-2 group-hover:scale-[1.02] transition" onclick="openImgLightbox(this.src)" />
+          <div id="parking-placeholder" class="text-center px-6 text-brand-muted">
+            <div class="text-sm font-bold text-brand-wood mb-1">停車資訊圖準備中</div>
+            <div id="parking-hint" class="text-xs opacity-75">請上傳 images/parking-nanzi.jpg</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- (5) 看診資訊（比照圖二雙欄表格卡片） -->
+    <section>
+      <h2 id="visit-info-heading" class="font-serif text-xl sm:text-2xl font-bold text-brand-ink mb-4"></h2>
+      <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-brand-sand">
+        <div class="p-6 sm:p-7 space-y-2.5 text-sm sm:text-base">
+          <p><strong class="text-brand-ink">診所地址：</strong><span id="info-address" class="text-brand-ink/85"></span></p>
+          <p><strong class="text-brand-ink">預約電話：</strong><a id="info-phone" href="#" class="font-bold underline"></a></p>
+        </div>
+        <div class="p-6 sm:p-7 space-y-2.5 text-sm sm:text-base">
+          <p><strong class="text-brand-ink">門診時段：</strong><span class="text-brand-ink/85">週一至週六 早／午／晚診（週日休診）</span></p>
+          <p><strong class="text-brand-ink">看診時間：</strong><span class="text-brand-ink/85">08:30 ~ 12:00 / 13:30 ~ 17:00 / 18:00 ~ 21:30</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- (6) 初診與就診小叮嚀（保留圖三完整內容） -->
+    <section class="bg-white p-6 sm:p-8 rounded-2xl border border-brand-sand shadow-sm">
       <h2 class="font-serif text-xl font-bold text-brand-wood mb-4">初診與就診小叮嚀</h2>
       <ul class="space-y-2.5 text-sm text-brand-ink/85 list-disc list-inside leading-relaxed">
         <li>本院採<strong>全預約制度</strong>（當診亦開放預約掛號），預約名額<strong>保留 3 分鐘，逾時不候</strong>：
@@ -42,62 +130,210 @@
         </li>
         <li>就診請務必攜帶<strong>健保卡</strong>；若為初診病患，建議提前 10 分鐘至櫃檯填寫初診資料表。</li>
         <li>若需針灸或傷科理筋治療，建議穿著<strong>寬鬆舒適、方便捲起袖口與褲管</strong>的衣物。</li>
-        <li>週一至週六門診時段：早診 09:00–12:00、午診 14:30–17:30、晚診 18:30–21:30（週日全天休診；實際時段請以門診表為準）。</li>
+        <li>週一至週六門診時段：早診 08:30–12:00、午診 13:30–17:00、晚診 18:00–21:30（週日全天休診；實際時段請以門診表為準）。</li>
       </ul>
-    </div>
-  </section>
+    </section>
 
+  </main>
+
+  <!-- 圖片放大燈箱 -->
+  <div id="img-lightbox" onclick="closeImgLightbox(event)" class="hidden fixed inset-0 z-50 bg-[#2E2925]/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8">
+    <button type="button" onclick="closeImgLightbox()" aria-label="關閉放大視窗" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-brand-ink text-2xl leading-none shadow-lg flex items-center justify-center transition">×</button>
+    <img id="img-lightbox-target" src="" alt="放大檢視" class="max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain bg-white lb-animate" onclick="event.stopPropagation()" />
+  </div>
+
+  <!-- (3) 維持與其他頁面一致的深色頁尾 -->
   <footer id="site-footer"></footer>
 
   <script>
     renderLayout('contact');
 
-    document.getElementById('branches-container').innerHTML = Object.keys(BRANCH_META).map(key => {
-      const meta = BRANCH_META[key];
-      const theme = meta.theme || { bg: '#7A5C43', text: '#7A5C43', border: '#7A5C43' };
-      const phoneHref = meta.phoneHref || `tel:${meta.phone.replace(/-/g, '')}`;
-      const mapUrl = meta.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(meta.address)}`;
-      const mapEmbed = meta.mapEmbed || `https://maps.google.com/maps?q=${encodeURIComponent(meta.address)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+    // 各分院簡介草稿（約 200 字，未來也可移入 js/data.js 的 BRANCH_META[key].intro）
+    const BRANCH_INTRO = {
+      nanzi: '安成中醫診所楠梓院座落於高雄市楠梓區清豐二路，以溫潤沉靜的木質空間為基調，營造如家般安心放鬆的候診環境。我們深信「健康始於日常調理」，由專業中醫師團隊透過望、聞、問、切四診辨證，針對內科體質調理、自律神經失調、腸胃機能障礙、婦科經期調理及針傷科疼痛治療，為每位患者量身規劃循序漸進的照護方案。無論是忙碌的上班族、學齡兒童或銀髮長輩，我們都致力於在每一次看診中傾聽您的需求，陪您找回身體最自然穩定的平衡狀態。',
+      dachang: '安成中醫診所大昌院位於高雄市三民區大昌二路，整體空間以柔和溫雅的粉棕色系呈現，期盼為周邊社區與家庭提供溫暖親切的就診體驗。院內集結專精於婦兒科調理、更年期症候群、過敏性鼻炎、腸胃機能與筋骨針灸復健的醫師團隊，結合傳統中醫辨證智慧與現代生活衛教，協助改善反覆不適與體質失衡問題。從初診細心問診到複診追蹤微調，大昌院始終重視每一個看診細節，陪伴您與家人在熟悉的社區裡，安心守護長遠的健康與活力。'
+    };
 
-      const lineBtnHtml = meta.lineUrl
-        ? `<a href="${meta.lineUrl}" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-[#06C755] hover:opacity-90 text-white text-center text-xs sm:text-sm font-bold transition shadow-sm">
-             LINE 預約
-           </a>`
-        : `<span class="py-3 px-4 rounded-xl bg-brand-sand/60 text-brand-muted text-center text-xs sm:text-sm font-medium">
-             LINE 籌備中
-           </span>`;
+    const urlParams = new URLSearchParams(window.location.search);
+    const hashBranch = window.location.hash ? window.location.hash.replace('#', '') : '';
+    const branchKeys = Object.keys(BRANCH_META || {});
+    let currentBranch = (BRANCH_META[urlParams.get('branch')] && urlParams.get('branch'))
+      || (BRANCH_META[hashBranch] && hashBranch)
+      || branchKeys[0]
+      || 'nanzi';
 
-      return `
-        <div id="${key}" class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm flex flex-col">
-          <div class="p-6 sm:p-8 space-y-4 flex-1">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full text-white text-xs font-bold" style="background-color:${theme.bg};">${meta.name}</span>
-              <a href="doctors.html?branch=${key}" class="text-xs font-bold hover:underline" style="color:${theme.text};">查看醫師陣容 →</a>
-            </div>
-            <h2 class="font-serif text-2xl font-bold text-brand-ink">安成中醫診所｜${meta.name}</h2>
-            <div class="space-y-2 text-sm text-brand-muted">
-              <p><strong class="text-brand-ink">診所地址：</strong>${meta.address}</p>
-              <p><strong class="text-brand-ink">預約電話：</strong><a href="${phoneHref}" class="font-bold text-base underline" style="color:${theme.text};">${meta.phone}</a></p>
-              <p><strong class="text-brand-ink">門診時段：</strong>週一至週六 早／午／晚診（週日休診）</p>
-            </div>
+    let sliderTimer = null;
 
-            <div class="pt-3 grid grid-cols-3 gap-2.5">
-              ${lineBtnHtml}
-              <button type="button" onclick="openScheduleModal('${key}')" class="py-3 px-4 rounded-xl text-white hover:opacity-90 text-center text-xs sm:text-sm font-bold transition shadow-sm" style="background-color:${theme.bg};">
-                ${meta.name}門診表
-              </button>
-              <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl border hover:bg-brand-sand/50 text-center text-xs sm:text-sm font-medium transition" style="border-color:${theme.border}4D; color:${theme.text};">
-                交通與地圖
-              </a>
-            </div>
-          </div>
+    function getBranchTheme(key) {
+      const meta = BRANCH_META[key] || {};
+      if (meta.theme) return meta.theme;
+      return key === 'dachang'
+        ? { bg: '#D1A6A1', text: '#9E6E69', badgeBg: 'rgba(209,166,161,0.22)', border: '#D1A6A1' }
+        : { bg: '#7A5C43', text: '#7A5C43', badgeBg: 'rgba(122,92,67,0.12)', border: '#7A5C43' };
+    }
 
-          <div class="h-64 bg-brand-sand">
-            <iframe class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${mapEmbed}"></iframe>
-          </div>
-        </div>
-      `;
-    }).join('');
+    // 單張圖片自動副檔名偵測
+    function loadSingleBranchImg(basePath, imgId, phId, hintId, defaultHint) {
+      const imgEl = document.getElementById(imgId);
+      const phEl = document.getElementById(phId);
+      document.getElementById(hintId).textContent = defaultHint;
+      imgEl.classList.add('hidden');
+      phEl.classList.remove('hidden');
+
+      const exts = ['jpg', 'JPG', 'jpeg', 'png', 'webp'];
+      function tryExt(i) {
+        if (i >= exts.length) return;
+        const url = `${basePath}.${exts[i]}`;
+        const tester = new Image();
+        tester.onload = () => {
+          imgEl.src = url;
+          imgEl.classList.remove('hidden');
+          phEl.classList.add('hidden');
+        };
+        tester.onerror = () => tryExt(i + 1);
+        tester.src = url;
+      }
+      tryExt(0);
+    }
+
+    // 環境輪播自動偵測（images/clinic-{branch}-01 ~ 99）
+    function initClinicSlider(branch, theme) {
+      if (sliderTimer) { clearInterval(sliderTimer); sliderTimer = null; }
+      const container = document.getElementById('clinic-slider-container');
+      const dotsEl = document.getElementById('clinic-slider-dots');
+      const ph = document.getElementById('clinic-slider-placeholder');
+      const prevBtn = document.getElementById('clinic-prev');
+      const nextBtn = document.getElementById('clinic-next');
+
+      container.innerHTML = '';
+      dotsEl.innerHTML = '';
+      prevBtn.classList.add('hidden');
+      nextBtn.classList.add('hidden');
+      ph.style.display = '';
+      document.getElementById('slider-ph-title').textContent = `${BRANCH_META[branch].name} 環境照片準備中`;
+      document.getElementById('slider-ph-title').style.color = theme.text;
+      document.getElementById('slider-ph-hint').textContent = `請上傳 images/clinic-${branch}-01.jpg（建議 16:9，1600×900 px）`;
+
+      const exts = ['jpg', 'JPG', 'jpeg', 'png', 'webp'];
+      const validUrls = [];
+      let currentIdx = 0;
+
+      function tryLoad(num, extIdx) {
+        if (branch !== currentBranch) return;
+        if (extIdx >= exts.length || num > 20) return build();
+        const url = `images/clinic-${branch}-${String(num).padStart(2, '0')}.${exts[extIdx]}`;
+        const tester = new Image();
+        tester.onload = () => {
+          validUrls.push(url);
+          tryLoad(num + 1, 0);
+        };
+        tester.onerror = () => tryLoad(num, extIdx + 1);
+        tester.src = url;
+      }
+
+      function build() {
+        if (branch !== currentBranch || validUrls.length === 0) return;
+        ph.style.display = 'none';
+        container.innerHTML = validUrls.map((src, i) => `<img src="${src}" alt="${BRANCH_META[branch].name} 環境 ${i + 1}" class="c-slide">`).join('');
+        const slides = Array.from(container.querySelectorAll('img'));
+
+        function show(idx) {
+          currentIdx = idx;
+          slides.forEach((el, i) => el.classList.toggle('is-active', i === idx));
+          Array.from(dotsEl.querySelectorAll('button')).forEach((d, i) => {
+            d.style.backgroundColor = i === idx ? theme.bg : 'rgba(255,255,255,0.7)';
+            d.className = i === idx ? 'w-5 h-1.5 rounded-full transition-all duration-300' : 'w-1.5 h-1.5 rounded-full transition-all duration-300';
+          });
+        }
+
+        if (validUrls.length > 1) {
+          dotsEl.innerHTML = validUrls.map((_, i) => `<button type="button" aria-label="切換至第 ${i + 1} 張"></button>`).join('');
+          Array.from(dotsEl.querySelectorAll('button')).forEach((btn, i) => {
+            btn.addEventListener('click', () => { show(i); resetTimer(); });
+          });
+          prevBtn.classList.remove('hidden');
+          nextBtn.classList.remove('hidden');
+          prevBtn.onclick = () => { show((currentIdx - 1 + slides.length) % slides.length); resetTimer(); };
+          nextBtn.onclick = () => { show((currentIdx + 1) % slides.length); resetTimer(); };
+
+          function resetTimer() {
+            if (sliderTimer) clearInterval(sliderTimer);
+            sliderTimer = setInterval(() => show((currentIdx + 1) % slides.length), 4000);
+          }
+          resetTimer();
+        }
+        requestAnimationFrame(() => show(0));
+      }
+
+      tryLoad(1, 0);
+    }
+
+    function switchBranch(branch) {
+      if (!BRANCH_META[branch]) branch = branchKeys[0];
+      currentBranch = branch;
+      const meta = BRANCH_META[branch];
+      const theme = getBranchTheme(branch);
+
+      // 1. 更新頁首右側切換按鈕
+      document.getElementById('branch-switcher').innerHTML = branchKeys.map(key => {
+        const b = BRANCH_META[key];
+        const bTheme = getBranchTheme(key);
+        const isActive = key === branch;
+        return `
+          <button type="button" onclick="switchBranch('${key}')"
+                  style="${isActive ? `background-color:${bTheme.bg}; color:#FFFFFF;` : ''}"
+                  class="flex-1 sm:flex-none px-6 py-2.5 rounded-full text-sm font-bold transition text-center whitespace-nowrap ${isActive ? 'shadow-sm' : 'text-brand-muted hover:text-brand-ink'}">
+            ${b.name}
+          </button>
+        `;
+      }).join('');
+
+      // 2. 更新 (1) 環境輪播
+      initClinicSlider(branch, theme);
+
+      // 3. 更新 (2) 分院簡介
+      const introBadge = document.getElementById('intro-badge');
+      introBadge.textContent = meta.name;
+      introBadge.style.backgroundColor = theme.bg;
+      document.getElementById('intro-title').textContent = `安成中醫診所｜${meta.name} 簡介`;
+      document.getElementById('intro-body').textContent = meta.intro || BRANCH_INTRO[branch] || '';
+
+      // 4. 更新 (3) 交通資訊圖 ＆ (4) 停車資訊圖
+      document.getElementById('traffic-heading').style.color = theme.text;
+      document.getElementById('parking-heading').style.color = theme.text;
+      loadSingleBranchImg(`images/traffic-${branch}`, 'traffic-img', 'traffic-placeholder', 'traffic-hint', `請上傳 images/traffic-${branch}.jpg（建議 1200×800 px）`);
+      loadSingleBranchImg(`images/parking-${branch}`, 'parking-img', 'parking-placeholder', 'parking-hint', `請上傳 images/parking-${branch}.jpg（建議 1200×800 px）`);
+
+      // 5. 更新 (5) 看診資訊
+      const visitHeading = document.getElementById('visit-info-heading');
+      visitHeading.textContent = `${meta.name} 看診資訊`;
+      visitHeading.style.color = theme.text;
+      document.getElementById('info-address').textContent = meta.address;
+      const phoneEl = document.getElementById('info-phone');
+      phoneEl.textContent = meta.phone;
+      phoneEl.href = meta.phoneHref || `tel:${meta.phone.replace(/-/g, '')}`;
+      phoneEl.style.color = theme.text;
+    }
+
+    // 燈箱放大 / 關閉
+    function openImgLightbox(src) {
+      if (!src) return;
+      document.getElementById('img-lightbox-target').src = src;
+      document.getElementById('img-lightbox').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeImgLightbox(e) {
+      if (e && e.target.id !== 'img-lightbox') return;
+      document.getElementById('img-lightbox').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeImgLightbox();
+    });
+
+    switchBranch(currentBranch);
   </script>
 </body>
 </html>
