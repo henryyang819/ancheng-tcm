@@ -43,13 +43,12 @@
     <!-- 背景輪播圖層（自動偵測 images/banner-01 ~ banner-99） -->
     <div id="hero-slides-container" class="absolute inset-0 z-0 pointer-events-none"></div>
 
-    <!-- 半透明溫潤暗色漸層遮罩（手機版加強下方對比讓文字清晰，電腦版加強左側對比） -->
+    <!-- 半透明溫潤暗色漸層遮罩 -->
     <div class="absolute inset-0 z-10 bg-gradient-to-t from-[#2E2925]/80 via-[#2E2925]/30 to-transparent md:bg-gradient-to-r md:from-[#2E2925]/75 md:via-[#2E2925]/40 md:to-transparent pointer-events-none"></div>
 
-    <!-- 前景核心文字（手機與電腦皆直接壓在 Banner 上） -->
+    <!-- 前景核心文字 -->
     <div class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 w-full pb-7 md:py-12">
       <div class="max-w-2xl space-y-1.5 md:space-y-4">
-        <!-- 俐落無框的細線標語（手機與電腦版皆顯示在 Banner 上） -->
         <div class="flex items-center gap-2.5 md:gap-3 text-white/90 text-[11px] md:text-xs tracking-[0.2em] font-medium drop-shadow-sm">
           <span>專業</span>
           <span class="w-px h-2.5 md:h-3 bg-white/40"></span>
@@ -69,7 +68,7 @@
       </div>
     </div>
 
-    <!-- 輪播進度圓點（2 張以上時自動顯示） -->
+    <!-- 輪播進度圓點 -->
     <div id="hero-dots" class="absolute bottom-2.5 md:bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 md:gap-2"></div>
   </section>
 
@@ -100,7 +99,7 @@
     </div>
   </section>
 
-  <!-- 全方位診療項目（簡約線條插圖卡片風格：電腦 4 欄、手機 2 欄） -->
+  <!-- 全方位診療項目（電腦 4 欄、手機 2 欄） -->
   <section class="py-12 sm:py-20 bg-white/60 border-y border-brand-sand">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
@@ -130,7 +129,7 @@
           </div>
         </a>
 
-        <!-- 2. 減重（連結至減重專區） -->
+        <!-- 2. 減重 -->
         <a href="weight-loss.html" class="group bg-[#F4EAD9] hover:bg-[#EFE2CC] transition rounded-2xl p-4 sm:p-6 flex flex-col justify-between min-h-[175px] sm:min-h-[210px] border border-[#E8D9C3]">
           <div class="flex justify-end">
             <span class="whitespace-nowrap text-[10px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 rounded bg-white/70 border border-[#7A5C43]/30 text-[#5C4634] font-medium">自費</span>
@@ -268,13 +267,170 @@
     <div id="home-articles-grid" class="grid md:grid-cols-3 gap-6"></div>
   </section>
 
+  <!-- 服務院所據點（電腦版：左列滑鼠移過切換右側大圖；手機版：直接顯示各院照片與卡片） -->
+  <section class="py-12 sm:py-20 bg-[#F3ECE1]/60 border-t border-brand-sand">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center gap-2 mb-6 sm:mb-8">
+        <span class="w-2.5 h-2.5 rounded-full bg-brand-wood"></span>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-brand-ink">服務院所據點</h2>
+      </div>
+
+      <!-- 電腦版互動布局（md 以上顯示） -->
+      <div class="hidden md:grid md:grid-cols-12 gap-8 items-stretch">
+        <!-- 左側分院清單 -->
+        <div class="md:col-span-6 flex flex-col justify-center divide-y divide-dashed divide-brand-wood/25 border-y border-dashed border-brand-wood/25">
+          <!-- 楠梓院 -->
+          <div
+            data-branch="nanzi"
+            onmouseenter="switchHomeBranch('nanzi')"
+            onclick="switchHomeBranch('nanzi')"
+            class="branch-item cursor-pointer transition-colors duration-200 px-5 py-7 flex items-center justify-between gap-4 rounded-xl bg-[#F4E3D0]/70"
+          >
+            <div class="space-y-1.5 min-w-0">
+              <span class="inline-block px-3 py-0.5 rounded-full bg-white text-brand-wood text-xs font-bold shadow-sm">高雄楠梓</span>
+              <h3 class="font-serif text-lg font-bold text-brand-ink">安成中醫診所｜楠梓院</h3>
+            </div>
+            <div class="text-sm text-brand-ink/85 space-y-1 min-w-0">
+              <div>高雄市楠梓區清豐二路320號</div>
+              <a href="tel:073551550" class="block font-medium text-brand-wood hover:underline">07-3551550</a>
+            </div>
+            <div class="flex flex-col gap-2 shrink-0">
+              <a href="https://line.me/R/ti/p/@yrn4525n" target="_blank" rel="noopener noreferrer" class="w-28 py-2 rounded-full bg-[#06C755] hover:opacity-90 text-white text-xs font-bold text-center transition shadow-sm">
+                LINE 預約
+              </a>
+              <button type="button" onclick="event.stopPropagation(); openScheduleModal('nanzi')" class="w-28 py-2 rounded-full bg-white hover:bg-brand-sand/60 text-brand-wood border border-brand-wood/40 text-xs font-bold text-center transition">
+                門診時間表
+              </button>
+            </div>
+          </div>
+
+          <!-- 大昌院 -->
+          <div
+            data-branch="dachang"
+            onmouseenter="switchHomeBranch('dachang')"
+            onclick="switchHomeBranch('dachang')"
+            class="branch-item cursor-pointer transition-colors duration-200 px-5 py-7 flex items-center justify-between gap-4 rounded-xl hover:bg-[#F4E3D0]/40"
+          >
+            <div class="space-y-1.5 min-w-0">
+              <span class="inline-block px-3 py-0.5 rounded-full bg-white text-brand-sage text-xs font-bold shadow-sm">高雄三民</span>
+              <h3 class="font-serif text-lg font-bold text-brand-ink">安成中醫診所｜大昌院</h3>
+            </div>
+            <div class="text-sm text-brand-ink/85 space-y-1 min-w-0">
+              <div>高雄市三民區大昌二路101號</div>
+              <a href="tel:073955101" class="block font-medium text-brand-wood hover:underline">07-3955101</a>
+            </div>
+            <div class="flex flex-col gap-2 shrink-0">
+              <a href="https://lin.ee/RWKYEEN" target="_blank" rel="noopener noreferrer" class="w-28 py-2 rounded-full bg-[#06C755] hover:opacity-90 text-white text-xs font-bold text-center transition shadow-sm">
+                LINE 預約
+              </a>
+              <button type="button" onclick="event.stopPropagation(); openScheduleModal('dachang')" class="w-28 py-2 rounded-full bg-white hover:bg-brand-sand/60 text-brand-sage border border-brand-sage/40 text-xs font-bold text-center transition">
+                門診時間表
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側互動照片預覽區 -->
+        <div class="md:col-span-6 relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#D9C7B2] to-[#BFA78C] min-h-[340px] shadow-md border border-brand-sand">
+          <img id="branch-preview-nanzi" src="images/clinic-nanzi.jpg" alt="安成中醫診所 楠梓院" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-100" />
+          <img id="branch-preview-dachang" src="images/clinic-dachang.jpg" alt="安成中醫診所 大昌院" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0" />
+          <!-- 右下角院區標示 -->
+          <div id="branch-preview-label" class="absolute bottom-4 left-4 px-4 py-1.5 rounded-full bg-[#2E2925]/70 backdrop-blur-sm text-white text-xs font-medium tracking-wider">
+            安成中醫診所｜楠梓院
+          </div>
+        </div>
+      </div>
+
+      <!-- 手機版直接顯示圖片與資訊卡片（md 以下顯示） -->
+      <div class="md:hidden space-y-5">
+        <!-- 楠梓院手機版 -->
+        <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm">
+          <div class="relative aspect-[16/10] bg-gradient-to-br from-[#D9C7B2] to-[#BFA78C] flex items-center justify-center">
+            <img src="images/clinic-nanzi.jpg" alt="安成中醫診所 楠梓院" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover" />
+            <span class="font-serif text-white/90 text-sm tracking-widest">安成中醫・楠梓院</span>
+          </div>
+          <div class="p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-serif text-base font-bold text-brand-ink">安成中醫診所｜楠梓院</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-brand-sand text-brand-wood text-[11px] font-bold shrink-0">楠梓</span>
+            </div>
+            <div class="text-xs text-brand-muted space-y-1">
+              <div>地址：高雄市楠梓區清豐二路320號</div>
+              <div>電話：<a href="tel:073551550" class="font-bold text-brand-wood underline">07-3551550</a></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <a href="https://line.me/R/ti/p/@yrn4525n" target="_blank" rel="noopener noreferrer" class="py-2 rounded-full bg-[#06C755] text-white text-xs font-bold text-center">LINE 預約</a>
+              <button type="button" onclick="openScheduleModal('nanzi')" class="py-2 rounded-full bg-white text-brand-wood border border-brand-wood/40 text-xs font-bold text-center">門診時間表</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 大昌院手機版 -->
+        <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm">
+          <div class="relative aspect-[16/10] bg-gradient-to-br from-[#C8D0C6] to-[#9EAB9B] flex items-center justify-center">
+            <img src="images/clinic-dachang.jpg" alt="安成中醫診所 大昌院" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover" />
+            <span class="font-serif text-white/90 text-sm tracking-widest">安成中醫・大昌院</span>
+          </div>
+          <div class="p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-serif text-base font-bold text-brand-ink">安成中醫診所｜大昌院</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-brand-sage/15 text-brand-sage text-[11px] font-bold shrink-0">三民</span>
+            </div>
+            <div class="text-xs text-brand-muted space-y-1">
+              <div>地址：高雄市三民區大昌二路101號</div>
+              <div>電話：<a href="tel:073955101" class="font-bold text-brand-wood underline">07-3955101</a></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <a href="https://lin.ee/RWKYEEN" target="_blank" rel="noopener noreferrer" class="py-2 rounded-full bg-[#06C755] text-white text-xs font-bold text-center">LINE 預約</a>
+              <button type="button" onclick="openScheduleModal('dachang')" class="py-2 rounded-full bg-white text-brand-sage border border-brand-sage/40 text-xs font-bold text-center">門診時間表</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer id="site-footer"></footer>
 
   <script>
     renderLayout('home');
 
     // =========================================================
-    // 全寬底圖輪播引擎（自動偵測 images/banner-01 ~ banner-99，支援多種副檔名）
+    // 電腦版分院清單：滑鼠移過或點擊切換右側環境照片
+    // =========================================================
+    function switchHomeBranch(branchKey) {
+      const items = document.querySelectorAll('.branch-item');
+      items.forEach(el => {
+        if (el.dataset.branch === branchKey) {
+          el.classList.add('bg-[#F4E3D0]/70');
+          el.classList.remove('hover:bg-[#F4E3D0]/40');
+        } else {
+          el.classList.remove('bg-[#F4E3D0]/70');
+          el.classList.add('hover:bg-[#F4E3D0]/40');
+        }
+      });
+
+      const imgNanzi = document.getElementById('branch-preview-nanzi');
+      const imgDachang = document.getElementById('branch-preview-dachang');
+      const label = document.getElementById('branch-preview-label');
+
+      if (branchKey === 'nanzi') {
+        imgNanzi.classList.remove('opacity-0');
+        imgNanzi.classList.add('opacity-100');
+        imgDachang.classList.remove('opacity-100');
+        imgDachang.classList.add('opacity-0');
+        label.textContent = '安成中醫診所｜楠梓院';
+      } else {
+        imgDachang.classList.remove('opacity-0');
+        imgDachang.classList.add('opacity-100');
+        imgNanzi.classList.remove('opacity-100');
+        imgNanzi.classList.add('opacity-0');
+        label.textContent = '安成中醫診所｜大昌院';
+      }
+    }
+
+    // =========================================================
+    // 全寬底圖輪播引擎（自動偵測 images/banner-01 ~ banner-99）
     // =========================================================
     (function initHeroSlider() {
       const container = document.getElementById('hero-slides-container');
@@ -319,27 +475,21 @@
       function showSlide(idx) {
         currentIdx = idx;
         slideEls.forEach((el, i) => {
-          if (i === idx) {
-            el.classList.add('is-active');
-          } else {
-            el.classList.remove('is-active');
-          }
+          if (i === idx) el.classList.add('is-active');
+          else el.classList.remove('is-active');
         });
         dotEls.forEach((dot, i) => {
-          if (i === idx) {
-            dot.className = 'w-5 md:w-6 h-1.5 rounded-full bg-white transition-all duration-300';
-          } else {
-            dot.className = 'w-1.5 h-1.5 rounded-full bg-white/45 hover:bg-white/75 transition-all duration-300';
-          }
+          dot.className = i === idx
+            ? 'w-5 md:w-6 h-1.5 rounded-full bg-white transition-all duration-300'
+            : 'w-1.5 h-1.5 rounded-full bg-white/45 hover:bg-white/75 transition-all duration-300';
         });
       }
 
       function startTimer() {
         if (timer) clearInterval(timer);
         timer = setInterval(() => {
-          const next = (currentIdx + 1) % slideEls.length;
-          showSlide(next);
-        }, 3000); // 每張停留 3 秒
+          showSlide((currentIdx + 1) % slideEls.length);
+        }, 3000);
       }
 
       function startSlider() {
@@ -363,13 +513,8 @@
           });
         }
 
-        requestAnimationFrame(() => {
-          showSlide(0);
-        });
-
-        if (validUrls.length > 1) {
-          startTimer();
-        }
+        requestAnimationFrame(() => showSlide(0));
+        if (validUrls.length > 1) startTimer();
       }
 
       probeImage(1);

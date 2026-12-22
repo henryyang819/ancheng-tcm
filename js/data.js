@@ -478,7 +478,7 @@ function renderLayout(activePage) {
       <div class="bg-[#2E2925] text-[#EAE3D9] pt-8 md:pt-14 pb-10">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
           <!-- 雙院區深色資訊卡片：手機版隱藏（避免與底部快捷列重複），電腦版（md 以上）維持顯示 -->
-          <div class="hidden md:grid md:grid-cols-2 gap-6 sm:gap-8 pb-10 border-b border-white/10">
+          <div class="${activePage === 'home' ? 'hidden' : 'hidden md:grid'} md:grid-cols-2 gap-6 sm:gap-8 pb-10 border-b border-white/10">
             <div class="bg-white/5 p-6 rounded-2xl border border-white/10 space-y-2.5">
               <div class="flex items-center justify-between">
                 <h3 class="font-serif text-lg font-bold text-white">安成中醫診所｜楠梓院</h3>
