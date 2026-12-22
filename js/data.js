@@ -435,6 +435,73 @@ function closeScheduleModal() {
   document.body.style.overflow = '';
 }
 
+// 7-2. 全站通用「Google 地圖導航浮動視窗（Modal）」引擎
+function ensureMapModalExists() {
+  if (document.getElementById('global-map-modal')) return;
+
+  const modalWrapper = document.createElement('div');
+  modalWrapper.id = 'global-map-modal';
+  modalWrapper.className = 'fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4';
+  modalWrapper.onclick = function (e) {
+    if (e.target === modalWrapper) closeMapModal();
+  };
+
+  modalWrapper.innerHTML = `
+    <div class="bg-[#FAF7F2] max-w-4xl w-full rounded-2xl overflow-hidden flex flex-col shadow-2xl border border-brand-sand">
+      <!-- 頂部標題與關閉鈕 -->
+      <div class="px-4 sm:px-5 py-3 bg-white border-b border-brand-sand flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <h3 id="modal-map-title" class="font-serif text-base sm:text-xl font-bold text-brand-ink truncate">google地圖導航</h3>
+          <p id="modal-map-address" class="text-xs text-brand-muted truncate mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeMapModal()" aria-label="關閉視窗" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-brand-sand/80 hover:bg-brand-sand text-brand-ink flex items-center justify-center text-xl leading-none shrink-0 transition">
+          &times;
+        </button>
+      </div>
+
+      <!-- Google 內嵌地圖 -->
+      <div class="w-full h-[65vh] sm:h-[520px] bg-brand-sand">
+        <iframe id="modal-map-iframe" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src=""></iframe>
+      </div>
+
+      <!-- 底部輔助按鈕 -->
+      <div class="px-4 sm:px-5 py-3 bg-white border-t border-brand-sand flex items-center justify-end gap-2.5">
+        <a id="modal-map-external" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-[#1A73E8] hover:opacity-90 text-white text-xs sm:text-sm font-bold transition shadow-sm">
+          在 Google 地圖中開啟
+        </a>
+        <button type="button" onclick="closeMapModal()" class="px-4 py-2 rounded-lg bg-brand-sand/80 hover:bg-brand-sand text-brand-ink text-xs sm:text-sm font-medium transition">
+          關閉
+        </button>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(modalWrapper);
+}
+
+function openMapModal(branch = 'nanzi') {
+  ensureMapModalExists();
+  const meta = BRANCH_META[branch];
+  if (!meta) return;
+
+  const mapEmbed = meta.mapEmbed || `https://maps.google.com/maps?q=${encodeURIComponent(meta.address)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+  const mapUrl = meta.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(meta.address)}`;
+
+  document.getElementById('modal-map-title').textContent = `安成中醫診所｜${meta.name} - 交通位置`;
+  document.getElementById('modal-map-address').textContent = meta.address;
+  document.getElementById('modal-map-iframe').src = mapEmbed;
+  document.getElementById('modal-map-external').href = mapUrl;
+
+  document.getElementById('global-map-modal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeMapModal() {
+  const modal = document.getElementById('global-map-modal');
+  if (modal) modal.classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
 // 8. 全站共用導覽列、頁尾與手機版底部快捷列
 function renderLayout(activePage) {
   document.body.classList.add('pb-16', 'md:pb-0');
@@ -514,7 +581,7 @@ function renderLayout(activePage) {
               <div class="pt-2 flex flex-wrap gap-2.5">
                 ${nanziLineBtn}
                 <button type="button" onclick="openScheduleModal('nanzi')" class="px-4 py-2.5 rounded-lg bg-brand-wood hover:bg-brand-woodLight text-xs text-white transition">楠梓院門診表</button>
-                <a href="contact.html#nanzi" class="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white transition">交通與地圖</a>
+                <button type="button" onclick="openMapModal('nanzi')" class="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white transition">google地圖導航</button>
               </div>
             </div>
 
@@ -528,7 +595,7 @@ function renderLayout(activePage) {
               <div class="pt-2 flex flex-wrap gap-2.5">
                 ${dachangLineBtn}
                 <button type="button" onclick="openScheduleModal('dachang')" class="px-4 py-2.5 rounded-lg bg-brand-sage hover:opacity-90 text-xs text-white transition">大昌院門診表</button>
-                <a href="contact.html#dachang" class="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white transition">交通與地圖</a>
+                <button type="button" onclick="openMapModal('dachang')" class="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white transition">google地圖導航</button>
               </div>
             </div>
           </div>
