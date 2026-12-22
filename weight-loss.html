@@ -33,6 +33,36 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+    /* 三角形頂點互動樣式 */
+    .tri-node {
+      cursor: pointer;
+      transition: transform 0.25s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .tri-node:hover {
+      transform: scale(1.08);
+    }
+    .tri-node .node-circle {
+      transition: fill 0.25s ease, stroke 0.25s ease;
+    }
+    .tri-node.is-active {
+      transform: scale(1.1);
+    }
+    .tri-node.is-active .node-circle {
+      fill: #5C422E;
+      stroke: #F0DFC8;
+    }
+
+    /* 文字面板切換淡入 */
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .panel-fade {
+      animation: panelFadeIn 0.25s ease-out forwards;
+    }
+
     /* 案例卡片放大燈箱淡入 */
     @keyframes lbFadeIn {
       from { opacity: 0; transform: scale(0.96); }
@@ -55,50 +85,70 @@
     <div id="wl-banner-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"></div>
   </section>
 
-  <!-- 1. 安成中醫執行三大重點（左：完整視覺三角形圖解 / 右：重點說明清單） -->
+  <!-- 1. 安成中醫執行三大重點（電腦版：左側放大互動三角形＋右側單一動態文字區；手機版：三角形＋三張完整展開卡片） -->
   <section class="py-12 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+    <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
       <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Core Pillars</span>
       <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">安成中醫執行三大重點</h2>
+      <p class="hidden lg:block text-xs text-brand-muted mt-2">將滑鼠移至三角形頂點，即可查看對應說明</p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-      <!-- 左側：完整無遮擋的黃金三角形視覺圖 -->
-      <div class="lg:col-span-5 flex items-center justify-center">
-        <div class="relative w-full max-w-[360px] aspect-square">
-          <svg viewBox="0 0 360 330" class="w-full h-full drop-shadow-sm" fill="none">
-            <circle cx="180" cy="186" r="126" stroke="#E8D9C3" stroke-width="1.5" stroke-dasharray="4 6"/>
-            <polygon points="180,48 56,262 304,262" fill="#F4EAD9" stroke="#7A5C43" stroke-width="2.5" stroke-linejoin="round"/>
-            <polygon points="180,74 78,249 282,249" fill="none" stroke="#7A5C43" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="5 5"/>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <!-- 左側：放大互動黃金三角形圖解（電腦版佔 6 欄） -->
+      <div class="lg:col-span-6 flex items-center justify-center">
+        <div class="relative w-full max-w-[340px] lg:max-w-[460px]">
+          <svg viewBox="0 0 380 340" class="w-full h-auto drop-shadow-sm" fill="none">
+            <circle cx="190" cy="192" r="134" stroke="#E8D9C3" stroke-width="1.5" stroke-dasharray="4 6"/>
+            <polygon points="190,50 56,272 324,272" fill="#F4EAD9" stroke="#7A5C43" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="190,78 80,258 300,258" fill="none" stroke="#7A5C43" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="5 5"/>
 
-            <circle cx="180" cy="188" r="46" fill="#FFFFFF" stroke="#E8D9C3" stroke-width="2"/>
-            <text x="180" y="182" text-anchor="middle" fill="#7A5C43" font-family="'Noto Serif TC', serif" font-size="15" font-weight="700">健康減重</text>
-            <text x="180" y="203" text-anchor="middle" fill="#6E6359" font-size="11" letter-spacing="1.5">缺一不可</text>
+            <!-- 中央核心標誌 -->
+            <circle cx="190" cy="196" r="48" fill="#FFFFFF" stroke="#E8D9C3" stroke-width="2"/>
+            <text x="190" y="190" text-anchor="middle" fill="#7A5C43" font-family="'Noto Serif TC', serif" font-size="16" font-weight="700">健康減重</text>
+            <text x="190" y="212" text-anchor="middle" fill="#6E6359" font-size="11.5" letter-spacing="1.5">缺一不可</text>
 
-            <g>
-              <circle cx="180" cy="48" r="32" fill="#7A5C43" stroke="#FFFFFF" stroke-width="4"/>
-              <text x="180" y="43" text-anchor="middle" fill="#F0DFC8" font-size="10" font-weight="700">01</text>
-              <text x="180" y="59" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Serif TC', serif" font-size="14" font-weight="700">體質</text>
+            <!-- 頂點 01：體質 -->
+            <g id="tri-node-01" class="tri-node is-active" onmouseenter="selectPillar('01')" onclick="selectPillar('01')">
+              <circle class="node-circle" cx="190" cy="50" r="35" fill="#7A5C43" stroke="#FFFFFF" stroke-width="4"/>
+              <text x="190" y="44" text-anchor="middle" fill="#F0DFC8" font-size="11" font-weight="700">01</text>
+              <text x="190" y="62" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Serif TC', serif" font-size="15" font-weight="700">體質</text>
             </g>
 
-            <g>
-              <circle cx="56" cy="262" r="32" fill="#7A5C43" stroke="#FFFFFF" stroke-width="4"/>
-              <text x="56" y="257" text-anchor="middle" fill="#F0DFC8" font-size="10" font-weight="700">02</text>
-              <text x="56" y="273" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Serif TC', serif" font-size="14" font-weight="700">飲食</text>
+            <!-- 頂點 02：飲食 -->
+            <g id="tri-node-02" class="tri-node" onmouseenter="selectPillar('02')" onclick="selectPillar('02')">
+              <circle class="node-circle" cx="56" cy="272" r="35" fill="#7A5C43" stroke="#FFFFFF" stroke-width="4"/>
+              <text x="56" y="266" text-anchor="middle" fill="#F0DFC8" font-size="11" font-weight="700">02</text>
+              <text x="56" y="284" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Serif TC', serif" font-size="15" font-weight="700">飲食</text>
             </g>
 
-            <g>
-              <circle cx="304" cy="262" r="32" fill="#7A5C43" stroke="#FFFFFF" stroke-width="4"/>
-              <text x="304" y="257" text-anchor="middle" fill="#F0DFC8" font-size="10" font-weight="700">03</text>
-              <text x="304" y="273" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Serif TC', serif" font-size="14" font-weight="700">運動</text>
+            <!-- 頂點 03：運動 -->
+            <g id="tri-node-03" class="tri-node" onmouseenter="selectPillar('03')" onclick="selectPillar('03')">
+              <circle class="node-circle" cx="324" cy="272" r="35" fill="#7A5C43" stroke="#FFFFFF" stroke-width="4"/>
+              <text x="324" y="266" text-anchor="middle" fill="#F0DFC8" font-size="11" font-weight="700">03</text>
+              <text x="324" y="284" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Serif TC', serif" font-size="15" font-weight="700">運動</text>
             </g>
           </svg>
         </div>
       </div>
 
-      <!-- 右側：三張整齊對齊的說明卡片 -->
-      <div class="lg:col-span-7 space-y-4">
-        <div class="bg-white rounded-2xl border border-brand-sand p-5 sm:p-6 shadow-sm card-hover">
+      <!-- 電腦版右側：單一動態文字區塊（lg 以上顯示） -->
+      <div class="hidden lg:block lg:col-span-6">
+        <div class="bg-white rounded-3xl border border-brand-sand p-8 xl:p-10 shadow-sm min-h-[270px] flex flex-col justify-center">
+          <div id="pillar-detail-panel" class="panel-fade">
+            <!-- 由 JS 動態填入 -->
+          </div>
+          <!-- 下方小切換標籤（方便使用者也可以直接點擊切換） -->
+          <div class="flex items-center gap-2 mt-8 pt-5 border-t border-brand-sand/70">
+            <button type="button" data-pillar-btn="01" onmouseenter="selectPillar('01')" onclick="selectPillar('01')" class="px-4 py-1.5 rounded-full text-xs font-bold transition bg-brand-wood text-white">01 體質</button>
+            <button type="button" data-pillar-btn="02" onmouseenter="selectPillar('02')" onclick="selectPillar('02')" class="px-4 py-1.5 rounded-full text-xs font-bold transition bg-brand-sand/70 text-brand-wood hover:bg-brand-sand">02 飲食</button>
+            <button type="button" data-pillar-btn="03" onmouseenter="selectPillar('03')" onclick="selectPillar('03')" class="px-4 py-1.5 rounded-full text-xs font-bold transition bg-brand-sand/70 text-brand-wood hover:bg-brand-sand">03 運動</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 手機／平板版：維持三張卡片完整展開，方便滑動閱讀（lg 以下顯示） -->
+      <div class="lg:hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-brand-sand p-5 sm:p-6 shadow-sm">
           <div class="flex items-center gap-3 mb-2">
             <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-wood text-white font-serif font-bold text-xs shrink-0">01</span>
             <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">體質</h3>
@@ -108,7 +158,7 @@
           </p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-brand-sand p-5 sm:p-6 shadow-sm card-hover">
+        <div class="bg-white rounded-2xl border border-brand-sand p-5 sm:p-6 shadow-sm">
           <div class="flex items-center gap-3 mb-2">
             <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-wood text-white font-serif font-bold text-xs shrink-0">02</span>
             <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">飲食</h3>
@@ -124,7 +174,7 @@
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-brand-sand p-5 sm:p-6 shadow-sm card-hover">
+        <div class="bg-white rounded-2xl border border-brand-sand p-5 sm:p-6 shadow-sm">
           <div class="flex items-center gap-3 mb-2">
             <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-wood text-white font-serif font-bold text-xs shrink-0">03</span>
             <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">運動</h3>
@@ -240,23 +290,17 @@
     </div>
   </section>
 
-  <!-- 4. 好評案例輪播（多圖橫向無限滑動＋點擊燈箱放大） -->
+  <!-- 4. 好評案例輪播（無圖片時先以「案例一～六」自動輪播；只要有 1 張圖片即改為真實圖片模式） -->
   <section class="py-12 sm:py-20 bg-[#F3ECE1]/60 border-t border-brand-sand overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
         <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Success Stories</span>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">好評案例分享</h2>
-        <p class="text-xs text-brand-muted mt-2">點擊任一案例即可放大瀏覽</p>
-      </div>
-
-      <!-- 尚未上傳圖片時的提示 -->
-      <div id="case-placeholder" class="max-w-2xl mx-auto rounded-2xl bg-white border border-brand-sand shadow-sm py-16 px-6 text-center text-brand-muted">
-        <div class="font-serif text-lg text-brand-wood mb-1">好評案例準備中</div>
-        <div class="text-xs opacity-75">請將案例照片命名為 images/case-01.jpg、case-02.jpg（建議 4:5，800×1000 px）放入資料夾即可自動顯示與輪播</div>
+        <p id="case-subtitle" class="text-xs text-brand-muted mt-2">點擊任一案例即可放大瀏覽</p>
       </div>
 
       <!-- 多圖橫向滑動軌道 -->
-      <div id="case-marquee-wrap" class="hidden relative">
+      <div id="case-marquee-wrap" class="relative">
         <div id="case-track" class="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar py-2 cursor-grab active:cursor-grabbing"></div>
       </div>
     </div>
@@ -283,7 +327,72 @@
     renderLayout('weight-loss');
 
     // =========================================================
-    // 1. 滿版 Banner 自動偵測輪播（images/weight-banner-01 ~ 99）
+    // 1. 三大重點三角形互動切換（電腦版滑鼠移入或點擊切換右側單一區塊）
+    // =========================================================
+    const PILLAR_CONTENT = {
+      '01': {
+        num: '01',
+        title: '體質',
+        body: '當體質異常、身體狀態不佳，代謝就會變慢，體重便會不知不覺地上升、減重效率變差；所以我們開立針對個人體質以及加強循環代謝的用藥，來幫助改變體質、健康減重。',
+        note: ''
+      },
+      '02': {
+        num: '02',
+        title: '飲食',
+        body: '我們不提供食譜，我們以創造個人瘦身食譜為目標。每個人喜歡吃的東西不一樣，一份勉強自己去吃的食譜，或許短期看得到效果，但長期來看仍會失敗、復胖。',
+        note: `<div class="mt-5 pt-4 border-t border-brand-sand text-sm font-medium text-brand-wood space-y-1.5">
+                 <div>* 喝水量 ＝ 體重（公斤） × 30～35</div>
+                 <div>* 每天攝取的熱量大約是（基礎代謝率 － 100）</div>
+               </div>`
+      },
+      '03': {
+        num: '03',
+        title: '運動',
+        body: '選擇自己方便、身體承受得了的運動就好，最好是你願意持之以恆的運動項目。另外，有氧運動及無氧運動可以交替做。',
+        note: ''
+      }
+    };
+
+    function selectPillar(key) {
+      const data = PILLAR_CONTENT[key];
+      if (!data) return;
+
+      // 更新三角形三個頂點高亮
+      ['01', '02', '03'].forEach(k => {
+        const node = document.getElementById(`tri-node-${k}`);
+        if (node) node.classList.toggle('is-active', k === key);
+      });
+
+      // 更新下方小按鈕高亮
+      document.querySelectorAll('[data-pillar-btn]').forEach(btn => {
+        const isActive = btn.dataset.pillarBtn === key;
+        btn.className = isActive
+          ? 'px-4 py-1.5 rounded-full text-xs font-bold transition bg-brand-wood text-white'
+          : 'px-4 py-1.5 rounded-full text-xs font-bold transition bg-brand-sand/70 text-brand-wood hover:bg-brand-sand';
+      });
+
+      // 更新右側單一文字區塊並重新觸發淡入動畫
+      const panel = document.getElementById('pillar-detail-panel');
+      if (panel) {
+        panel.classList.remove('panel-fade');
+        void panel.offsetWidth; // 觸發重繪
+        panel.innerHTML = `
+          <div class="flex items-center gap-3.5 mb-4">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-brand-wood text-white font-serif font-bold text-base shrink-0">${data.num}</span>
+            <h3 class="font-serif text-2xl xl:text-3xl font-bold text-brand-ink">${data.title}</h3>
+          </div>
+          <p class="text-base text-brand-muted leading-relaxed">${data.body}</p>
+          ${data.note}
+        `;
+        panel.classList.add('panel-fade');
+      }
+    }
+
+    // 初始化預設顯示「01 體質」
+    selectPillar('01');
+
+    // =========================================================
+    // 2. 滿版 Banner 自動偵測輪播（images/weight-banner-01 ~ 99）
     // =========================================================
     (function initBannerSlider() {
       const container = document.getElementById('wl-banner-container');
@@ -353,12 +462,12 @@
     })();
 
     // =========================================================
-    // 2. 好評案例：自動偵測 images/case-01 ~ 99（多卡無縫滑動＋點擊放大）
+    // 3. 好評案例：無圖片時自動以「案例一～六」輪播；有 1 張以上圖片時只顯示真實圖片
     // =========================================================
     (function initCaseGallery() {
       const wrap = document.getElementById('case-marquee-wrap');
       const track = document.getElementById('case-track');
-      const placeholder = document.getElementById('case-placeholder');
+      const subtitle = document.getElementById('case-subtitle');
       const maxCheck = 99;
       const exts = ['jpg', 'JPG', 'jpeg', 'png', 'webp'];
       const validUrls = [];
@@ -382,7 +491,7 @@
         tryLoad(index, 0);
       }
 
-      function createCardHtml(src, idx) {
+      function createImageCardHtml(src, idx) {
         return `
           <div onclick="openCaseLightbox('${src}')"
                class="shrink-0 w-[68%] sm:w-[32%] lg:w-[23%] xl:w-[19%] bg-white rounded-2xl border border-brand-sand shadow-sm overflow-hidden cursor-pointer group hover:shadow-md transition">
@@ -391,6 +500,17 @@
               <div class="absolute inset-0 bg-[#2E2925]/0 group-hover:bg-[#2E2925]/15 transition flex items-center justify-center">
                 <span class="opacity-0 group-hover:opacity-100 transition px-3 py-1 rounded-full bg-white/90 text-brand-wood text-xs font-bold shadow">點擊放大</span>
               </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function createPlaceholderCardHtml(label) {
+        return `
+          <div class="shrink-0 w-[68%] sm:w-[32%] lg:w-[23%] xl:w-[19%] bg-white rounded-2xl border border-brand-sand shadow-sm overflow-hidden">
+            <div class="aspect-[4/5] bg-gradient-to-br from-[#F4EAD9] to-[#E8D9C3]/60 flex flex-col items-center justify-center p-4 text-center">
+              <span class="font-serif text-xl font-bold text-brand-wood tracking-widest">${label}</span>
+              <span class="text-[11px] text-brand-muted/80 mt-2">圖片準備中</span>
             </div>
           </div>
         `;
@@ -412,14 +532,22 @@
       }
 
       function buildGallery() {
-        if (validUrls.length === 0) return;
+        let shouldLoop = false;
 
-        placeholder.classList.add('hidden');
-        wrap.classList.remove('hidden');
-
-        const shouldLoop = validUrls.length > 4;
-        const listHtml = validUrls.map((src, i) => createCardHtml(src, i)).join('');
-        track.innerHTML = shouldLoop ? listHtml + listHtml : listHtml;
+        if (validUrls.length === 0) {
+          // 尚無任何圖片：顯示案例一～案例六文字佔位並啟動輪播
+          subtitle.textContent = '目前為預覽模式（上傳 images/case-01.jpg 後將自動切換為真實圖片）';
+          const placeholders = ['案例一', '案例二', '案例三', '案例四', '案例五', '案例六'];
+          const listHtml = placeholders.map(label => createPlaceholderCardHtml(label)).join('');
+          track.innerHTML = listHtml + listHtml;
+          shouldLoop = true;
+        } else {
+          // 只要有 1 張以上圖片：完全不顯示佔位文字，只顯示真實圖片
+          subtitle.textContent = '點擊任一案例即可放大瀏覽';
+          shouldLoop = validUrls.length > 4;
+          const listHtml = validUrls.map((src, i) => createImageCardHtml(src, i)).join('');
+          track.innerHTML = shouldLoop ? listHtml + listHtml : listHtml;
+        }
 
         if (!shouldLoop) {
           track.classList.add('justify-center');
@@ -466,7 +594,7 @@
     });
 
     // =========================================================
-    // 3. 動態渲染「選擇院區預約減重諮詢」（自動參照 BRANCH_META）
+    // 4. 動態渲染「選擇院區預約減重諮詢」（自動參照 BRANCH_META）
     // =========================================================
     function renderBranchCards() {
       const container = document.getElementById('wl-branch-cards');
