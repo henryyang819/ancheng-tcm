@@ -46,13 +46,13 @@
   <script>
     renderLayout('contact');
 
-    const branchesConfig = [
-      { key: 'nanzi', badgeClass: 'bg-brand-wood text-white', scheduleBtnClass: 'bg-brand-wood hover:bg-brand-woodLight text-white' },
-      { key: 'dachang', badgeClass: 'bg-brand-sage text-white', scheduleBtnClass: 'bg-brand-sage hover:opacity-90 text-white' }
-    ];
+    document.getElementById('branches-container').innerHTML = Object.keys(BRANCH_META).map(key => {
+      const meta = BRANCH_META[key];
+      const theme = meta.theme || { bg: '#7A5C43', text: '#7A5C43', border: '#7A5C43' };
+      const phoneHref = meta.phoneHref || `tel:${meta.phone.replace(/-/g, '')}`;
+      const mapUrl = meta.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(meta.address)}`;
+      const mapEmbed = meta.mapEmbed || `https://maps.google.com/maps?q=${encodeURIComponent(meta.address)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
 
-    document.getElementById('branches-container').innerHTML = branchesConfig.map(b => {
-      const meta = BRANCH_META[b.key];
       const lineBtnHtml = meta.lineUrl
         ? `<a href="${meta.lineUrl}" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-[#06C755] hover:opacity-90 text-white text-center text-xs sm:text-sm font-bold transition shadow-sm">
              LINE 預約
@@ -62,33 +62,32 @@
            </span>`;
 
       return `
-        <div id="${b.key}" class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm flex flex-col">
+        <div id="${key}" class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm flex flex-col">
           <div class="p-6 sm:p-8 space-y-4 flex-1">
             <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full ${b.badgeClass} text-xs font-bold">${meta.name}</span>
-              <a href="doctors.html?branch=${b.key}" class="text-xs font-bold text-brand-wood hover:underline">查看醫師陣容 →</a>
+              <span class="px-3 py-1 rounded-full text-white text-xs font-bold" style="background-color:${theme.bg};">${meta.name}</span>
+              <a href="doctors.html?branch=${key}" class="text-xs font-bold hover:underline" style="color:${theme.text};">查看醫師陣容 →</a>
             </div>
             <h2 class="font-serif text-2xl font-bold text-brand-ink">安成中醫診所｜${meta.name}</h2>
             <div class="space-y-2 text-sm text-brand-muted">
               <p><strong class="text-brand-ink">診所地址：</strong>${meta.address}</p>
-              <p><strong class="text-brand-ink">預約電話：</strong><a href="${meta.phoneHref}" class="text-brand-wood font-bold text-base underline">${meta.phone}</a></p>
+              <p><strong class="text-brand-ink">預約電話：</strong><a href="${phoneHref}" class="font-bold text-base underline" style="color:${theme.text};">${meta.phone}</a></p>
               <p><strong class="text-brand-ink">門診時段：</strong>週一至週六 早／午／晚診（週日休診）</p>
             </div>
 
-            <!-- 統一三按鈕邏輯：LINE 預約 ＋ 院區門診表（浮動彈窗）＋ Google 地圖導航 -->
             <div class="pt-3 grid grid-cols-3 gap-2.5">
               ${lineBtnHtml}
-              <button type="button" onclick="openScheduleModal('${b.key}')" class="py-3 px-4 rounded-xl ${b.scheduleBtnClass} text-center text-xs sm:text-sm font-bold transition shadow-sm">
+              <button type="button" onclick="openScheduleModal('${key}')" class="py-3 px-4 rounded-xl text-white hover:opacity-90 text-center text-xs sm:text-sm font-bold transition shadow-sm" style="background-color:${theme.bg};">
                 ${meta.name}門診表
               </button>
-              <a href="${meta.mapUrl}" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl border border-brand-wood/30 text-brand-wood hover:bg-brand-sand/50 text-center text-xs sm:text-sm font-medium transition">
+              <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl border hover:bg-brand-sand/50 text-center text-xs sm:text-sm font-medium transition" style="border-color:${theme.border}4D; color:${theme.text};">
                 交通與地圖
               </a>
             </div>
           </div>
 
           <div class="h-64 bg-brand-sand">
-            <iframe class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${meta.mapEmbed}"></iframe>
+            <iframe class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${mapEmbed}"></iframe>
           </div>
         </div>
       `;
