@@ -10,24 +10,43 @@ const GOOGLE_SHEET_ID = "16C4w3UN7UQUVilz0F5wDN8DklHAlzxuA7iXsRQc5aJ0";
 const BRANCH_META = {
   nanzi: {
     name: '楠梓院',
+    fullName: '安成中醫診所｜楠梓院',
+    area: '高雄楠梓',
     address: '高雄市楠梓區清豐二路320號',
     phone: '07-3551550',
-    phoneHref: 'tel:073551550',
     lineUrl: 'https://line.me/R/ti/p/@yrn4525n',
-    lineId: '@yrn4525n',
-    mapUrl: 'https://maps.google.com/?q=高雄市楠梓區清豐二路320號',
-    mapEmbed: 'https://maps.google.com/maps?q=高雄市楠梓區清豐二路320號&t=&z=16&ie=UTF8&iwloc=&output=embed'
+    img: 'images/clinic-nanzi.jpg',
+    // 專屬棕色系設定
+    theme: {
+      bg: '#7A5C43',          // 主背景色（按鈕、表頭、今日看診標籤）
+      text: '#7A5C43',        // 白底文字色
+      badgeBg: 'rgba(122, 92, 67, 0.12)', // 職稱/標籤淡底色
+      border: '#7A5C43',      // 邊框色
+      ring: 'rgba(122, 92, 67, 0.30)',    // 手機版今日看診外框暈光
+      hoverRow: 'rgba(244, 227, 208, 0.70)', // 首頁清單 hover 底色
+      fallbackGrad: 'linear-gradient(135deg, #D9C7B2, #BFA78C)' // 無圖片時的底色漸層
+    }
   },
   dachang: {
     name: '大昌院',
+    fullName: '安成中醫診所｜大昌院',
+    area: '高雄三民',
     address: '高雄市三民區大昌二路101號',
     phone: '07-3955101',
-    phoneHref: 'tel:073955101',
     lineUrl: 'https://lin.ee/RWKYEEN',
-    lineId: '',
-    mapUrl: 'https://maps.google.com/?q=高雄市三民區大昌二路101號',
-    mapEmbed: 'https://maps.google.com/maps?q=高雄市三民區大昌二路101號&t=&z=16&ie=UTF8&iwloc=&output=embed'
+    img: 'images/clinic-dachang.jpg',
+    // 專屬粉棕色 #D1A6A1 色系設定
+    theme: {
+      bg: '#D1A6A1',
+      text: '#9E6E69',        // 白底文字略深一點，閱讀更清晰
+      badgeBg: 'rgba(209, 166, 161, 0.22)',
+      border: '#D1A6A1',
+      ring: 'rgba(209, 166, 161, 0.45)',
+      hoverRow: 'rgba(209, 166, 161, 0.18)',
+      fallbackGrad: 'linear-gradient(135deg, #E6CBC7, #D1A6A1)'
+    }
   }
+  // 未來新增第三間分院時，只要在這裡多複製貼上一段即可！
 };
 
 // 3. 預設資料（作為離線備援與初始展示）
