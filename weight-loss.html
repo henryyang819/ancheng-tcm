@@ -131,14 +131,14 @@
         </div>
       </div>
 
-      <!-- 電腦版右側：單一動態文字區塊（lg 以上顯示） -->
+      <!-- 電腦版右側：單一動態文字區塊（固定高度 lg:h-[360px]，切換時三角形絕不位移） -->
       <div class="hidden lg:block lg:col-span-6">
-        <div class="bg-white rounded-3xl border border-brand-sand p-8 xl:p-10 shadow-sm min-h-[270px] flex flex-col justify-center">
+        <div class="bg-white rounded-3xl border border-brand-sand p-8 xl:p-10 shadow-sm lg:h-[360px] flex flex-col justify-between">
           <div id="pillar-detail-panel" class="panel-fade">
             <!-- 由 JS 動態填入 -->
           </div>
-          <!-- 下方小切換標籤（方便使用者也可以直接點擊切換） -->
-          <div class="flex items-center gap-2 mt-8 pt-5 border-t border-brand-sand/70">
+          <!-- 下方小切換標籤（固定貼齊底部） -->
+          <div class="flex items-center gap-2 pt-5 border-t border-brand-sand/70 shrink-0">
             <button type="button" data-pillar-btn="01" onmouseenter="selectPillar('01')" onclick="selectPillar('01')" class="px-4 py-1.5 rounded-full text-xs font-bold transition bg-brand-wood text-white">01 體質</button>
             <button type="button" data-pillar-btn="02" onmouseenter="selectPillar('02')" onclick="selectPillar('02')" class="px-4 py-1.5 rounded-full text-xs font-bold transition bg-brand-sand/70 text-brand-wood hover:bg-brand-sand">02 飲食</button>
             <button type="button" data-pillar-btn="03" onmouseenter="selectPillar('03')" onclick="selectPillar('03')" class="px-4 py-1.5 rounded-full text-xs font-bold transition bg-brand-sand/70 text-brand-wood hover:bg-brand-sand">03 運動</button>
@@ -306,10 +306,14 @@
     </div>
   </section>
 
-  <!-- 案例放大燈箱 Modal -->
+  <!-- 案例放大燈箱 Modal（同時支援真實圖片與佔位卡預覽） -->
   <div id="case-lightbox" onclick="closeCaseLightbox(event)" class="hidden fixed inset-0 z-50 bg-[#2E2925]/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8">
     <button type="button" onclick="closeCaseLightbox()" aria-label="關閉放大視窗" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-brand-ink text-2xl leading-none font-light shadow-lg flex items-center justify-center transition cursor-pointer">×</button>
-    <img id="case-lightbox-img" src="" alt="案例放大檢視" class="max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain bg-white lb-animate" onclick="event.stopPropagation()" />
+    <img id="case-lightbox-img" src="" alt="案例放大檢視" class="hidden max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain bg-white lb-animate" onclick="event.stopPropagation()" />
+    <div id="case-lightbox-placeholder" class="hidden w-full max-w-md aspect-[4/5] rounded-2xl shadow-2xl bg-gradient-to-br from-[#F4EAD9] to-[#E8D9C3] flex flex-col items-center justify-center p-8 text-center lb-animate" onclick="event.stopPropagation()">
+      <span id="case-lightbox-label" class="font-serif text-3xl sm:text-4xl font-bold text-brand-wood tracking-widest"></span>
+      <span class="text-sm text-brand-muted mt-3">圖片準備中（上傳 images/case-01.jpg 後將自動顯示）</span>
+    </div>
   </div>
 
   <!-- 5. 選擇院區預約減重諮詢（動態讀取 data.js 的 BRANCH_META，自動套用院區專屬色系） -->
@@ -507,10 +511,14 @@
 
       function createPlaceholderCardHtml(label) {
         return `
-          <div class="shrink-0 w-[68%] sm:w-[32%] lg:w-[23%] xl:w-[19%] bg-white rounded-2xl border border-brand-sand shadow-sm overflow-hidden">
-            <div class="aspect-[4/5] bg-gradient-to-br from-[#F4EAD9] to-[#E8D9C3]/60 flex flex-col items-center justify-center p-4 text-center">
+          <div onclick="openCaseLightbox('', '${label}')"
+               class="shrink-0 w-[68%] sm:w-[32%] lg:w-[23%] xl:w-[19%] bg-white rounded-2xl border border-brand-sand shadow-sm overflow-hidden cursor-pointer group hover:shadow-md transition">
+            <div class="aspect-[4/5] bg-gradient-to-br from-[#F4EAD9] to-[#E8D9C3]/60 flex flex-col items-center justify-center p-4 text-center relative">
               <span class="font-serif text-xl font-bold text-brand-wood tracking-widest">${label}</span>
               <span class="text-[11px] text-brand-muted/80 mt-2">圖片準備中</span>
+              <div class="absolute inset-0 bg-[#2E2925]/0 group-hover:bg-[#2E2925]/10 transition flex items-center justify-center">
+                <span class="opacity-0 group-hover:opacity-100 transition px-3 py-1 rounded-full bg-white/90 text-brand-wood text-xs font-bold shadow">點擊放大</span>
+              </div>
             </div>
           </div>
         `;
@@ -567,11 +575,23 @@
       probe(1);
     })();
 
-    // 燈箱開啟與關閉
-    function openCaseLightbox(src) {
+    // 燈箱開啟與關閉（同時支援真實圖片與佔位文字卡）
+    function openCaseLightbox(src, placeholderLabel = '') {
       const modal = document.getElementById('case-lightbox');
       const img = document.getElementById('case-lightbox-img');
-      img.src = src;
+      const ph = document.getElementById('case-lightbox-placeholder');
+      const phLabel = document.getElementById('case-lightbox-label');
+
+      if (src) {
+        img.src = src;
+        img.classList.remove('hidden');
+        ph.classList.add('hidden');
+      } else {
+        phLabel.textContent = placeholderLabel;
+        ph.classList.remove('hidden');
+        img.classList.add('hidden');
+      }
+
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
