@@ -267,12 +267,13 @@
     <div id="home-articles-grid" class="grid md:grid-cols-3 gap-6"></div>
   </section>
 
-  <!-- 服務院所據點（電腦版：左列滑鼠移過切換右側大圖；手機版：直接顯示各院照片與卡片） -->
+<!-- 服務院所據點（電腦版：左列滑鼠移過切換右側大圖；手機版：直接顯示各院照片與卡片） -->
   <section class="py-12 sm:py-20 bg-[#F3ECE1]/60 border-t border-brand-sand">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex items-center gap-2 mb-6 sm:mb-8">
-        <span class="w-2.5 h-2.5 rounded-full bg-brand-wood"></span>
-        <h2 class="font-serif text-xl sm:text-2xl font-bold text-brand-ink">服務院所據點</h2>
+      <!-- 標題規格與上方三大核心價值、診療項目完全一致 -->
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+        <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Our Locations</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">服務院所據點</h2>
       </div>
 
       <!-- 電腦版互動布局（md 以上顯示） -->
@@ -286,13 +287,16 @@
             onclick="switchHomeBranch('nanzi')"
             class="branch-item cursor-pointer transition-colors duration-200 px-5 py-7 flex items-center justify-between gap-4 rounded-xl bg-[#F4E3D0]/70"
           >
-            <div class="space-y-1.5 min-w-0">
+            <div class="space-y-1.5 shrink-0">
               <span class="inline-block px-3 py-0.5 rounded-full bg-white text-brand-wood text-xs font-bold shadow-sm">高雄楠梓</span>
-              <h3 class="font-serif text-lg font-bold text-brand-ink">安成中醫診所｜楠梓院</h3>
+              <h3 class="font-serif text-lg font-bold text-brand-ink leading-snug">
+                安成中醫診所<br />
+                <span class="text-brand-wood">楠梓院</span>
+              </h3>
             </div>
             <div class="text-sm text-brand-ink/85 space-y-1 min-w-0">
-              <div>高雄市楠梓區清豐二路320號</div>
-              <a href="tel:073551550" class="block font-medium text-brand-wood hover:underline">07-3551550</a>
+              <div class="whitespace-nowrap">高雄市楠梓區清豐二路320號</div>
+              <a href="tel:073551550" class="block font-medium text-brand-wood hover:underline whitespace-nowrap">07-3551550</a>
             </div>
             <div class="flex flex-col gap-2 shrink-0">
               <a href="https://line.me/R/ti/p/@yrn4525n" target="_blank" rel="noopener noreferrer" class="w-28 py-2 rounded-full bg-[#06C755] hover:opacity-90 text-white text-xs font-bold text-center transition shadow-sm">
@@ -311,13 +315,16 @@
             onclick="switchHomeBranch('dachang')"
             class="branch-item cursor-pointer transition-colors duration-200 px-5 py-7 flex items-center justify-between gap-4 rounded-xl hover:bg-[#F4E3D0]/40"
           >
-            <div class="space-y-1.5 min-w-0">
+            <div class="space-y-1.5 shrink-0">
               <span class="inline-block px-3 py-0.5 rounded-full bg-white text-brand-sage text-xs font-bold shadow-sm">高雄三民</span>
-              <h3 class="font-serif text-lg font-bold text-brand-ink">安成中醫診所｜大昌院</h3>
+              <h3 class="font-serif text-lg font-bold text-brand-ink leading-snug">
+                安成中醫診所<br />
+                <span class="text-brand-sage">大昌院</span>
+              </h3>
             </div>
             <div class="text-sm text-brand-ink/85 space-y-1 min-w-0">
-              <div>高雄市三民區大昌二路101號</div>
-              <a href="tel:073955101" class="block font-medium text-brand-wood hover:underline">07-3955101</a>
+              <div class="whitespace-nowrap">高雄市三民區大昌二路101號</div>
+              <a href="tel:073955101" class="block font-medium text-brand-wood hover:underline whitespace-nowrap">07-3955101</a>
             </div>
             <div class="flex flex-col gap-2 shrink-0">
               <a href="https://lin.ee/RWKYEEN" target="_blank" rel="noopener noreferrer" class="w-28 py-2 rounded-full bg-[#06C755] hover:opacity-90 text-white text-xs font-bold text-center transition shadow-sm">
@@ -334,7 +341,6 @@
         <div class="md:col-span-6 relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#D9C7B2] to-[#BFA78C] min-h-[340px] shadow-md border border-brand-sand">
           <img id="branch-preview-nanzi" src="images/clinic-nanzi.jpg" alt="安成中醫診所 楠梓院" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-100" />
           <img id="branch-preview-dachang" src="images/clinic-dachang.jpg" alt="安成中醫診所 大昌院" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0" />
-          <!-- 右下角院區標示 -->
           <div id="branch-preview-label" class="absolute bottom-4 left-4 px-4 py-1.5 rounded-full bg-[#2E2925]/70 backdrop-blur-sm text-white text-xs font-medium tracking-wider">
             安成中醫診所｜楠梓院
           </div>
@@ -351,7 +357,7 @@
           </div>
           <div class="p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="font-serif text-base font-bold text-brand-ink">安成中醫診所｜楠梓院</h3>
+              <h3 class="font-serif text-base font-bold text-brand-ink leading-snug">安成中醫診所<br /><span class="text-brand-wood">楠梓院</span></h3>
               <span class="px-2.5 py-0.5 rounded-full bg-brand-sand text-brand-wood text-[11px] font-bold shrink-0">楠梓</span>
             </div>
             <div class="text-xs text-brand-muted space-y-1">
@@ -373,7 +379,7 @@
           </div>
           <div class="p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="font-serif text-base font-bold text-brand-ink">安成中醫診所｜大昌院</h3>
+              <h3 class="font-serif text-base font-bold text-brand-ink leading-snug">安成中醫診所<br /><span class="text-brand-sage">大昌院</span></h3>
               <span class="px-2.5 py-0.5 rounded-full bg-brand-sage/15 text-brand-sage text-[11px] font-bold shrink-0">三民</span>
             </div>
             <div class="text-xs text-brand-muted space-y-1">
