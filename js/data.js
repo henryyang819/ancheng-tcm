@@ -217,7 +217,7 @@ window.tailwind.config = {
           sand: '#EFE8DC',
           wood: '#7A5C43',
           woodLight: '#9C7B5E',
-          sage: '#6B7F6A',
+          sage: '#D1A6A1',
           ink: '#2E2925',
           muted: '#6E655F',
           line: '#06C755'
