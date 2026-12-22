@@ -12,7 +12,6 @@
     .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease; }
     .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 28px -8px rgba(122, 92, 67, 0.14); }
 
-    /* 全寬輪播底圖 */
     .wl-slide {
       position: absolute;
       inset: 0;
@@ -29,41 +28,29 @@
       transform: scale(1);
     }
 
-    /* 隱藏橫向捲軸 */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* 三角形頂點互動樣式 */
     .tri-node {
       cursor: pointer;
       transition: transform 0.25s ease;
       transform-box: fill-box;
       transform-origin: center;
     }
-    .tri-node:hover {
-      transform: scale(1.08);
-    }
-    .tri-node .node-circle {
-      transition: fill 0.25s ease, stroke 0.25s ease;
-    }
-    .tri-node.is-active {
-      transform: scale(1.1);
-    }
+    .tri-node:hover { transform: scale(1.08); }
+    .tri-node .node-circle { transition: fill 0.25s ease, stroke 0.25s ease; }
+    .tri-node.is-active { transform: scale(1.1); }
     .tri-node.is-active .node-circle {
       fill: #5C422E;
       stroke: #F0DFC8;
     }
 
-    /* 文字面板切換淡入 */
     @keyframes panelFadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .panel-fade {
-      animation: panelFadeIn 0.25s ease-out forwards;
-    }
+    .panel-fade { animation: panelFadeIn 0.25s ease-out forwards; }
 
-    /* 案例卡片放大燈箱淡入 */
     @keyframes lbFadeIn {
       from { opacity: 0; transform: scale(0.96); }
       to { opacity: 1; transform: scale(1); }
@@ -80,12 +67,12 @@
     <div id="wl-banner-container" class="absolute inset-0 z-0"></div>
     <div id="wl-banner-placeholder" class="relative z-10 text-center px-4 text-white/80">
       <div class="font-serif text-lg sm:text-2xl tracking-widest mb-1">安成中醫・減重專區</div>
-      <div class="text-xs opacity-70">請上傳 images/weight-banner-01.jpg（建議尺寸 1920 × 1080 px）</div>
+      <div class="text-xs opacity-70">請上傳 images/weight-banner-01.jpg（建議 16:9，1920×1080 px）</div>
     </div>
     <div id="wl-banner-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"></div>
   </section>
 
-  <!-- 1. 安成中醫執行三大重點（電腦版：左側放大互動三角形＋右側單一動態文字區；手機版：三角形＋三張完整展開卡片） -->
+  <!-- 1. 安成中醫執行三大重點 -->
   <section class="py-12 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
     <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
       <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Core Pillars</span>
@@ -94,7 +81,7 @@
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-      <!-- 左側：放大互動黃金三角形圖解（電腦版佔 6 欄） -->
+      <!-- 左側：互動黃金三角形圖解 -->
       <div class="lg:col-span-6 flex items-center justify-center">
         <div class="relative w-full max-w-[340px] lg:max-w-[460px]">
           <svg viewBox="0 0 380 340" class="w-full h-auto drop-shadow-sm" fill="none">
@@ -102,26 +89,22 @@
             <polygon points="190,50 56,272 324,272" fill="#F4EAD9" stroke="#7A5C43" stroke-width="2.5" stroke-linejoin="round"/>
             <polygon points="190,78 80,258 300,258" fill="none" stroke="#7A5C43" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="5 5"/>
 
-            <!-- 中央核心標誌 -->
             <circle cx="190" cy="196" r="48" fill="#FFFFFF" stroke="#E8D9C3" stroke-width="2"/>
             <text x="190" y="190" text-anchor="middle" fill="#7A5C43" font-family="'Noto Serif TC', serif" font-size="16" font-weight="700">健康減重</text>
             <text x="190" y="212" text-anchor="middle" fill="#6E6359" font-size="11.5" letter-spacing="1.5">缺一不可</text>
 
-            <!-- 頂點 01：體質 -->
             <g id="tri-node-01" class="tri-node is-active" onmouseenter="selectPillar('01')" onclick="selectPillar('01')">
               <circle class="node-circle" cx="190" cy="50" r="35" fill="#7A5C43" stroke="#FFFFFF" stroke-width="4"/>
               <text x="190" y="44" text-anchor="middle" fill="#F0DFC8" font-size="11" font-weight="700">01</text>
               <text x="190" y="62" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Serif TC', serif" font-size="15" font-weight="700">體質</text>
             </g>
 
-            <!-- 頂點 02：飲食 -->
             <g id="tri-node-02" class="tri-node" onmouseenter="selectPillar('02')" onclick="selectPillar('02')">
               <circle class="node-circle" cx="56" cy="272" r="35" fill="#7A5C43" stroke="#FFFFFF" stroke-width="4"/>
               <text x="56" y="266" text-anchor="middle" fill="#F0DFC8" font-size="11" font-weight="700">02</text>
               <text x="56" y="284" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Serif TC', serif" font-size="15" font-weight="700">飲食</text>
             </g>
 
-            <!-- 頂點 03：運動 -->
             <g id="tri-node-03" class="tri-node" onmouseenter="selectPillar('03')" onclick="selectPillar('03')">
               <circle class="node-circle" cx="324" cy="272" r="35" fill="#7A5C43" stroke="#FFFFFF" stroke-width="4"/>
               <text x="324" y="266" text-anchor="middle" fill="#F0DFC8" font-size="11" font-weight="700">03</text>
@@ -131,13 +114,10 @@
         </div>
       </div>
 
-      <!-- 電腦版右側：單一動態文字區塊（按鈕列以 absolute 鎖死底部座標） -->
+      <!-- 電腦版右側：單一動態文字區塊 -->
       <div class="hidden lg:block lg:col-span-6">
         <div class="relative bg-white rounded-3xl border border-brand-sand p-8 xl:p-10 shadow-sm lg:h-[430px]">
-          <div id="pillar-detail-panel" class="panel-fade">
-            <!-- 由 JS 動態填入 -->
-          </div>
-          <!-- 下方切換按鈕列：絕對定位鎖死在卡片底部，絕不隨文字位移 -->
+          <div id="pillar-detail-panel" class="panel-fade"></div>
           <div class="absolute bottom-7 left-8 right-8 xl:bottom-8 xl:left-10 xl:right-10 flex items-center gap-3 pt-4 border-t border-brand-sand/70">
             <button type="button" data-pillar-btn="01" onmouseenter="selectPillar('01')" onclick="selectPillar('01')" class="w-24 py-1.5 rounded-full text-xs font-bold text-center transition bg-brand-wood text-white">01 體質</button>
             <button type="button" data-pillar-btn="02" onmouseenter="selectPillar('02')" onclick="selectPillar('02')" class="w-24 py-1.5 rounded-full text-xs font-bold text-center transition bg-brand-sand/70 text-brand-wood hover:bg-brand-sand">02 飲食</button>
@@ -146,7 +126,7 @@
         </div>
       </div>
 
-      <!-- 手機／平板版：維持三張卡片完整展開，方便滑動閱讀（lg 以下顯示） -->
+      <!-- 手機／平板版：三張卡片完整展開 -->
       <div class="lg:hidden space-y-4">
         <div class="bg-white rounded-2xl border border-brand-sand p-5 sm:p-6 shadow-sm">
           <div class="flex items-center gap-3 mb-2">
@@ -290,7 +270,7 @@
     </div>
   </section>
 
-  <!-- 4. 好評案例輪播（無圖片時先以「案例一～六」自動輪播；只要有 1 張圖片即改為真實圖片模式） -->
+  <!-- 4. 好評案例輪播 -->
   <section class="py-12 sm:py-20 bg-[#F3ECE1]/60 border-t border-brand-sand overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
@@ -299,31 +279,27 @@
         <p id="case-subtitle" class="text-xs text-brand-muted mt-2">點擊任一案例即可放大瀏覽</p>
       </div>
 
-      <!-- 多圖橫向滑動軌道 -->
       <div id="case-marquee-wrap" class="relative">
         <div id="case-track" class="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar py-2 cursor-grab active:cursor-grabbing"></div>
       </div>
     </div>
   </section>
 
-  <!-- 案例放大燈箱 Modal（同時支援真實圖片與佔位卡預覽） -->
+  <!-- 案例放大燈箱 Modal -->
   <div id="case-lightbox" onclick="closeCaseLightbox(event)" class="hidden fixed inset-0 z-50 bg-[#2E2925]/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8">
     <button type="button" onclick="closeCaseLightbox()" aria-label="關閉放大視窗" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-brand-ink text-2xl leading-none font-light shadow-lg flex items-center justify-center transition cursor-pointer">×</button>
     <img id="case-lightbox-img" src="" alt="案例放大檢視" class="hidden max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain bg-white lb-animate" onclick="event.stopPropagation()" />
     <div id="case-lightbox-placeholder" class="hidden w-full max-w-md aspect-[4/5] rounded-2xl shadow-2xl bg-gradient-to-br from-[#F4EAD9] to-[#E8D9C3] flex flex-col items-center justify-center p-8 text-center lb-animate" onclick="event.stopPropagation()">
       <span id="case-lightbox-label" class="font-serif text-3xl sm:text-4xl font-bold text-brand-wood tracking-widest"></span>
-      <span class="text-sm text-brand-muted mt-3">圖片準備中（上傳 images/case-01.jpg 後將自動顯示）</span>
+      <span class="text-sm text-brand-muted mt-3">請上傳 images/case-01.jpg（建議 4:5，800×1000 px）</span>
     </div>
   </div>
 
-    <footer id="site-footer"></footer>
+  <footer id="site-footer"></footer>
 
   <script>
     renderLayout('weight-loss');
 
-    // =========================================================
-    // 1. 三大重點三角形互動切換（電腦版滑鼠移入或點擊切換右側單一區塊）
-    // =========================================================
     const PILLAR_CONTENT = {
       '01': {
         num: '01',
@@ -352,13 +328,11 @@
       const data = PILLAR_CONTENT[key];
       if (!data) return;
 
-      // 更新三角形三個頂點高亮
       ['01', '02', '03'].forEach(k => {
         const node = document.getElementById(`tri-node-${k}`);
         if (node) node.classList.toggle('is-active', k === key);
       });
 
-      // 更新下方小按鈕高亮（固定等寬 w-24，切換不跳動）
       document.querySelectorAll('[data-pillar-btn]').forEach(btn => {
         const isActive = btn.dataset.pillarBtn === key;
         btn.className = isActive
@@ -366,11 +340,10 @@
           : 'w-24 py-1.5 rounded-full text-xs font-bold text-center transition bg-brand-sand/70 text-brand-wood hover:bg-brand-sand';
       });
 
-      // 更新右側單一文字區塊並重新觸發淡入動畫
       const panel = document.getElementById('pillar-detail-panel');
       if (panel) {
         panel.classList.remove('panel-fade');
-        void panel.offsetWidth; // 觸發重繪
+        void panel.offsetWidth;
         panel.innerHTML = `
           <div class="flex items-center gap-3.5 mb-4">
             <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-brand-wood text-white font-serif font-bold text-base shrink-0">${data.num}</span>
@@ -383,12 +356,8 @@
       }
     }
 
-    // 初始化預設顯示「01 體質」
     selectPillar('01');
 
-    // =========================================================
-    // 2. 滿版 Banner 自動偵測輪播（images/weight-banner-01 ~ 99）
-    // =========================================================
     (function initBannerSlider() {
       const container = document.getElementById('wl-banner-container');
       const dotsContainer = document.getElementById('wl-banner-dots');
@@ -456,9 +425,6 @@
       probe(1);
     })();
 
-    // =========================================================
-    // 3. 好評案例：無圖片時自動以「案例一～六」輪播；有 1 張以上圖片時只顯示真實圖片
-    // =========================================================
     (function initCaseGallery() {
       const wrap = document.getElementById('case-marquee-wrap');
       const track = document.getElementById('case-track');
@@ -534,14 +500,12 @@
         let shouldLoop = false;
 
         if (validUrls.length === 0) {
-          // 尚無任何圖片：顯示案例一～案例六文字佔位並啟動輪播
-          subtitle.textContent = '目前為預覽模式（上傳 images/case-01.jpg 後將自動切換為真實圖片）';
+          subtitle.textContent = '目前為預覽模式（請上傳 images/case-01.jpg，建議 4:5，800×1000 px）';
           const placeholders = ['案例一', '案例二', '案例三', '案例四', '案例五', '案例六'];
           const listHtml = placeholders.map(label => createPlaceholderCardHtml(label)).join('');
           track.innerHTML = listHtml + listHtml;
           shouldLoop = true;
         } else {
-          // 只要有 1 張以上圖片：完全不顯示佔位文字，只顯示真實圖片
           subtitle.textContent = '點擊任一案例即可放大瀏覽';
           shouldLoop = validUrls.length > 4;
           const listHtml = validUrls.map((src, i) => createImageCardHtml(src, i)).join('');
@@ -566,7 +530,6 @@
       probe(1);
     })();
 
-    // 燈箱開啟與關閉（同時支援真實圖片與佔位文字卡）
     function openCaseLightbox(src, placeholderLabel = '') {
       const modal = document.getElementById('case-lightbox');
       const img = document.getElementById('case-lightbox-img');
@@ -603,44 +566,6 @@
         }
       }
     });
-
-    // =========================================================
-    // 4. 動態渲染「選擇院區預約減重諮詢」（自動參照 BRANCH_META）
-    // =========================================================
-    function renderBranchCards() {
-      const container = document.getElementById('wl-branch-cards');
-      const keys = Object.keys(BRANCH_META || {});
-      container.innerHTML = keys.map(key => {
-        const meta = BRANCH_META[key];
-        const theme = meta.theme || (key === 'dachang'
-          ? { bg: '#D1A6A1', text: '#9E6E69', badgeBg: 'rgba(209,166,161,0.22)', border: '#D1A6A1' }
-          : { bg: '#7A5C43', text: '#7A5C43', badgeBg: 'rgba(122,92,67,0.12)', border: '#7A5C43' });
-        const lineUrl = meta.lineUrl || (key === 'dachang' ? 'https://lin.ee/RWKYEEN' : 'https://line.me/R/ti/p/@yrn4525n');
-
-        return `
-          <div class="bg-white rounded-2xl border p-6 sm:p-8 shadow-sm flex flex-col justify-between gap-5" style="border-color:${theme.border}40;">
-            <div>
-              <span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold mb-3" style="background-color:${theme.badgeBg}; color:${theme.text};">
-                ${meta.name}
-              </span>
-              <h3 class="font-serif text-xl font-bold text-brand-ink">安成中醫診所｜${meta.name}</h3>
-              <p class="text-sm text-brand-muted mt-2">地址：${meta.address}</p>
-              <p class="text-sm text-brand-muted mt-1">電話：<a href="tel:${meta.phone.replace(/-/g, '')}" class="font-bold underline" style="color:${theme.text};">${meta.phone}</a></p>
-            </div>
-            <div class="grid grid-cols-2 gap-3 pt-2">
-              <a href="${lineUrl}" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-full bg-[#06C755] hover:opacity-90 text-white text-sm font-bold text-center transition shadow-sm">
-                LINE 預約
-              </a>
-              <button type="button" onclick="openScheduleModal('${key}')" class="py-2.5 rounded-full text-white text-sm font-bold text-center transition hover:opacity-90 shadow-sm" style="background-color:${theme.bg};">
-                查看門診表
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    renderBranchCards();
   </script>
 </body>
 </html>

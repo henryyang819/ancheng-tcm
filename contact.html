@@ -108,16 +108,28 @@
       </div>
     </section>
 
-    <!-- (5) 看診資訊（文字與按鈕分離、斷行清晰、按鈕等寬對齊） -->
+    <!-- (5) 看診資訊（電腦版：按鈕移至電話下方平衡左右；手機版：維持在底部且不換行） -->
     <section>
       <h2 id="visit-info-heading" class="font-serif text-xl sm:text-2xl font-bold mb-4"></h2>
       <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm">
         <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-brand-sand">
-          <!-- 左欄：地址與電話 -->
-          <div class="p-5 sm:p-7 space-y-3 text-sm sm:text-base">
-            <p class="whitespace-nowrap"><strong class="text-brand-ink">診所地址：</strong><span id="info-address" class="text-brand-ink/85"></span></p>
-            <p class="whitespace-nowrap"><strong class="text-brand-ink">預約電話：</strong><a id="info-phone" href="#" class="font-bold underline"></a></p>
+          <!-- 左欄：地址與電話 ＋（電腦版）兩顆按鈕 -->
+          <div class="p-5 sm:p-7 flex flex-col justify-between gap-4">
+            <div class="space-y-3 text-sm sm:text-base">
+              <p class="whitespace-nowrap"><strong class="text-brand-ink">診所地址：</strong><span id="info-address" class="text-brand-ink/85"></span></p>
+              <p class="whitespace-nowrap"><strong class="text-brand-ink">預約電話：</strong><a id="info-phone" href="#" class="font-bold underline"></a></p>
+            </div>
+            <!-- 電腦版按鈕列（放在電話下方，平衡右欄高度） -->
+            <div class="hidden md:flex items-center gap-3 pt-1">
+              <button type="button" id="info-map-btn-desktop" class="w-40 py-2.5 px-3 rounded-xl bg-[#5A534E] hover:bg-[#47413D] text-white text-sm font-bold text-center whitespace-nowrap transition shadow-sm">
+                google地圖導航
+              </button>
+              <a id="info-line-btn-desktop" href="#" target="_blank" rel="noopener noreferrer" class="w-40 py-2.5 px-3 rounded-xl bg-[#06C755] hover:opacity-90 text-white text-sm font-bold text-center whitespace-nowrap transition shadow-sm">
+                LINE 預約
+              </a>
+            </div>
           </div>
+
           <!-- 右欄：門診時段與三行看診時間 -->
           <div class="p-5 sm:p-7 space-y-2.5 text-sm sm:text-base">
             <p><strong class="text-brand-ink">門診時段：</strong><span class="text-brand-ink/85">週一至週六 早／午／晚診</span><span class="whitespace-nowrap text-brand-muted text-xs sm:text-sm ml-1">（週日休診）</span></p>
@@ -131,12 +143,13 @@
             </div>
           </div>
         </div>
-        <!-- 底部統一動作列：兩顆按鈕等寬並排 -->
-        <div class="px-5 sm:px-7 py-4 bg-brand-bg/60 border-t border-brand-sand grid grid-cols-2 md:flex md:items-center md:justify-end gap-3">
-          <button type="button" id="info-map-btn" class="w-full md:w-44 py-2.5 px-4 rounded-xl text-white hover:opacity-90 text-xs sm:text-sm font-bold text-center transition shadow-sm">
+
+        <!-- 手機版按鈕列（維持在底部，加上 whitespace-nowrap 防止換行） -->
+        <div class="md:hidden px-4 py-3.5 bg-brand-bg/60 border-t border-brand-sand grid grid-cols-2 gap-2.5">
+          <button type="button" id="info-map-btn-mobile" class="w-full py-2.5 px-2.5 rounded-xl bg-[#5A534E] hover:bg-[#47413D] text-white text-xs font-bold text-center whitespace-nowrap transition shadow-sm">
             google地圖導航
           </button>
-          <a id="info-line-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full md:w-44 py-2.5 px-4 rounded-xl bg-[#06C755] hover:opacity-90 text-white text-xs sm:text-sm font-bold text-center transition shadow-sm">
+          <a id="info-line-btn-mobile" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-2.5 rounded-xl bg-[#06C755] hover:opacity-90 text-white text-xs font-bold text-center whitespace-nowrap transition shadow-sm">
             LINE 預約
           </a>
         </div>
@@ -330,8 +343,8 @@
       // 4. 交通資訊圖 ＆ 停車資訊圖
       document.getElementById('traffic-heading').style.color = theme.text;
       document.getElementById('parking-heading').style.color = theme.text;
-      loadSingleBranchImg(`images/traffic-${branch}`, 'traffic-img', 'traffic-placeholder', 'traffic-hint', `請上傳 images/traffic-${branch}.jpg（建議 1200×800 px）`);
-      loadSingleBranchImg(`images/parking-${branch}`, 'parking-img', 'parking-placeholder', 'parking-hint', `請上傳 images/parking-${branch}.jpg（建議 1200×800 px）`);
+      loadSingleBranchImg(`images/traffic-${branch}`, 'traffic-img', 'traffic-placeholder', 'traffic-hint', `請上傳 images/traffic-${branch}.jpg（建議 16:10，1200×750 px）`);
+      loadSingleBranchImg(`images/parking-${branch}`, 'parking-img', 'parking-placeholder', 'parking-hint', `請上傳 images/parking-${branch}.jpg（建議 16:10，1200×750 px）`);
 
       // 5. 看診資訊（底部統一動作列：依院區主色呈現 google地圖導航）
       const visitHeading = document.getElementById('visit-info-heading');
@@ -369,7 +382,7 @@
       if (imgEl && !imgEl.classList.contains('hidden') && imgEl.src) {
         openImgLightbox(imgEl.src);
       } else {
-        openImgLightbox('', `${branchName}｜${label}（預覽模式）`, `請上傳 images/${type}-${currentBranch}.jpg（建議 1200×800 px），上傳後將自動顯示真實圖片`);
+        openImgLightbox('', `${branchName}｜${label}（預覽模式）`, `請上傳 images/${type}-${currentBranch}.jpg（建議 16:10，1200×750 px），上傳後將自動顯示真實圖片`);
       }
     }
 

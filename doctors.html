@@ -86,7 +86,6 @@
       ? requestedBranch
       : (branchKeysInit[0] || 'nanzi');
 
-    // 取得院區色票（若 data.js 尚未定義 theme，則自動套用預設防呆色票）
     function getBranchTheme(branchKey) {
       const meta = BRANCH_META[branchKey] || {};
       if (meta.theme) return meta.theme;
@@ -108,7 +107,6 @@
       };
     }
 
-    // 自動從 SCHEDULE_DATA 反查單一醫師的門診時間（早／午／晚診分列）
     function getDoctorScheduleLines(branch, doctorName) {
       const rows = SCHEDULE_DATA[branch] || [];
       const dayMap = [
@@ -153,7 +151,6 @@
       const meta = BRANCH_META[branch];
       const theme = getBranchTheme(branch);
 
-      // 1. 動態產生所有院區的切換按鈕
       document.getElementById('branch-switcher').innerHTML = branchKeys.map(key => {
         const b = BRANCH_META[key];
         const bTheme = getBranchTheme(key);
@@ -168,7 +165,6 @@
         `;
       }).join('');
 
-      // 2. 更新標題與表頭文字及色系
       const docLabelEl = document.getElementById('doc-branch-label');
       const schLabelEl = document.getElementById('sch-branch-label');
       docLabelEl.textContent = meta.name;
@@ -178,7 +174,6 @@
       document.getElementById('sch-branch-info').textContent = `${meta.address} ｜ 專線：${meta.phone}`;
       document.getElementById('schedule-thead-row').style.backgroundColor = theme.bg;
 
-      // 3. 渲染醫師卡片（固定每一區塊最小高度，確保電腦版所有分隔線齊平）
       const list = DOCTORS_DATA[branch] || [];
       document.getElementById('doctors-grid').innerHTML = list.map(doc => {
         const schLines = getDoctorScheduleLines(branch, doc.name);
@@ -188,7 +183,6 @@
 
         return `
           <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden card-hover flex flex-col h-full">
-            <!-- 第一列：手機版左右兩欄（照片＋基本資訊），電腦版垂直排列 -->
             <div class="flex flex-row sm:flex-col">
               <div class="w-28 sm:w-full sm:aspect-[4/5] bg-brand-sand/70 relative overflow-hidden flex items-center justify-center shrink-0">
                 <img src="${doc.img}" alt="${doc.name}${doc.title}"
@@ -199,11 +193,10 @@
                        style="color:${theme.text};">
                     ${doc.name.charAt(0)}
                   </div>
-                  <span class="text-[10px] hidden sm:inline text-brand-muted">(${doc.img})</span>
+                  <span class="text-[10px] hidden sm:inline text-brand-muted leading-tight mt-1">請上傳 ${doc.img}<br>（建議 4:5，800×1000 px）</span>
                 </div>
               </div>
               <div class="p-4 sm:px-6 sm:pt-5 sm:pb-0 flex-1 flex flex-col">
-                <!-- 區塊 1：姓名、職稱與學經歷（電腦版固定最小高度） -->
                 <div class="sm:min-h-[82px]">
                   <div class="flex items-center gap-2 mb-1">
                     <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">${doc.name}</h3>
@@ -215,7 +208,6 @@
                   <p class="text-xs text-brand-muted leading-relaxed">${doc.edu}</p>
                 </div>
 
-                <!-- 區塊 2：主治專長（電腦版固定最小高度，頂部齊平） -->
                 <div class="mt-2 sm:mt-0 pt-2.5 sm:pt-3 border-t border-brand-sand sm:min-h-[86px]">
                   <div class="text-[11px] font-bold mb-1" style="color:${theme.text};">主治專長</div>
                   <p class="text-xs text-brand-ink/85 leading-relaxed">${doc.specialty}</p>
@@ -223,7 +215,6 @@
               </div>
             </div>
 
-            <!-- 區塊 3：單欄滿版門診時間（固定最小高度，卡片底部齊平） -->
             <div class="px-4 py-3 sm:px-6 sm:pt-3 sm:pb-5 bg-brand-bg/50 sm:bg-white border-t border-brand-sand mt-auto sm:min-h-[104px]">
               <div class="text-[11px] font-bold mb-1" style="color:${theme.text};">門診時間</div>
               <div class="space-y-0.5 text-xs text-brand-ink/90 leading-snug">
@@ -234,7 +225,6 @@
         `;
       }).join('');
 
-      // 4. 渲染電腦版門診表格
       const rows = SCHEDULE_DATA[branch] || [];
       document.getElementById('schedule-tbody-desktop').innerHTML = rows.map(r => `
         <tr class="hover:bg-brand-bg/60 transition">
@@ -248,7 +238,6 @@
         </tr>
       `).join('');
 
-      // 5. 渲染手機版每日卡片（自動標示「今日看診」）
       const days = [
         { key: 'mon', label: '週一', dayNum: 1 },
         { key: 'tue', label: '週二', dayNum: 2 },

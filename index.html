@@ -43,6 +43,13 @@
     <!-- 背景輪播圖層（自動偵測 images/banner-01 ~ banner-99） -->
     <div id="hero-slides-container" class="absolute inset-0 z-0 pointer-events-none"></div>
 
+    <!-- 無圖片時的佔位提示（有圖片時自動隱藏） -->
+    <div id="hero-banner-placeholder" class="absolute inset-0 z-0 flex items-center justify-center md:justify-end md:pr-12 text-center px-4 text-white/55 pointer-events-none">
+      <div class="text-[11px] sm:text-xs bg-black/20 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/15">
+        請上傳 images/banner-01.jpg（建議 16:9，1920×1080 px）
+      </div>
+    </div>
+
     <!-- 半透明溫潤暗色漸層遮罩 -->
     <div class="absolute inset-0 z-10 bg-gradient-to-t from-[#2E2925]/80 via-[#2E2925]/30 to-transparent md:bg-gradient-to-r md:from-[#2E2925]/75 md:via-[#2E2925]/40 md:to-transparent pointer-events-none"></div>
 
@@ -255,10 +262,9 @@
     </div>
   </section>
 
-  <!-- 服務院所據點（已與衛教專欄互換位置） -->
+  <!-- 服務院所據點 -->
   <section class="py-12 sm:py-20 bg-[#F3ECE1]/60 border-b border-brand-sand">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <!-- 標題規格與上方三大核心價值、診療項目完全一致 -->
       <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
         <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Our Locations</span>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">服務院所據點</h2>
@@ -325,8 +331,12 @@
           </div>
         </div>
 
-        <!-- 右側互動照片預覽區 -->
-        <div class="md:col-span-6 relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#D9C7B2] to-[#BFA78C] min-h-[340px] shadow-md border border-brand-sand">
+        <!-- 右側互動照片預覽區（無圖時顯示檔名與建議尺寸） -->
+        <div id="branch-preview-box" class="md:col-span-6 relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#D9C7B2] to-[#BFA78C] min-h-[340px] shadow-md border border-brand-sand flex items-center justify-center">
+          <div id="branch-preview-placeholder" class="text-center px-6 text-white/90 pointer-events-none">
+            <div id="branch-ph-title" class="font-serif text-lg mb-1">安成中醫・楠梓院 照片準備中</div>
+            <div id="branch-ph-hint" class="text-xs opacity-85">請上傳 images/clinic-nanzi.jpg（建議 16:10，1200×750 px）</div>
+          </div>
           <img id="branch-preview-nanzi" src="images/clinic-nanzi.jpg" alt="安成中醫診所 楠梓院" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-100" />
           <img id="branch-preview-dachang" src="images/clinic-dachang.jpg" alt="安成中醫診所 大昌院" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0" />
           <div id="branch-preview-label" class="absolute bottom-4 left-4 px-4 py-1.5 rounded-full bg-[#2E2925]/70 backdrop-blur-sm text-white text-xs font-medium tracking-wider">
@@ -339,9 +349,10 @@
       <div class="md:hidden space-y-5">
         <!-- 楠梓院手機版 -->
         <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm">
-          <div class="relative aspect-[16/10] bg-gradient-to-br from-[#D9C7B2] to-[#BFA78C] flex items-center justify-center">
+          <div class="relative aspect-[16/10] bg-gradient-to-br from-[#D9C7B2] to-[#BFA78C] flex flex-col items-center justify-center px-4 text-center">
             <img src="images/clinic-nanzi.jpg" alt="安成中醫診所 楠梓院" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover" />
-            <span class="font-serif text-white/90 text-sm tracking-widest">安成中醫・楠梓院</span>
+            <span class="font-serif text-white/95 text-sm tracking-widest">安成中醫・楠梓院</span>
+            <span class="text-[11px] text-white/80 mt-1">請上傳 images/clinic-nanzi.jpg（建議 16:10，1200×750 px）</span>
           </div>
           <div class="p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
@@ -361,9 +372,10 @@
 
         <!-- 大昌院手機版 -->
         <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm">
-          <div class="relative aspect-[16/10] bg-gradient-to-br from-[#E6CBC7] to-[#D1A6A1] flex items-center justify-center">
+          <div class="relative aspect-[16/10] bg-gradient-to-br from-[#E6CBC7] to-[#D1A6A1] flex flex-col items-center justify-center px-4 text-center">
             <img src="images/clinic-dachang.jpg" alt="安成中醫診所 大昌院" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover" />
-            <span class="font-serif text-white/90 text-sm tracking-widest">安成中醫・大昌院</span>
+            <span class="font-serif text-white/95 text-sm tracking-widest">安成中醫・大昌院</span>
+            <span class="text-[11px] text-white/80 mt-1">請上傳 images/clinic-dachang.jpg（建議 16:10，1200×750 px）</span>
           </div>
           <div class="p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
@@ -384,7 +396,7 @@
     </div>
   </section>
 
-  <!-- 最新衛教精選（已移至院所據點下方） -->
+  <!-- 最新衛教精選 -->
   <section class="py-12 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
     <div class="flex flex-wrap items-end justify-between gap-x-3 gap-y-1 mb-8 sm:mb-10">
       <div>
@@ -402,7 +414,7 @@
     renderLayout('home');
 
     // =========================================================
-    // 電腦版分院清單：滑鼠移過或點擊切換右側環境照片
+    // 電腦版分院清單：滑鼠移過或點擊切換右側環境照片與佔位提示
     // =========================================================
     function switchHomeBranch(branchKey) {
       const items = document.querySelectorAll('.branch-item');
@@ -419,6 +431,8 @@
       const imgNanzi = document.getElementById('branch-preview-nanzi');
       const imgDachang = document.getElementById('branch-preview-dachang');
       const label = document.getElementById('branch-preview-label');
+      const phTitle = document.getElementById('branch-ph-title');
+      const phHint = document.getElementById('branch-ph-hint');
 
       if (branchKey === 'nanzi') {
         imgNanzi.classList.remove('opacity-0');
@@ -426,12 +440,16 @@
         imgDachang.classList.remove('opacity-100');
         imgDachang.classList.add('opacity-0');
         label.textContent = '安成中醫診所｜楠梓院';
+        phTitle.textContent = '安成中醫・楠梓院 照片準備中';
+        phHint.textContent = '請上傳 images/clinic-nanzi.jpg（建議 16:10，1200×750 px）';
       } else {
         imgDachang.classList.remove('opacity-0');
         imgDachang.classList.add('opacity-100');
         imgNanzi.classList.remove('opacity-100');
         imgNanzi.classList.add('opacity-0');
         label.textContent = '安成中醫診所｜大昌院';
+        phTitle.textContent = '安成中醫・大昌院 照片準備中';
+        phHint.textContent = '請上傳 images/clinic-dachang.jpg（建議 16:10，1200×750 px）';
       }
     }
 
@@ -501,6 +519,9 @@
       function startSlider() {
         if (validUrls.length === 0) return;
 
+        const heroPh = document.getElementById('hero-banner-placeholder');
+        if (heroPh) heroPh.style.display = 'none';
+
         container.innerHTML = validUrls
           .map((src, i) => `<img src="${src}" alt="安成中醫診所環境與特色 ${i + 1}" class="hero-slide">`)
           .join('');
@@ -531,8 +552,8 @@
       const homeGrid = document.getElementById('home-articles-grid');
       homeGrid.innerHTML = ARTICLES_DATA.slice(0, 3).map((art, idx) => `
         <a href="articles.html?article=${idx}" class="bg-white rounded-2xl border border-brand-sand overflow-hidden card-hover flex flex-col">
-          <div class="aspect-video bg-brand-sand/60 flex items-center justify-center">
-            ${art.img ? `<img src="${art.img}" class="w-full h-full object-cover">` : `<span class="text-brand-wood/40 font-serif text-sm tracking-widest">安成中醫・衛教專欄</span>`}
+          <div class="aspect-video bg-brand-sand/60 flex items-center justify-center px-4 text-center">
+            ${art.img ? `<img src="${art.img}" class="w-full h-full object-cover">` : `<div class="text-brand-wood/50 font-serif text-sm tracking-widest">安成中醫・衛教專欄<div class="text-[11px] font-sans tracking-normal opacity-80 mt-1">（試算表圖片建議 16:9）</div></div>`}
           </div>
           <div class="p-6 flex-1 flex flex-col">
             <div class="flex items-center justify-between text-xs mb-3">
