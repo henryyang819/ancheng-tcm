@@ -28,6 +28,17 @@
       opacity: 1;
       transform: scale(1);
     }
+
+    /* 隱藏橫向捲軸 */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 案例卡片放大燈箱淡入 */
+    @keyframes lbFadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .lb-animate { animation: lbFadeIn 0.22s ease-out forwards; }
   </style>
 </head>
 <body class="font-sans antialiased">
@@ -44,67 +55,89 @@
     <div id="wl-banner-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"></div>
   </section>
 
-  <!-- 1. 安成中醫執行三大重點（三角呈現） -->
+  <!-- 1. 安成中醫執行三大重點（左：完整視覺三角形圖解 / 右：重點說明清單） -->
   <section class="py-12 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
     <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
       <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Core Pillars</span>
       <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">安成中醫執行三大重點</h2>
     </div>
 
-    <div class="relative max-w-4xl mx-auto">
-      <!-- 電腦版背景三角形輔助連線（純裝飾） -->
-      <svg class="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 800 520" fill="none" preserveAspectRatio="none">
-        <polygon points="400,90 160,390 640,390" stroke="#7A5C43" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="6 6" fill="#F4EAD9" fill-opacity="0.28"/>
-        <circle cx="400" cy="90" r="6" fill="#7A5C43" fill-opacity="0.35"/>
-        <circle cx="160" cy="390" r="6" fill="#7A5C43" fill-opacity="0.35"/>
-        <circle cx="640" cy="390" r="6" fill="#7A5C43" fill-opacity="0.35"/>
-      </svg>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <!-- 左側：完整無遮擋的黃金三角形視覺圖 -->
+      <div class="lg:col-span-5 flex items-center justify-center">
+        <div class="relative w-full max-w-[360px] aspect-square">
+          <svg viewBox="0 0 360 330" class="w-full h-full drop-shadow-sm" fill="none">
+            <circle cx="180" cy="186" r="126" stroke="#E8D9C3" stroke-width="1.5" stroke-dasharray="4 6"/>
+            <polygon points="180,48 56,262 304,262" fill="#F4EAD9" stroke="#7A5C43" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="180,74 78,249 282,249" fill="none" stroke="#7A5C43" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="5 5"/>
 
-      <div class="relative z-10 flex flex-col items-center gap-6 md:gap-8">
-        <!-- 頂點：01 體質 -->
-        <div class="w-full md:w-[56%] bg-white rounded-2xl border border-brand-sand p-6 sm:p-7 shadow-sm card-hover">
-          <div class="flex items-center gap-3 mb-3">
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand-wood text-white font-serif font-bold text-sm shrink-0">01</span>
-            <h3 class="font-serif text-xl font-bold text-brand-ink">體質</h3>
+            <circle cx="180" cy="188" r="46" fill="#FFFFFF" stroke="#E8D9C3" stroke-width="2"/>
+            <text x="180" y="182" text-anchor="middle" fill="#7A5C43" font-family="'Noto Serif TC', serif" font-size="15" font-weight="700">健康減重</text>
+            <text x="180" y="203" text-anchor="middle" fill="#6E6359" font-size="11" letter-spacing="1.5">缺一不可</text>
+
+            <g>
+              <circle cx="180" cy="48" r="32" fill="#7A5C43" stroke="#FFFFFF" stroke-width="4"/>
+              <text x="180" y="43" text-anchor="middle" fill="#F0DFC8" font-size="10" font-weight="700">01</text>
+              <text x="180" y="59" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Serif TC', serif" font-size="14" font-weight="700">體質</text>
+            </g>
+
+            <g>
+              <circle cx="56" cy="262" r="32" fill="#7A5C43" stroke="#FFFFFF" stroke-width="4"/>
+              <text x="56" y="257" text-anchor="middle" fill="#F0DFC8" font-size="10" font-weight="700">02</text>
+              <text x="56" y="273" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Serif TC', serif" font-size="14" font-weight="700">飲食</text>
+            </g>
+
+            <g>
+              <circle cx="304" cy="262" r="32" fill="#7A5C43" stroke="#FFFFFF" stroke-width="4"/>
+              <text x="304" y="257" text-anchor="middle" fill="#F0DFC8" font-size="10" font-weight="700">03</text>
+              <text x="304" y="273" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Serif TC', serif" font-size="14" font-weight="700">運動</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 右側：三張整齊對齊的說明卡片 -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="bg-white rounded-2xl border border-brand-sand p-5 sm:p-6 shadow-sm card-hover">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-wood text-white font-serif font-bold text-xs shrink-0">01</span>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">體質</h3>
           </div>
-          <p class="text-sm text-brand-muted leading-relaxed">
+          <p class="text-sm text-brand-muted leading-relaxed pl-11">
             當體質異常、身體狀態不佳，代謝就會變慢，體重便會不知不覺地上升、減重效率變差；所以我們開立針對個人體質以及加強循環代謝的用藥，來幫助改變體質、健康減重。
           </p>
         </div>
 
-        <!-- 底邊雙角：02 飲食 ＆ 03 運動 -->
-        <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
-          <!-- 02 飲食 -->
-          <div class="bg-white rounded-2xl border border-brand-sand p-6 sm:p-7 shadow-sm card-hover flex flex-col">
-            <div class="flex items-center gap-3 mb-3">
-              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand-wood text-white font-serif font-bold text-sm shrink-0">02</span>
-              <h3 class="font-serif text-xl font-bold text-brand-ink">飲食</h3>
-            </div>
-            <p class="text-sm text-brand-muted leading-relaxed flex-1">
+        <div class="bg-white rounded-2xl border border-brand-sand p-5 sm:p-6 shadow-sm card-hover">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-wood text-white font-serif font-bold text-xs shrink-0">02</span>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">飲食</h3>
+          </div>
+          <div class="pl-11">
+            <p class="text-sm text-brand-muted leading-relaxed">
               我們不提供食譜，我們以創造個人瘦身食譜為目標。每個人喜歡吃的東西不一樣，一份勉強自己去吃的食譜，或許短期看得到效果，但長期來看仍會失敗、復胖。
             </p>
-            <div class="mt-4 pt-3 border-t border-brand-sand text-xs font-medium text-brand-wood space-y-1">
+            <div class="mt-3 pt-2.5 border-t border-brand-sand/80 text-xs font-medium text-brand-wood space-y-1">
               <div>* 喝水量 ＝ 體重（公斤） × 30～35</div>
               <div>* 每天攝取的熱量大約是（基礎代謝率 － 100）</div>
             </div>
           </div>
+        </div>
 
-          <!-- 03 運動 -->
-          <div class="bg-white rounded-2xl border border-brand-sand p-6 sm:p-7 shadow-sm card-hover flex flex-col">
-            <div class="flex items-center gap-3 mb-3">
-              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand-wood text-white font-serif font-bold text-sm shrink-0">03</span>
-              <h3 class="font-serif text-xl font-bold text-brand-ink">運動</h3>
-            </div>
-            <p class="text-sm text-brand-muted leading-relaxed">
-              選擇自己方便、身體承受得了的運動就好，最好是你願意持之以恆的運動項目。另外，有氧運動及無氧運動可以交替做。
-            </p>
+        <div class="bg-white rounded-2xl border border-brand-sand p-5 sm:p-6 shadow-sm card-hover">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-wood text-white font-serif font-bold text-xs shrink-0">03</span>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">運動</h3>
           </div>
+          <p class="text-sm text-brand-muted leading-relaxed pl-11">
+            選擇自己方便、身體承受得了的運動就好，最好是你願意持之以恆的運動項目。另外，有氧運動及無氧運動可以交替做。
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. 望聞問切，辨證論治｜五型肥胖常見體質（類似首頁診療項目示意圖卡） -->
+  <!-- 2. 望聞問切，辨證論治｜五型肥胖常見體質 -->
   <section class="py-12 sm:py-20 bg-white/60 border-y border-brand-sand">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
@@ -113,7 +146,6 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
-        <!-- 腎精虧虛型 -->
         <div class="bg-[#F4EAD9] rounded-2xl p-5 sm:p-6 border border-[#E8D9C3] flex flex-col items-center text-center card-hover">
           <div class="w-20 h-20 flex items-center justify-center mb-3">
             <svg class="w-16 h-16" viewBox="0 0 80 80" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -126,7 +158,6 @@
           <p class="text-xs text-[#5C4634] leading-relaxed">內分泌失調、特別怕冷、經常感到腰痠、疲憊</p>
         </div>
 
-        <!-- 肝火旺盛型 -->
         <div class="bg-[#F4EAD9] rounded-2xl p-5 sm:p-6 border border-[#E8D9C3] flex flex-col items-center text-center card-hover">
           <div class="w-20 h-20 flex items-center justify-center mb-3">
             <svg class="w-16 h-16" viewBox="0 0 80 80" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -138,7 +169,6 @@
           <p class="text-xs text-[#5C4634] leading-relaxed">壓力大、情緒容易暴躁、經期失調</p>
         </div>
 
-        <!-- 經絡壅塞型 -->
         <div class="bg-[#F4EAD9] rounded-2xl p-5 sm:p-6 border border-[#E8D9C3] flex flex-col items-center text-center card-hover">
           <div class="w-20 h-20 flex items-center justify-center mb-3">
             <svg class="w-16 h-16" viewBox="0 0 80 80" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -152,7 +182,6 @@
           <p class="text-xs text-[#5C4634] leading-relaxed">體力差、臉色蒼白、容易頭暈</p>
         </div>
 
-        <!-- 脾虛濕困型 -->
         <div class="bg-[#F4EAD9] rounded-2xl p-5 sm:p-6 border border-[#E8D9C3] flex flex-col items-center text-center card-hover">
           <div class="w-20 h-20 flex items-center justify-center mb-3">
             <svg class="w-16 h-16" viewBox="0 0 80 80" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -165,7 +194,6 @@
           <p class="text-xs text-[#5C4634] leading-relaxed">精神不佳、容易水腫、胃口其實並不大</p>
         </div>
 
-        <!-- 胃火中熱型 -->
         <div class="bg-[#F4EAD9] rounded-2xl p-5 sm:p-6 border border-[#E8D9C3] flex flex-col items-center text-center card-hover sm:col-span-2 lg:col-span-1">
           <div class="w-20 h-20 flex items-center justify-center mb-3">
             <svg class="w-16 h-16" viewBox="0 0 80 80" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -181,7 +209,7 @@
     </div>
   </section>
 
-  <!-- 3. 減重特別門診就診流程（保留） -->
+  <!-- 3. 減重特別門診就診流程 -->
   <section class="py-12 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
     <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
       <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Consultation Process</span>
@@ -212,32 +240,33 @@
     </div>
   </section>
 
-  <!-- 4. 好評案例輪播（自動偵測 images/case-01 ~ case-99） -->
-  <section class="py-12 sm:py-20 bg-[#F3ECE1]/60 border-t border-brand-sand">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+  <!-- 4. 好評案例輪播（多圖橫向無限滑動＋點擊燈箱放大） -->
+  <section class="py-12 sm:py-20 bg-[#F3ECE1]/60 border-t border-brand-sand overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
         <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Success Stories</span>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">好評案例分享</h2>
+        <p class="text-xs text-brand-muted mt-2">點擊任一案例即可放大瀏覽</p>
       </div>
 
-      <div class="relative rounded-2xl overflow-hidden bg-white border border-brand-sand shadow-sm aspect-[4/3] sm:aspect-[16/10] flex items-center justify-center">
-        <div id="case-slides-container" class="absolute inset-0 z-0"></div>
+      <!-- 尚未上傳圖片時的提示 -->
+      <div id="case-placeholder" class="max-w-2xl mx-auto rounded-2xl bg-white border border-brand-sand shadow-sm py-16 px-6 text-center text-brand-muted">
+        <div class="font-serif text-lg text-brand-wood mb-1">好評案例準備中</div>
+        <div class="text-xs opacity-75">請將案例照片命名為 images/case-01.jpg、case-02.jpg（建議 4:5，800×1000 px）放入資料夾即可自動顯示與輪播</div>
+      </div>
 
-        <!-- 尚未上傳圖片時的提示 -->
-        <div id="case-placeholder" class="relative z-10 text-center px-6 text-brand-muted">
-          <div class="font-serif text-lg text-brand-wood mb-1">好評案例準備中</div>
-          <div class="text-xs opacity-75">請將案例照片命名為 images/case-01.jpg、case-02.jpg 放入資料夾即可自動輪播</div>
-        </div>
-
-        <!-- 左右切換箭頭（2 張以上時自動顯示） -->
-        <button id="case-prev" type="button" aria-label="上一則案例" class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-brand-wood shadow flex items-center justify-center transition">‹</button>
-        <button id="case-next" type="button" aria-label="下一則案例" class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-brand-wood shadow flex items-center justify-center transition">›</button>
-
-        <!-- 底部進度圓點 -->
-        <div id="case-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"></div>
+      <!-- 多圖橫向滑動軌道 -->
+      <div id="case-marquee-wrap" class="hidden relative">
+        <div id="case-track" class="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar py-2 cursor-grab active:cursor-grabbing"></div>
       </div>
     </div>
   </section>
+
+  <!-- 案例放大燈箱 Modal -->
+  <div id="case-lightbox" onclick="closeCaseLightbox(event)" class="hidden fixed inset-0 z-50 bg-[#2E2925]/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8">
+    <button type="button" onclick="closeCaseLightbox()" aria-label="關閉放大視窗" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-brand-ink text-2xl leading-none font-light shadow-lg flex items-center justify-center transition cursor-pointer">×</button>
+    <img id="case-lightbox-img" src="" alt="案例放大檢視" class="max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain bg-white lb-animate" onclick="event.stopPropagation()" />
+  </div>
 
   <!-- 5. 選擇院區預約減重諮詢（動態讀取 data.js 的 BRANCH_META，自動套用院區專屬色系） -->
   <section class="py-12 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6">
@@ -253,14 +282,13 @@
   <script>
     renderLayout('weight-loss');
 
-    // 共用圖片自動偵測輪播引擎
-    function initAutoSlider({ prefix, containerId, dotsId, placeholderId, prevBtnId, nextBtnId, intervalMs, imgClass }) {
-      const container = document.getElementById(containerId);
-      const dotsContainer = document.getElementById(dotsId);
-      const placeholder = placeholderId ? document.getElementById(placeholderId) : null;
-      const prevBtn = prevBtnId ? document.getElementById(prevBtnId) : null;
-      const nextBtn = nextBtnId ? document.getElementById(nextBtnId) : null;
-
+    // =========================================================
+    // 1. 滿版 Banner 自動偵測輪播（images/weight-banner-01 ~ 99）
+    // =========================================================
+    (function initBannerSlider() {
+      const container = document.getElementById('wl-banner-container');
+      const dotsContainer = document.getElementById('wl-banner-dots');
+      const placeholder = document.getElementById('wl-banner-placeholder');
       const maxCheck = 99;
       const exts = ['jpg', 'JPG', 'jpeg', 'png', 'webp'];
       const validUrls = [];
@@ -269,30 +297,19 @@
       let dotEls = [];
       let timer = null;
 
-      function formatNum(n) {
-        return String(n).padStart(2, '0');
-      }
+      const formatNum = (n) => String(n).padStart(2, '0');
 
       function tryLoad(index, extIdx) {
-        if (extIdx >= exts.length) {
-          start();
-          return;
-        }
-        const url = `images/${prefix}-${formatNum(index)}.${exts[extIdx]}`;
+        if (extIdx >= exts.length) return start();
+        const url = `images/weight-banner-${formatNum(index)}.${exts[extIdx]}`;
         const img = new Image();
-        img.onload = () => {
-          validUrls.push(url);
-          probe(index + 1);
-        };
+        img.onload = () => { validUrls.push(url); probe(index + 1); };
         img.onerror = () => tryLoad(index, extIdx + 1);
         img.src = url;
       }
 
       function probe(index) {
-        if (index > maxCheck) {
-          start();
-          return;
-        }
+        if (index > maxCheck) return start();
         tryLoad(index, 0);
       }
 
@@ -308,7 +325,7 @@
 
       function startTimer() {
         if (timer) clearInterval(timer);
-        timer = setInterval(() => show((currentIdx + 1) % slideEls.length), intervalMs);
+        timer = setInterval(() => show((currentIdx + 1) % slideEls.length), 4000);
       }
 
       function start() {
@@ -316,26 +333,16 @@
         if (placeholder) placeholder.style.display = 'none';
 
         container.innerHTML = validUrls
-          .map((src, i) => `<img src="${src}" alt="安成中醫 ${i + 1}" class="${imgClass}">`)
+          .map((src, i) => `<img src="${src}" alt="安成中醫減重專區 ${i + 1}" class="wl-slide">`)
           .join('');
         slideEls = Array.from(container.querySelectorAll('img'));
 
-        if (validUrls.length > 1) {
-          if (dotsContainer) {
-            dotsContainer.innerHTML = validUrls
-              .map((_, i) => `<button type="button" aria-label="切換至第 ${i + 1} 張" class="w-1.5 h-1.5 rounded-full bg-brand-wood/40 transition-all duration-300"></button>`)
-              .join('');
-            dotEls = Array.from(dotsContainer.querySelectorAll('button'));
-            dotEls.forEach((btn, i) => btn.addEventListener('click', () => { show(i); startTimer(); }));
-          }
-          if (prevBtn) {
-            prevBtn.classList.remove('hidden');
-            prevBtn.addEventListener('click', () => { show((currentIdx - 1 + slideEls.length) % slideEls.length); startTimer(); });
-          }
-          if (nextBtn) {
-            nextBtn.classList.remove('hidden');
-            nextBtn.addEventListener('click', () => { show((currentIdx + 1) % slideEls.length); startTimer(); });
-          }
+        if (validUrls.length > 1 && dotsContainer) {
+          dotsContainer.innerHTML = validUrls
+            .map((_, i) => `<button type="button" aria-label="切換至第 ${i + 1} 張" class="w-1.5 h-1.5 rounded-full bg-brand-wood/40 transition-all duration-300"></button>`)
+            .join('');
+          dotEls = Array.from(dotsContainer.querySelectorAll('button'));
+          dotEls.forEach((btn, i) => btn.addEventListener('click', () => { show(i); startTimer(); }));
           startTimer();
         }
 
@@ -343,31 +350,124 @@
       }
 
       probe(1);
+    })();
+
+    // =========================================================
+    // 2. 好評案例：自動偵測 images/case-01 ~ 99（多卡無縫滑動＋點擊放大）
+    // =========================================================
+    (function initCaseGallery() {
+      const wrap = document.getElementById('case-marquee-wrap');
+      const track = document.getElementById('case-track');
+      const placeholder = document.getElementById('case-placeholder');
+      const maxCheck = 99;
+      const exts = ['jpg', 'JPG', 'jpeg', 'png', 'webp'];
+      const validUrls = [];
+      let rafId = null;
+      let isPaused = false;
+      let singleSetWidth = 0;
+
+      const formatNum = (n) => String(n).padStart(2, '0');
+
+      function tryLoad(index, extIdx) {
+        if (extIdx >= exts.length) return buildGallery();
+        const url = `images/case-${formatNum(index)}.${exts[extIdx]}`;
+        const img = new Image();
+        img.onload = () => { validUrls.push(url); probe(index + 1); };
+        img.onerror = () => tryLoad(index, extIdx + 1);
+        img.src = url;
+      }
+
+      function probe(index) {
+        if (index > maxCheck) return buildGallery();
+        tryLoad(index, 0);
+      }
+
+      function createCardHtml(src, idx) {
+        return `
+          <div onclick="openCaseLightbox('${src}')"
+               class="shrink-0 w-[68%] sm:w-[32%] lg:w-[23%] xl:w-[19%] bg-white rounded-2xl border border-brand-sand shadow-sm overflow-hidden cursor-pointer group hover:shadow-md transition">
+            <div class="aspect-[4/5] bg-[#FAF7F2] overflow-hidden relative">
+              <img src="${src}" alt="好評案例 ${idx + 1}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+              <div class="absolute inset-0 bg-[#2E2925]/0 group-hover:bg-[#2E2925]/15 transition flex items-center justify-center">
+                <span class="opacity-0 group-hover:opacity-100 transition px-3 py-1 rounded-full bg-white/90 text-brand-wood text-xs font-bold shadow">點擊放大</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function startAutoScroll() {
+        const speed = 0.6;
+        function step() {
+          if (!isPaused && singleSetWidth > 0) {
+            track.scrollLeft += speed;
+            if (track.scrollLeft >= singleSetWidth) {
+              track.scrollLeft -= singleSetWidth;
+            }
+          }
+          rafId = requestAnimationFrame(step);
+        }
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(step);
+      }
+
+      function buildGallery() {
+        if (validUrls.length === 0) return;
+
+        placeholder.classList.add('hidden');
+        wrap.classList.remove('hidden');
+
+        const shouldLoop = validUrls.length > 4;
+        const listHtml = validUrls.map((src, i) => createCardHtml(src, i)).join('');
+        track.innerHTML = shouldLoop ? listHtml + listHtml : listHtml;
+
+        if (!shouldLoop) {
+          track.classList.add('justify-center');
+        } else {
+          requestAnimationFrame(() => {
+            singleSetWidth = track.scrollWidth / 2;
+            startAutoScroll();
+          });
+
+          wrap.addEventListener('mouseenter', () => { isPaused = true; });
+          wrap.addEventListener('mouseleave', () => { isPaused = false; });
+          wrap.addEventListener('touchstart', () => { isPaused = true; }, { passive: true });
+          wrap.addEventListener('touchend', () => { isPaused = false; }, { passive: true });
+        }
+      }
+
+      probe(1);
+    })();
+
+    // 燈箱開啟與關閉
+    function openCaseLightbox(src) {
+      const modal = document.getElementById('case-lightbox');
+      const img = document.getElementById('case-lightbox-img');
+      img.src = src;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
     }
 
-    // 啟動 Banner 輪播
-    initAutoSlider({
-      prefix: 'weight-banner',
-      containerId: 'wl-banner-container',
-      dotsId: 'wl-banner-dots',
-      placeholderId: 'wl-banner-placeholder',
-      intervalMs: 4000,
-      imgClass: 'wl-slide'
+    function closeCaseLightbox(e) {
+      if (e && e.target.id !== 'case-lightbox') return;
+      const modal = document.getElementById('case-lightbox');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('case-lightbox');
+        if (!modal.classList.contains('hidden')) {
+          modal.classList.add('hidden');
+          document.body.style.overflow = '';
+        }
+      }
     });
 
-    // 啟動好評案例輪播
-    initAutoSlider({
-      prefix: 'case',
-      containerId: 'case-slides-container',
-      dotsId: 'case-dots',
-      placeholderId: 'case-placeholder',
-      prevBtnId: 'case-prev',
-      nextBtnId: 'case-next',
-      intervalMs: 3500,
-      imgClass: 'wl-slide !object-contain bg-[#FAF7F2]'
-    });
-
-    // 動態渲染「選擇院區預約減重諮詢」（自動參照 BRANCH_META 與院區色系）
+    // =========================================================
+    // 3. 動態渲染「選擇院區預約減重諮詢」（自動參照 BRANCH_META）
+    // =========================================================
     function renderBranchCards() {
       const container = document.getElementById('wl-branch-cards');
       const keys = Object.keys(BRANCH_META || {});
