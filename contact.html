@@ -61,7 +61,7 @@
       </div>
     </section>
 
-    <!-- (2) 分院簡介（標題統一拉到框外） -->
+    <!-- (2) 分院簡介 -->
     <section>
       <h2 id="intro-heading" class="font-serif text-xl sm:text-2xl font-bold mb-4"></h2>
       <div class="bg-white rounded-2xl border border-brand-sand p-5 sm:p-8 shadow-sm">
@@ -69,7 +69,7 @@
       </div>
     </section>
 
-    <!-- (3) 交通資訊 ＆ (4) 停車資訊（標題統一拉到框外） -->
+    <!-- (3) 交通資訊 ＆ (4) 停車資訊（已改為 1:1 正方形 1200×1200 px） -->
     <section class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
       <!-- 交通資訊 -->
       <div>
@@ -78,11 +78,11 @@
           <span class="text-xs text-brand-muted">點擊圖片可放大</span>
         </div>
         <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm">
-          <div id="traffic-img-wrap" onclick="handleInfoCardClick('traffic')" class="aspect-[16/10] bg-brand-bg/70 flex items-center justify-center relative overflow-hidden cursor-pointer group hover:bg-brand-sand/30 transition">
+          <div id="traffic-img-wrap" onclick="handleInfoCardClick('traffic')" class="aspect-square bg-brand-bg/70 flex items-center justify-center relative overflow-hidden cursor-pointer group hover:bg-brand-sand/30 transition">
             <img id="traffic-img" src="" alt="交通資訊" class="hidden w-full h-full object-contain p-2 group-hover:scale-[1.02] transition" />
             <div id="traffic-placeholder" class="text-center px-6 text-brand-muted">
               <div class="text-sm font-bold text-brand-wood mb-1">交通資訊圖準備中</div>
-              <div id="traffic-hint" class="text-xs opacity-75">請上傳 images/traffic-nanzi.jpg</div>
+              <div id="traffic-hint" class="text-xs opacity-75">請上傳 images/traffic-nanzi.jpg（建議 1:1，1200×1200 px）</div>
               <span class="inline-block mt-3 px-3 py-1 rounded-full bg-white/90 text-brand-wood text-[11px] font-bold shadow-sm group-hover:bg-brand-wood group-hover:text-white transition">點擊預覽放大效果</span>
             </div>
           </div>
@@ -96,11 +96,11 @@
           <span class="text-xs text-brand-muted">點擊圖片可放大</span>
         </div>
         <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm">
-          <div id="parking-img-wrap" onclick="handleInfoCardClick('parking')" class="aspect-[16/10] bg-brand-bg/70 flex items-center justify-center relative overflow-hidden cursor-pointer group hover:bg-brand-sand/30 transition">
+          <div id="parking-img-wrap" onclick="handleInfoCardClick('parking')" class="aspect-square bg-brand-bg/70 flex items-center justify-center relative overflow-hidden cursor-pointer group hover:bg-brand-sand/30 transition">
             <img id="parking-img" src="" alt="停車資訊" class="hidden w-full h-full object-contain p-2 group-hover:scale-[1.02] transition" />
             <div id="parking-placeholder" class="text-center px-6 text-brand-muted">
               <div class="text-sm font-bold text-brand-wood mb-1">停車資訊圖準備中</div>
-              <div id="parking-hint" class="text-xs opacity-75">請上傳 images/parking-nanzi.jpg</div>
+              <div id="parking-hint" class="text-xs opacity-75">請上傳 images/parking-nanzi.jpg（建議 1:1，1200×1200 px）</div>
               <span class="inline-block mt-3 px-3 py-1 rounded-full bg-white/90 text-brand-wood text-[11px] font-bold shadow-sm group-hover:bg-brand-wood group-hover:text-white transition">點擊預覽放大效果</span>
             </div>
           </div>
@@ -108,7 +108,7 @@
       </div>
     </section>
 
-    <!-- (5) 看診資訊（電腦版：按鈕移至電話下方平衡左右；手機版：維持在底部且不換行） -->
+    <!-- (5) 看診資訊（電腦版：按鈕置於電話下方平衡左右；手機版：維持底部且不換行） -->
     <section>
       <h2 id="visit-info-heading" class="font-serif text-xl sm:text-2xl font-bold mb-4"></h2>
       <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm">
@@ -119,7 +119,7 @@
               <p class="whitespace-nowrap"><strong class="text-brand-ink">診所地址：</strong><span id="info-address" class="text-brand-ink/85"></span></p>
               <p class="whitespace-nowrap"><strong class="text-brand-ink">預約電話：</strong><a id="info-phone" href="#" class="font-bold underline"></a></p>
             </div>
-            <!-- 電腦版按鈕列（放在電話下方，平衡右欄高度） -->
+            <!-- 電腦版按鈕列 -->
             <div class="hidden md:flex items-center gap-3 pt-1">
               <button type="button" id="info-map-btn-desktop" class="w-40 py-2.5 px-3 rounded-xl bg-[#5A534E] hover:bg-[#47413D] text-white text-sm font-bold text-center whitespace-nowrap transition shadow-sm">
                 google地圖導航
@@ -144,7 +144,7 @@
           </div>
         </div>
 
-        <!-- 手機版按鈕列（維持在底部，加上 whitespace-nowrap 防止換行） -->
+        <!-- 手機版按鈕列 -->
         <div class="md:hidden px-4 py-3.5 bg-brand-bg/60 border-t border-brand-sand grid grid-cols-2 gap-2.5">
           <button type="button" id="info-map-btn-mobile" class="w-full py-2.5 px-2.5 rounded-xl bg-[#5A534E] hover:bg-[#47413D] text-white text-xs font-bold text-center whitespace-nowrap transition shadow-sm">
             google地圖導航
@@ -156,7 +156,7 @@
       </div>
     </section>
 
-    <!-- (6) 初診與就診小叮嚀（標題統一拉到框外） -->
+    <!-- (6) 初診與就診小叮嚀 -->
     <section>
       <h2 id="notice-heading" class="font-serif text-xl sm:text-2xl font-bold mb-4">初診與就診小叮嚀</h2>
       <div class="bg-white p-5 sm:p-8 rounded-2xl border border-brand-sand shadow-sm">
@@ -176,23 +176,22 @@
 
   </main>
 
-  <!-- 圖片放大燈箱 -->
+  <!-- 圖片放大燈箱（佔位視窗已同步改為 1:1 正方形） -->
   <div id="img-lightbox" onclick="closeImgLightbox(event)" class="hidden fixed inset-0 z-50 bg-[#2E2925]/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8">
     <button type="button" onclick="closeImgLightbox()" aria-label="關閉放大視窗" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-brand-ink text-2xl leading-none shadow-lg flex items-center justify-center transition">×</button>
     <img id="img-lightbox-target" src="" alt="放大檢視" class="hidden max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain bg-white lb-animate" onclick="event.stopPropagation()" />
-    <div id="img-lightbox-placeholder" class="hidden w-full max-w-2xl aspect-[16/10] rounded-2xl shadow-2xl bg-gradient-to-br from-[#F4EAD9] to-[#E8D9C3] flex flex-col items-center justify-center p-8 text-center lb-animate" onclick="event.stopPropagation()">
+    <div id="img-lightbox-placeholder" class="hidden w-full max-w-xl aspect-square rounded-2xl shadow-2xl bg-gradient-to-br from-[#F4EAD9] to-[#E8D9C3] flex flex-col items-center justify-center p-8 text-center lb-animate" onclick="event.stopPropagation()">
       <span id="img-lightbox-ph-title" class="font-serif text-2xl sm:text-3xl font-bold text-brand-wood"></span>
       <span id="img-lightbox-ph-hint" class="text-sm text-brand-muted mt-3"></span>
     </div>
   </div>
 
-  <!-- 維持與其他頁面一致的深色頁尾 -->
+  <!-- 頁尾 -->
   <footer id="site-footer"></footer>
 
   <script>
     renderLayout('contact');
 
-    // 各分院簡介草稿
     const BRANCH_INTRO = {
       nanzi: '安成中醫診所楠梓院座落於高雄市楠梓區清豐二路，以溫潤沉靜的木質空間為基調，營造如家般安心放鬆的候診環境。我們深信「健康始於日常調理」，由專業中醫師團隊透過望、聞、問、切四診辨證，針對內科體質調理、自律神經失調、腸胃機能障礙、婦科經期調理及針傷科疼痛治療，為每位患者量身規劃循序漸進的照護方案。無論是忙碌的上班族、學齡兒童或銀髮長輩，我們都致力於在每一次看診中傾聽您的需求，陪您找回身體最自然穩定的平衡狀態。',
       dachang: '安成中醫診所大昌院位於高雄市三民區大昌二路，整體空間以柔和溫雅的粉棕色系呈現，期盼為周邊社區與家庭提供溫暖親切的就診體驗。院內集結專精於婦兒科調理、更年期症候群、過敏性鼻炎、腸胃機能與筋骨針灸復健的醫師團隊，結合傳統中醫辨證智慧與現代生活衛教，協助改善反覆不適與體質失衡問題。從初診細心問診到複診追蹤微調，大昌院始終重視每一個看診細節，陪伴您與家人在熟悉的社區裡，安心守護長遠的健康與活力。'
@@ -334,19 +333,19 @@
       // 2. 環境輪播
       initClinicSlider(branch, theme);
 
-      // 3. 分院簡介（框外標題＋純淨內文）
+      // 3. 分院簡介
       const introHeading = document.getElementById('intro-heading');
       introHeading.textContent = `${meta.name} 簡介`;
       introHeading.style.color = theme.text;
       document.getElementById('intro-body').textContent = meta.intro || BRANCH_INTRO[branch] || '';
 
-      // 4. 交通資訊圖 ＆ 停車資訊圖
+      // 4. 交通資訊圖 ＆ 停車資訊圖（建議 1:1，1200×1200 px）
       document.getElementById('traffic-heading').style.color = theme.text;
       document.getElementById('parking-heading').style.color = theme.text;
-      loadSingleBranchImg(`images/traffic-${branch}`, 'traffic-img', 'traffic-placeholder', 'traffic-hint', `請上傳 images/traffic-${branch}.jpg（建議 16:10，1200×750 px）`);
-      loadSingleBranchImg(`images/parking-${branch}`, 'parking-img', 'parking-placeholder', 'parking-hint', `請上傳 images/parking-${branch}.jpg（建議 16:10，1200×750 px）`);
+      loadSingleBranchImg(`images/traffic-${branch}`, 'traffic-img', 'traffic-placeholder', 'traffic-hint', `請上傳 images/traffic-${branch}.jpg（建議 1:1，1200×1200 px）`);
+      loadSingleBranchImg(`images/parking-${branch}`, 'parking-img', 'parking-placeholder', 'parking-hint', `請上傳 images/parking-${branch}.jpg（建議 1:1，1200×1200 px）`);
 
-      // 5. 看診資訊（底部統一動作列：依院區主色呈現 google地圖導航）
+      // 5. 看診資訊
       const visitHeading = document.getElementById('visit-info-heading');
       visitHeading.textContent = `${meta.name} 看診資訊`;
       visitHeading.style.color = theme.text;
@@ -357,17 +356,23 @@
       phoneEl.href = meta.phoneHref || `tel:${meta.phone.replace(/-/g, '')}`;
       phoneEl.style.color = theme.text;
 
-      const mapBtn = document.getElementById('info-map-btn');
-      mapBtn.style.backgroundColor = theme.bg;
-      mapBtn.onclick = () => openMapModal(branch);
+      // 綁定電腦版與手機版的「google地圖導航」按鈕
+      ['info-map-btn-desktop', 'info-map-btn-mobile'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.onclick = () => openMapModal(branch);
+      });
 
-      const lineBtn = document.getElementById('info-line-btn');
-      if (meta.lineUrl) {
-        lineBtn.href = meta.lineUrl;
-        lineBtn.classList.remove('hidden');
-      } else {
-        lineBtn.classList.add('hidden');
-      }
+      // 綁定電腦版與手機版的「LINE 預約」按鈕
+      ['info-line-btn-desktop', 'info-line-btn-mobile'].forEach(id => {
+        const lineBtn = document.getElementById(id);
+        if (!lineBtn) return;
+        if (meta.lineUrl) {
+          lineBtn.href = meta.lineUrl;
+          lineBtn.classList.remove('hidden');
+        } else {
+          lineBtn.classList.add('hidden');
+        }
+      });
 
       // 6. 小叮嚀標題配色同步
       document.getElementById('notice-heading').style.color = theme.text;
@@ -382,7 +387,7 @@
       if (imgEl && !imgEl.classList.contains('hidden') && imgEl.src) {
         openImgLightbox(imgEl.src);
       } else {
-        openImgLightbox('', `${branchName}｜${label}（預覽模式）`, `請上傳 images/${type}-${currentBranch}.jpg（建議 16:10，1200×750 px），上傳後將自動顯示真實圖片`);
+        openImgLightbox('', `${branchName}｜${label}（預覽模式）`, `請上傳 images/${type}-${currentBranch}.jpg（建議 1:1，1200×1200 px），上傳後將自動顯示真實圖片`);
       }
     }
 
