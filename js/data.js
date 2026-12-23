@@ -538,7 +538,7 @@ function renderLayout(activePage) {
               ${item.label}
             </a>
           `).join('')}
-          <a href="contact.html" class="px-5 py-2.5 rounded-full bg-brand-wood text-white hover:bg-brand-woodLight transition shadow-sm">
+          <a href="booking.html" class="px-5 py-2.5 rounded-full bg-brand-wood text-white hover:bg-brand-woodLight transition shadow-sm">
             立即預約
           </a>
         </nav>
