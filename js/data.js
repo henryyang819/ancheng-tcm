@@ -556,6 +556,9 @@ function renderLayout(activePage) {
             ${item.label}
           </a>
         `).join('')}
+        <a href="booking.html" class="block py-3 px-4 rounded-xl text-base text-center font-bold bg-brand-wood text-white hover:bg-brand-woodLight shadow-sm mt-2">
+          立即預約
+        </a>
       </div>
     `;
   }
