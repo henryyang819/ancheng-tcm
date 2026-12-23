@@ -11,19 +11,24 @@
     body { background-color: #FAF7F2; color: #2E2925; }
     .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease; }
     .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 28px -8px rgba(122, 92, 67, 0.14); }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-animate { animation: modalFadeIn 0.2s ease-out forwards; }
   </style>
 </head>
 <body class="font-sans antialiased">
 
   <header id="site-header" class="sticky top-0 z-40 bg-brand-bg/95 backdrop-blur border-b border-brand-sand"></header>
 
-  <!-- 頁面標題與院區切換器（完全由 data.js 的 BRANCH_META 動態產生） -->
+  <!-- 頁面標題與院區切換器 -->
   <section class="bg-brand-sand/60 py-10 sm:py-12 border-b border-brand-sand">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
       <div>
         <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Medical Team & Schedule</span>
         <h1 class="font-serif text-2xl sm:text-3xl font-bold mt-1.5 text-brand-ink">醫師陣容與門診時間</h1>
-        <p class="text-sm text-brand-muted mt-1">點選下方院區，查看醫師專長與每週看診時段</p>
+        <p class="text-sm text-brand-muted mt-1">點選醫師照片，即可查看詳細專長與門診時段</p>
       </div>
 
       <!-- 動態院區切換鈕容器 -->
@@ -49,7 +54,7 @@
         <p id="sch-branch-info" class="text-sm text-brand-muted mt-1"></p>
       </div>
 
-      <!-- 電腦/平板版：完整 7 欄表格（手機版隱藏） -->
+      <!-- 電腦/平板版：完整 7 欄表格 -->
       <div class="hidden md:block bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm">
         <table class="w-full text-center border-collapse">
           <thead>
@@ -67,12 +72,58 @@
         </table>
       </div>
 
-      <!-- 手機版專屬：每日卡片堆疊排版，免左右滑動（電腦版隱藏） -->
+      <!-- 手機版專屬：每日卡片堆疊排版 -->
       <div id="schedule-cards-mobile" class="md:hidden space-y-3"></div>
 
       <p class="text-xs text-brand-muted mt-4 leading-relaxed">※ 週日全天休診。實際看診醫師若遇國定假日或臨時調診，請以診所公告或電話洽詢為準。</p>
     </div>
   </section>
+
+  <!-- 醫師詳情彈跳視窗（Modal） -->
+  <div id="doctor-detail-modal" onclick="closeDoctorModal(event)" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-[#FAF7F2] max-w-3xl w-full max-h-[88dvh] rounded-2xl overflow-hidden flex flex-col shadow-2xl border border-brand-sand modal-animate" onclick="event.stopPropagation()">
+      <!-- 頂部標題列 -->
+      <div class="px-5 py-3.5 bg-white border-b border-brand-sand flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <h3 id="modal-doc-name" class="font-serif text-lg sm:text-xl font-bold text-brand-ink truncate"></h3>
+          <span id="modal-doc-title" class="text-xs font-bold px-2.5 py-0.5 rounded whitespace-nowrap shrink-0"></span>
+        </div>
+        <button type="button" onclick="closeDoctorModal()" aria-label="關閉視窗" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-brand-sand/80 hover:bg-brand-sand text-brand-ink flex items-center justify-center text-xl leading-none shrink-0 transition">
+          &times;
+        </button>
+      </div>
+
+      <!-- 內容區（可捲動） -->
+      <div class="p-5 sm:p-7 overflow-y-auto">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <!-- 左側：醫師照片 -->
+          <div class="md:col-span-5">
+            <div class="w-full max-w-[260px] mx-auto aspect-[4/5] rounded-2xl overflow-hidden bg-brand-sand/70 border border-brand-sand flex items-center justify-center shadow-sm">
+              <img id="modal-doc-img" src="" alt="" class="hidden w-full h-full object-cover" />
+              <div id="modal-doc-img-fallback" class="flex flex-col items-center justify-center p-4 text-center">
+                <div id="modal-doc-initial" class="w-16 h-16 rounded-full bg-white flex items-center justify-center font-serif text-2xl font-bold shadow-sm mb-2"></div>
+                <span id="modal-doc-img-hint" class="text-[11px] text-brand-muted leading-tight"></span>
+              </div>
+            </div>
+            <p id="modal-doc-edu" class="text-xs text-brand-muted text-center mt-3 leading-relaxed"></p>
+          </div>
+
+          <!-- 右側：主治專長說明 ＆ 門診時間 -->
+          <div class="md:col-span-7 space-y-5">
+            <div class="bg-white rounded-2xl border border-brand-sand p-5">
+              <h4 id="modal-specialty-heading" class="text-sm font-bold mb-2.5">主治專長說明</h4>
+              <p id="modal-doc-specialty-detail" class="text-sm text-brand-ink/85 leading-relaxed whitespace-pre-line"></p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-brand-sand p-5">
+              <h4 id="modal-schedule-heading" class="text-sm font-bold mb-2.5">門診時間</h4>
+              <div id="modal-doc-schedule" class="space-y-1 text-sm text-brand-ink/90 leading-relaxed"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <footer id="site-footer"></footer>
 
@@ -143,6 +194,73 @@
       return results;
     }
 
+    // 開啟醫師詳情彈跳視窗
+    function openDoctorModal(branch, idx) {
+      const list = DOCTORS_DATA[branch] || [];
+      const doc = list[idx];
+      if (!doc) return;
+
+      const theme = getBranchTheme(branch);
+
+      document.getElementById('modal-doc-name').textContent = doc.name;
+      const titleEl = document.getElementById('modal-doc-title');
+      titleEl.textContent = doc.title;
+      titleEl.style.backgroundColor = theme.badgeBg;
+      titleEl.style.color = theme.text;
+
+      // 照片與無圖備援
+      const imgEl = document.getElementById('modal-doc-img');
+      const fbEl = document.getElementById('modal-doc-img-fallback');
+      document.getElementById('modal-doc-initial').textContent = doc.name.charAt(0);
+      document.getElementById('modal-doc-initial').style.color = theme.text;
+      document.getElementById('modal-doc-img-hint').textContent = doc.img ? `請上傳 ${doc.img}（建議 4:5，800×1000 px）` : '';
+
+      if (doc.img) {
+        imgEl.onload = () => {
+          imgEl.classList.remove('hidden');
+          fbEl.classList.add('hidden');
+        };
+        imgEl.onerror = () => {
+          imgEl.classList.add('hidden');
+          fbEl.classList.remove('hidden');
+        };
+        imgEl.src = doc.img;
+        imgEl.alt = `${doc.name}${doc.title}`;
+      } else {
+        imgEl.classList.add('hidden');
+        fbEl.classList.remove('hidden');
+      }
+
+      document.getElementById('modal-doc-edu').textContent = doc.edu || '';
+
+      // 主治專長說明（優先讀取試算表的「主治專長說明」欄位，若空則顯示主治專長）
+      document.getElementById('modal-specialty-heading').style.color = theme.text;
+      const detailText = (doc.specialtyDetail && doc.specialtyDetail.trim())
+        ? doc.specialtyDetail
+        : (doc.specialty || '詳細專長說明籌備中。');
+      document.getElementById('modal-doc-specialty-detail').textContent = detailText;
+
+      // 門診時間
+      document.getElementById('modal-schedule-heading').style.color = theme.text;
+      const schLines = getDoctorScheduleLines(branch, doc.name);
+      document.getElementById('modal-doc-schedule').innerHTML = schLines.length > 0
+        ? schLines.map(line => `<div>${line}</div>`).join('')
+        : '<div class="text-brand-muted">門診時間請參閱下方每週門診時間表</div>';
+
+      document.getElementById('doctor-detail-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDoctorModal(e) {
+      if (e && e.target.id !== 'doctor-detail-modal') return;
+      document.getElementById('doctor-detail-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDoctorModal();
+    });
+
     function switchBranch(branch) {
       const branchKeys = Object.keys(BRANCH_META);
       if (!BRANCH_META[branch]) branch = branchKeys[0];
@@ -174,56 +292,50 @@
       document.getElementById('sch-branch-info').textContent = `${meta.address} ｜ 專線：${meta.phone}`;
       document.getElementById('schedule-thead-row').style.backgroundColor = theme.bg;
 
+      // 渲染醫師卡片（已移除卡片內「門診時間」，點擊照片開啟彈跳視窗）
       const list = DOCTORS_DATA[branch] || [];
-      document.getElementById('doctors-grid').innerHTML = list.map(doc => {
-        const schLines = getDoctorScheduleLines(branch, doc.name);
-        const schHtml = schLines.length > 0
-          ? schLines.map(line => `<div>${line}</div>`).join('')
-          : '<div class="text-brand-muted">門診時間請參閱門診表</div>';
-
-        return `
-          <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden card-hover flex flex-col h-full">
-            <div class="flex flex-row sm:flex-col">
-              <div class="w-28 sm:w-full sm:aspect-[4/5] bg-brand-sand/70 relative overflow-hidden flex items-center justify-center shrink-0">
-                <img src="${doc.img}" alt="${doc.name}${doc.title}"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                     class="w-full h-full object-cover">
-                <div class="hidden flex-col items-center justify-center p-3 text-center">
-                  <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white flex items-center justify-center font-serif text-xl sm:text-2xl font-bold mb-1 shadow-sm"
-                       style="color:${theme.text};">
-                    ${doc.name.charAt(0)}
-                  </div>
-                  <span class="text-[10px] hidden sm:inline text-brand-muted leading-tight mt-1">請上傳 ${doc.img}<br>（建議 4:5，800×1000 px）</span>
+      document.getElementById('doctors-grid').innerHTML = list.map((doc, idx) => `
+        <div onclick="openDoctorModal('${branch}', ${idx})"
+             class="bg-white rounded-2xl border border-brand-sand overflow-hidden card-hover flex flex-col h-full cursor-pointer group">
+          <div class="flex flex-row sm:flex-col h-full">
+            <div class="w-28 sm:w-full sm:aspect-[4/5] bg-brand-sand/70 relative overflow-hidden flex items-center justify-center shrink-0">
+              <img src="${doc.img}" alt="${doc.name}${doc.title}"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+              <div class="hidden flex-col items-center justify-center p-3 text-center">
+                <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white flex items-center justify-center font-serif text-xl sm:text-2xl font-bold mb-1 shadow-sm"
+                     style="color:${theme.text};">
+                  ${doc.name.charAt(0)}
                 </div>
+                <span class="text-[10px] hidden sm:inline text-brand-muted leading-tight mt-1">請上傳 ${doc.img}<br>（建議 4:5，800×1000 px）</span>
               </div>
-              <div class="p-4 sm:px-6 sm:pt-5 sm:pb-0 flex-1 flex flex-col">
-                <div class="sm:min-h-[82px]">
-                  <div class="flex items-center gap-2 mb-1">
-                    <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">${doc.name}</h3>
-                    <span class="text-xs font-bold px-2 py-0.5 rounded whitespace-nowrap"
-                          style="background-color:${theme.badgeBg}; color:${theme.text};">
-                      ${doc.title}
-                    </span>
-                  </div>
-                  <p class="text-xs text-brand-muted leading-relaxed">${doc.edu}</p>
-                </div>
-
-                <div class="mt-2 sm:mt-0 pt-2.5 sm:pt-3 border-t border-brand-sand sm:min-h-[86px]">
-                  <div class="text-[11px] font-bold mb-1" style="color:${theme.text};">主治專長</div>
-                  <p class="text-xs text-brand-ink/85 leading-relaxed">${doc.specialty}</p>
-                </div>
+              <!-- 滑鼠移過提示 -->
+              <div class="hidden sm:flex absolute inset-0 bg-[#2E2925]/0 group-hover:bg-[#2E2925]/20 transition items-end justify-center pb-3 pointer-events-none">
+                <span class="opacity-0 group-hover:opacity-100 transition px-3 py-1 rounded-full bg-white/90 text-xs font-bold shadow" style="color:${theme.text};">
+                  點擊查看詳情
+                </span>
               </div>
             </div>
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+              <div class="sm:min-h-[76px]">
+                <div class="flex items-center gap-2 mb-1">
+                  <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">${doc.name}</h3>
+                  <span class="text-xs font-bold px-2 py-0.5 rounded whitespace-nowrap"
+                        style="background-color:${theme.badgeBg}; color:${theme.text};">
+                    ${doc.title}
+                  </span>
+                </div>
+                <p class="text-xs text-brand-muted leading-relaxed">${doc.edu}</p>
+              </div>
 
-            <div class="px-4 py-3 sm:px-6 sm:pt-3 sm:pb-5 bg-brand-bg/50 sm:bg-white border-t border-brand-sand mt-auto sm:min-h-[104px]">
-              <div class="text-[11px] font-bold mb-1" style="color:${theme.text};">門診時間</div>
-              <div class="space-y-0.5 text-xs text-brand-ink/90 leading-snug">
-                ${schHtml}
+              <div class="mt-2 sm:mt-3 pt-2.5 sm:pt-3 border-t border-brand-sand">
+                <div class="text-[11px] font-bold mb-1" style="color:${theme.text};">主治專長</div>
+                <p class="text-xs text-brand-ink/85 leading-relaxed">${doc.specialty}</p>
               </div>
             </div>
           </div>
-        `;
-      }).join('');
+        </div>
+      `).join('');
 
       const rows = SCHEDULE_DATA[branch] || [];
       document.getElementById('schedule-tbody-desktop').innerHTML = rows.map(r => `
