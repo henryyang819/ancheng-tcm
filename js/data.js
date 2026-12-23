@@ -573,7 +573,7 @@ function renderLayout(activePage) {
       <div class="bg-[#2E2925] text-[#EAE3D9] pt-8 md:pt-14 pb-10">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
           <!-- 雙院區深色資訊卡片：手機版隱藏（避免與底部快捷列重複），電腦版（md 以上）維持顯示 -->
-          <div class="${activePage === 'home' ? 'hidden' : 'hidden md:grid'} md:grid-cols-2 gap-6 sm:gap-8 pb-10 border-b border-white/10">
+          <div class="hidden md:grid md:grid-cols-2 gap-6 sm:gap-8 pb-10 border-b border-white/10">
             <div class="bg-white/5 p-6 rounded-2xl border border-white/10 space-y-2.5">
               <div class="flex items-center justify-between">
                 <h3 class="font-serif text-lg font-bold text-white">安成中醫診所｜楠梓院</h3>
@@ -633,7 +633,7 @@ function renderLayout(activePage) {
     if (fbEntries.length > 0) {
       const fbWrap = document.createElement('div');
       fbWrap.id = 'global-floating-fb';
-      fbWrap.className = 'fixed right-2.5 bottom-20 md:bottom-auto md:right-4 md:top-1/2 md:-translate-y-1/2 z-40 flex flex-col gap-2.5';
+      fbWrap.className = 'fixed right-2.5 top-20 md:right-4 md:top-28 z-40 flex flex-col gap-2';
 
       fbWrap.innerHTML = fbEntries.map(({ meta }) => {
         const bg = (meta.theme && meta.theme.bg) ? meta.theme.bg : '#1877F2';
