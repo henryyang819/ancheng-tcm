@@ -186,12 +186,13 @@ async function syncAllFromGoogleSheets(onCompleteCallback) {
         .forEach(r => {
           const branch = r['院區'] || r['col_0'] || '楠梓院';
           const rawImg = r['照片網址'] || r['col_5'] || '';
-          const docObj = {
+          cconst docObj = {
             name: r['姓名'] || r['col_1'] || '',
             title: r['職稱'] || r['col_2'] || '醫師',
             edu: r['學經歷'] || r['col_3'] || '安成中醫診所主治醫師',
             specialty: r['主治專長'] || r['col_4'] || '',
-            img: sanitizeImageUrl(rawImg)
+            specialtyDetail: r['主治專長說明'] || r['col_5'] || ''
+            img: sanitizeImageUrl(rawImg),
           };
           if (branch === '大昌院') dachangDocs.push(docObj);
           else nanziDocs.push(docObj);
