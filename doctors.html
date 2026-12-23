@@ -93,23 +93,23 @@
         </button>
       </div>
 
-      <!-- 內容區（左 4 : 右 8，縮緊間距避免需要捲動） -->
+      <!-- 內容區（左 3 : 右 9，照片更小、文字框更寬） -->
       <div class="p-4 sm:p-6 overflow-y-auto">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
-          <!-- 左側：縮小版醫師照片 -->
-          <div class="md:col-span-4">
-            <div class="w-full max-w-[190px] sm:max-w-[210px] mx-auto aspect-[4/5] rounded-2xl overflow-hidden bg-brand-sand/70 border border-brand-sand flex items-center justify-center shadow-sm">
+          <!-- 左側：精巧版醫師照片 -->
+          <div class="md:col-span-3">
+            <div class="w-full max-w-[140px] sm:max-w-[160px] mx-auto aspect-[4/5] rounded-2xl overflow-hidden bg-brand-sand/70 border border-brand-sand flex items-center justify-center shadow-sm">
               <img id="modal-doc-img" src="" alt="" class="hidden w-full h-full object-cover" />
-              <div id="modal-doc-img-fallback" class="flex flex-col items-center justify-center p-4 text-center">
-                <div id="modal-doc-initial" class="w-16 h-16 rounded-full bg-white flex items-center justify-center font-serif text-2xl font-bold shadow-sm mb-2"></div>
-                <span id="modal-doc-img-hint" class="text-[11px] text-brand-muted leading-tight"></span>
+              <div id="modal-doc-img-fallback" class="flex flex-col items-center justify-center p-3 text-center">
+                <div id="modal-doc-initial" class="w-14 h-14 rounded-full bg-white flex items-center justify-center font-serif text-xl font-bold shadow-sm mb-2"></div>
+                <span id="modal-doc-img-hint" class="text-[10px] text-brand-muted leading-tight"></span>
               </div>
             </div>
             <p id="modal-doc-edu" class="text-xs text-brand-muted text-center mt-2.5 leading-relaxed"></p>
           </div>
 
           <!-- 右側：加寬文字框（主治專長說明 ＆ 門診時間） -->
-          <div class="md:col-span-8 space-y-3.5">
+          <div class="md:col-span-9 space-y-3.5">
             <div class="bg-white rounded-2xl border border-brand-sand p-4 sm:p-5">
               <h4 id="modal-specialty-heading" class="text-sm font-bold mb-2">主治專長說明</h4>
               <p id="modal-doc-specialty-detail" class="text-sm text-brand-ink/85 leading-relaxed whitespace-pre-line"></p>
