@@ -1,6 +1,7 @@
 // =========================================================
 // 安成中醫診所 - 全站共用資料與 Google 試算表即時同步引擎 (js/data.js)
-// （內建 XSS 資安防護、橫版書法 Logo 自動讀取與防呆、雙院區 LINE 預約、全站門診表浮動視窗）
+// （內建 XSS 資安防護、橫版書法 Logo 自動讀取與防呆、雙院區 LINE 預約、
+//   全站門診表浮動視窗、全站 Google 地圖導航浮動視窗、右側浮動 FB 按鈕）
 // =========================================================
 
 // 1. Google 試算表 ID
@@ -16,18 +17,19 @@ const BRANCH_META = {
     phone: '07-3551550',
     phoneHref: 'tel:073551550',
     lineUrl: 'https://line.me/R/ti/p/@yrn4525n',
+    fbUrl: 'https://www.facebook.com/TCM.DR.LU',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=高雄市楠梓區清豐二路320號',
     mapEmbed: 'https://maps.google.com/maps?q=高雄市楠梓區清豐二路320號&t=&z=16&ie=UTF8&iwloc=&output=embed',
     img: 'images/clinic-nanzi.jpg',
     // 專屬棕色系設定
     theme: {
-      bg: '#7A5C43',
-      text: '#7A5C43',
-      badgeBg: 'rgba(122, 92, 67, 0.12)',
-      border: '#7A5C43',
-      ring: 'rgba(122, 92, 67, 0.30)',
-      hoverRow: 'rgba(244, 227, 208, 0.70)',
-      fallbackGrad: 'linear-gradient(135deg, #D9C7B2, #BFA78C)'
+      bg: '#7A5C43',          // 主背景色（按鈕、表頭、今日看診標籤）
+      text: '#7A5C43',        // 白底文字色
+      badgeBg: 'rgba(122, 92, 67, 0.12)', // 職稱/標籤淡底色
+      border: '#7A5C43',      // 邊框色
+      ring: 'rgba(122, 92, 67, 0.30)',    // 手機版今日看診外框暈光
+      hoverRow: 'rgba(244, 227, 208, 0.70)', // 首頁清單 hover 底色
+      fallbackGrad: 'linear-gradient(135deg, #D9C7B2, #BFA78C)' // 無圖片時的底色漸層
     }
   },
   dachang: {
@@ -38,13 +40,14 @@ const BRANCH_META = {
     phone: '07-3955101',
     phoneHref: 'tel:073955101',
     lineUrl: 'https://lin.ee/RWKYEEN',
+    fbUrl: 'https://www.facebook.com/TCM.DA.CHANG',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=高雄市三民區大昌二路101號',
     mapEmbed: 'https://maps.google.com/maps?q=高雄市三民區大昌二路101號&t=&z=16&ie=UTF8&iwloc=&output=embed',
     img: 'images/clinic-dachang.jpg',
     // 專屬粉棕色 #D1A6A1 色系設定
     theme: {
       bg: '#D1A6A1',
-      text: '#9E6E69',
+      text: '#9E6E69',        // 白底文字略深一點，閱讀更清晰
       badgeBg: 'rgba(209, 166, 161, 0.22)',
       border: '#D1A6A1',
       ring: 'rgba(209, 166, 161, 0.45)',
@@ -502,7 +505,7 @@ function closeMapModal() {
   document.body.style.overflow = '';
 }
 
-// 8. 全站共用導覽列、頁尾與手機版底部快捷列
+// 8. 全站共用導覽列、頁尾、手機版底部快捷列與右側浮動 FB 按鈕
 function renderLayout(activePage) {
   document.body.classList.add('pb-16', 'md:pb-0');
 
@@ -619,5 +622,36 @@ function renderLayout(activePage) {
         </button>
       </div>
     `;
+  }
+
+  // 全站右側固定浮動 Facebook 按鈕（動態讀取 BRANCH_META 中的 fbUrl）
+  if (!document.getElementById('global-floating-fb')) {
+    const fbEntries = Object.keys(BRANCH_META)
+      .map(key => ({ key, meta: BRANCH_META[key] }))
+      .filter(item => item.meta && item.meta.fbUrl);
+
+    if (fbEntries.length > 0) {
+      const fbWrap = document.createElement('div');
+      fbWrap.id = 'global-floating-fb';
+      fbWrap.className = 'fixed right-2.5 bottom-20 md:bottom-auto md:right-4 md:top-1/2 md:-translate-y-1/2 z-40 flex flex-col gap-2.5';
+
+      fbWrap.innerHTML = fbEntries.map(({ meta }) => {
+        const bg = (meta.theme && meta.theme.bg) ? meta.theme.bg : '#1877F2';
+        return `
+          <a href="${meta.fbUrl}" target="_blank" rel="noopener noreferrer"
+             aria-label="${meta.name} Facebook 粉絲專頁"
+             title="${meta.name} FB 粉絲專頁"
+             style="background-color:${bg};"
+             class="group flex items-center gap-1.5 pl-2.5 pr-2.5 md:pl-3 md:pr-3 py-2 rounded-full text-white shadow-lg border border-white/80 hover:opacity-95 hover:-translate-x-0.5 transition">
+            <svg class="w-4 h-4 md:w-5 md:h-5 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+            </svg>
+            <span class="text-[11px] md:text-xs font-bold whitespace-nowrap leading-none">${meta.name}</span>
+          </a>
+        `;
+      }).join('');
+
+      document.body.appendChild(fbWrap);
+    }
   }
 }
