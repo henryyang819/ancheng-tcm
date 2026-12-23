@@ -620,10 +620,10 @@ function renderLayout(activePage) {
           <span class="text-xs font-bold">院區與交通</span>
           <span class="text-[10px] text-white/85">地址 / 地圖導航</span>
         </a>
-        <button type="button" onclick="openScheduleModal('nanzi')" class="flex flex-col items-center justify-center py-2.5 bg-brand-wood text-white active:opacity-90">
-          <span class="text-xs font-bold">門診表與預約</span>
-          <span class="text-[10px] text-white/85">LINE / 電話掛號</span>
-        </button>
+        <a href="booking.html" class="flex flex-col items-center justify-center py-2.5 bg-brand-wood text-white active:opacity-90">
+          <span class="text-xs font-bold">立即預約</span>
+          <span class="text-[10px] text-white/85">預約規則 / 掛號</span>
+        </a>
       </div>
     `;
   }
