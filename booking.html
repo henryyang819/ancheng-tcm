@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>預約方式｜安成中醫診所</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/data.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #FAF7F2; color: #2E2925; }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <header id="site-header" class="sticky top-0 z-40 bg-brand-bg/95 backdrop-blur border-b border-brand-sand"></header>
+
+  <!-- 1. 頁首色塊 -->
+  <section class="bg-brand-sand/60 py-10 sm:py-12 border-b border-brand-sand">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Appointment Guide</span>
+      <h1 class="font-serif text-2xl sm:text-3xl font-bold mt-1.5 text-brand-ink">預約方式</h1>
+      <p class="text-sm text-brand-muted mt-1 leading-relaxed">LINE自行預約掛號，或者電話/櫃檯預約掛號。</p>
+    </div>
+  </section>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8 sm:space-y-10">
+
+    <!-- 2. 圖一：預約規則 1–4 -->
+    <section class="bg-white rounded-2xl border border-brand-sand p-6 sm:p-8 shadow-sm">
+      <ol class="space-y-3 text-sm sm:text-base text-brand-ink font-medium leading-relaxed list-decimal list-inside">
+        <li>初診不可LINE自行預約掛號，可以電話/櫃檯預約掛號。</li>
+        <li>複診可以LINE自行預約掛號，可以電話/櫃檯預約掛號。</li>
+        <li>當診可以預約掛號。</li>
+        <li>聽障人士：初診可用LINE聯繫；之後複診就可以LINE自行預約掛號。</li>
+      </ol>
+    </section>
+
+    <!-- 3. 圖二：預約查詢 ／ 預約修改與取消（雙欄） -->
+    <section class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-brand-sand">
+      <div class="p-6 sm:p-8 space-y-2 text-sm sm:text-base leading-relaxed">
+        <h2 class="font-bold text-brand-ink">預約查詢：</h2>
+        <p class="text-brand-ink/85">LINE自行線上查詢，或者電話查詢。</p>
+      </div>
+      <div class="p-6 sm:p-8 space-y-2 text-sm sm:text-base leading-relaxed">
+        <h2 class="font-bold text-brand-ink">預約修改/取消：</h2>
+        <p class="text-brand-ink/85">LINE自行預約掛號者，可自行修改、取消；<br />電話/櫃檯預約掛號者，需來電修改、取消。</p>
+      </div>
+    </section>
+
+    <!-- 4. 圖三：保留時間與權益限制 -->
+    <section class="bg-white rounded-2xl border border-brand-sand p-6 sm:p-8 shadow-sm space-y-6 text-sm sm:text-base leading-relaxed">
+      <div>
+        <h2 class="font-bold text-brand-wood mb-1.5">｜預約保留 3 分鐘，逾時不候｜</h2>
+        <p class="text-brand-ink/85">我們將為你的預約報到時間保留 3 分鐘，超過 3 分鐘將依現場掛號流程安排看診。</p>
+      </div>
+
+      <div>
+        <h2 class="font-bold text-brand-wood mb-1.5">｜預約權益的限制｜</h2>
+        <p class="text-brand-ink/85">預約後不能如約看診時請於「當診開診前」取消，以免預約權益受限。(因臨時緊急狀況而取消者亦可)</p>
+      </div>
+
+      <div>
+        <h2 class="font-bold text-brand-wood mb-1.5">｜預約後未能如約看診，且未取消預約者｜</h2>
+        <ul class="space-y-1.5 text-brand-ink/85 list-disc list-inside ml-1">
+          <li>若是初診，需現場掛號一次後，才能再使用預約掛號。</li>
+          <li>若是複診，6 個月累計爽約 2 次，需現場掛號一次後，才能再使用預約掛號。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. 圖四：雙院區預約與地圖卡片（無「查看醫師陣容」） -->
+    <section id="booking-branches-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></section>
+
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script>
+    renderLayout('booking');
+
+    function renderBookingBranches() {
+      const container = document.getElementById('booking-branches-grid');
+      const keys = Object.keys(BRANCH_META || {});
+
+      container.innerHTML = keys.map(key => {
+        const meta = BRANCH_META[key];
+        const theme = meta.theme || (key === 'dachang'
+          ? { bg: '#D1A6A1', text: '#9E6E69' }
+          : { bg: '#7A5C43', text: '#7A5C43' });
+        const mapEmbed = meta.mapEmbed || `https://maps.google.com/maps?q=${encodeURIComponent(meta.address)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+        const phoneHref = meta.phoneHref || `tel:${meta.phone.replace(/-/g, '')}`;
+
+        return `
+          <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm flex flex-col">
+            <div class="p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full text-white text-xs font-bold whitespace-nowrap" style="background-color:${theme.bg};">
+                  ${meta.name}
+                </span>
+              </div>
+
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-brand-ink">
+                安成中醫診所｜${meta.name}
+              </h2>
+
+              <div class="space-y-1.5 text-sm text-brand-ink/85">
+                <p><strong class="text-brand-ink">診所地址：</strong>${meta.address}</p>
+                <p><strong class="text-brand-ink">預約電話：</strong><a href="${phoneHref}" class="font-bold underline" style="color:${theme.text};">${meta.phone}</a></p>
+                <p><strong class="text-brand-ink">門診時段：</strong>週一至週六 早／午／晚診<span class="whitespace-nowrap text-brand-muted text-xs ml-1">（週日休診）</span></p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <a href="${meta.lineUrl}" target="_blank" rel="noopener noreferrer"
+                   class="py-2.5 px-2 rounded-xl bg-[#06C755] hover:opacity-90 text-white text-xs sm:text-sm font-bold text-center whitespace-nowrap transition shadow-sm">
+                  LINE 預約
+                </a>
+                <button type="button" onclick="openScheduleModal('${key}')"
+                        style="background-color:${theme.bg};"
+                        class="py-2.5 px-2 rounded-xl hover:opacity-90 text-white text-xs sm:text-sm font-bold text-center whitespace-nowrap transition shadow-sm">
+                  ${meta.name}門診表
+                </button>
+                <button type="button" onclick="openMapModal('${key}')"
+                        class="py-2.5 px-2 rounded-xl bg-[#5A534E] hover:bg-[#47413D] text-white text-xs sm:text-sm font-bold text-center whitespace-nowrap transition shadow-sm">
+                  google地圖導航
+                </button>
+              </div>
+            </div>
+
+            <div class="w-full h-64 sm:h-72 bg-brand-sand mt-auto">
+              <iframe src="${mapEmbed}" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${meta.name} 地圖"></iframe>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    renderBookingBranches();
+  </script>
+</body>
+</html>
