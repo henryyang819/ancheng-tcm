@@ -637,7 +637,7 @@ function renderLayout(activePage) {
     if (fbEntries.length > 0) {
       const fbWrap = document.createElement('div');
       fbWrap.id = 'global-floating-fb';
-      fbWrap.className = 'fixed right-2.5 top-20 md:right-4 md:top-28 z-40 flex flex-col gap-2';
+      fbWrap.className = 'fixed right-2 top-[4.5rem] md:right-4 md:top-28 z-40 flex flex-col gap-1.5 md:gap-2';
 
       fbWrap.innerHTML = fbEntries.map(({ meta }) => {
         const bg = (meta.theme && meta.theme.bg) ? meta.theme.bg : '#1877F2';
@@ -646,11 +646,11 @@ function renderLayout(activePage) {
              aria-label="${meta.name} Facebook 粉絲專頁"
              title="${meta.name} FB 粉絲專頁"
              style="background-color:${bg};"
-             class="group flex items-center gap-1.5 pl-2.5 pr-2.5 md:pl-3 md:pr-3 py-2 rounded-full text-white shadow-lg border border-white/80 hover:opacity-95 hover:-translate-x-0.5 transition">
-            <svg class="w-4 h-4 md:w-5 md:h-5 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+             class="group flex items-center gap-1 md:gap-1.5 px-2 py-1 md:px-3 md:py-2 rounded-full text-white shadow-md border border-white/80 hover:opacity-95 hover:-translate-x-0.5 transition">
+            <svg class="w-3.5 h-3.5 md:w-5 md:h-5 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
             </svg>
-            <span class="text-[11px] md:text-xs font-bold whitespace-nowrap leading-none">${meta.name}</span>
+            <span class="text-[10px] md:text-xs font-bold whitespace-nowrap leading-none">${meta.name}</span>
           </a>
         `;
       }).join('');
