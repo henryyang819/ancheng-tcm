@@ -58,36 +58,15 @@ const BRANCH_META = {
   // 未來新增第三間分院時，只要在這裡多複製貼上一段即可！
 };
 
-// 3. 預設資料（作為離線備援與初始展示）
-let DOCTORS_DATA = {
-  nanzi: [
-    { name: '呂安成', title: '院長', specialty: '內科體質調理、自律神經失調、針傷科疼痛治療', edu: '安成中醫診所楠梓院院長', img: 'images/doc-nanzi-01.jpg' },
-    { name: '陳爾庭', title: '醫師', specialty: '腸胃機能障礙、睡眠調理、筋骨痠痛針灸', edu: '安成中醫診所主治醫師', img: 'images/doc-nanzi-02.jpg' },
-    { name: '陳映涵', title: '醫師', specialty: '婦科月經調理、產後調養、過敏體質改善', edu: '安成中醫診所主治醫師', img: 'images/doc-nanzi-03.jpg' },
-    { name: '劉元員', title: '醫師', specialty: '小兒轉骨成長、美顏針灸、體重管理門診', edu: '安成中醫診所主治醫師', img: 'images/doc-nanzi-04.jpg' }
-  ],
-  dachang: [
-    { name: '蔡沛均', title: '院長', specialty: '婦兒專科調理、更年期症候群、內科慢性病調養', edu: '安成中醫診所大昌院院長', img: 'images/doc-dachang-01.jpg' },
-    { name: '陳韻涵', title: '醫師', specialty: '過敏性鼻炎、腸胃調理、肩頸腰背針灸復健', edu: '安成中醫診所主治醫師', img: 'images/doc-dachang-02.jpg' }
-  ]
-};
-
-// 門診表刻意不放預設班表：舊班表會誤導病患，讀不到試算表時一律改顯示電話洽詢
+// 3. 試算表資料（一律由 Google 試算表讀取，不放內建資料，避免顯示過時或示意內容）
+let DOCTORS_DATA = { nanzi: [], dachang: [] };
 let SCHEDULE_DATA = { nanzi: [], dachang: [] };
+let ARTICLES_DATA = [];
 
-// 門診表讀取狀態：loading（讀取中）／ready（已取得）／error（讀取失敗）
+// 各分頁讀取狀態：loading（讀取中）／ready（已取得）／error（讀取失敗）
+let DOCTORS_STATUS = 'loading';
 let SCHEDULE_STATUS = 'loading';
-
-let ARTICLES_DATA = [
-  {
-    date: '2026-12-01',
-    category: '節氣養生',
-    title: '冬令進補怎麼補？中醫師教你依「寒熱體質」選對溫補茶飲',
-    summary: '天氣轉涼，許多民眾習慣吃薑母鴨或麻油雞進補，但若本身屬於燥熱或熬夜陰虛體質，反而容易口乾舌燥、長痘痘...',
-    content: '天氣轉涼，許多民眾習慣吃薑母鴨或麻油雞進補，但若本身屬於燥熱或熬夜陰虛體質，反而容易出現口乾舌燥、失眠或便秘等「上火」症狀。\n\n安成中醫提醒您，進補前可先觀察自己的體質：\n1. 手腳冰冷、容易疲倦者：適合平補與溫補，可適量飲用黃耆紅棗茶。\n2. 經常熬夜、口乾口苦者：建議改以「涼潤平補」為主，例如山藥排骨湯或百合銀耳湯。\n\n若不確定自身體質，歡迎至楠梓院或大昌院由醫師為您把脈評估。',
-    img: ''
-  }
-];
+let ARTICLES_STATUS = 'loading';
 
 let IS_SHEETS_SYNCED = false;
 
@@ -100,6 +79,18 @@ function sanitizeText(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+// 將 sanitizeText 過濾後的文字還原成原始符號（&amp; 必須最後還原，避免重複解碼）
+// 注意：只能用於 textContent、圖片 alt 屬性或文字比對，絕不可放進 innerHTML
+function decodeSanitizedText(str) {
+  if (!str) return '';
+  return str
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&');
 }
 
 function sanitizeImageUrl(url) {
@@ -149,12 +140,14 @@ async function fetchSheetTab(sheetName) {
 
 async function syncAllFromGoogleSheets(onCompleteCallback) {
   if (!GOOGLE_SHEET_ID) {
-    SCHEDULE_STATUS = 'error';
+    DOCTORS_STATUS = SCHEDULE_STATUS = ARTICLES_STATUS = 'error';
     if (onCompleteCallback) onCompleteCallback();
     return;
   }
 
+  if (DOCTORS_STATUS !== 'ready') DOCTORS_STATUS = 'loading';
   if (SCHEDULE_STATUS !== 'ready') SCHEDULE_STATUS = 'loading';
+  if (ARTICLES_STATUS !== 'ready') ARTICLES_STATUS = 'loading';
 
   try {
     const [artRows, docRows, schRows] = await Promise.all([
@@ -174,12 +167,15 @@ async function syncAllFromGoogleSheets(onCompleteCallback) {
             date: r['日期'] || r['col_0'] || new Date().toISOString().slice(0, 10),
             category: r['分類'] || r['col_1'] || '節氣養生',
             title: title,
-            summary: r['摘要'] || r['col_3'] || (content ? content.slice(0, 60) + '...' : ''),
+            summary: r['摘要'] || r['col_3'] || (content ? sanitizeText(decodeSanitizedText(content).slice(0, 60)) + '...' : ''),
             content: content,
             img: sanitizeImageUrl(rawImg)
           };
         });
-      if (validArts.length > 0) ARTICLES_DATA = validArts.reverse();
+      if (validArts.length > 0) {
+        ARTICLES_DATA = validArts.reverse();
+        ARTICLES_STATUS = 'ready';
+      }
     }
 
     if (docRows.length > 0) {
@@ -193,7 +189,7 @@ async function syncAllFromGoogleSheets(onCompleteCallback) {
           const docObj = {
             name: r['姓名'] || r['col_1'] || '',
             title: r['職稱'] || r['col_2'] || '醫師',
-            edu: r['學經歷'] || r['col_3'] || '安成中醫診所主治醫師',
+            edu: r['學經歷'] || r['col_3'] || '',
             specialty: r['主治專長'] || r['col_4'] || '',
             img: sanitizeImageUrl(rawImg),
             specialtyDetail: r['主治專長說明'] || r['col_5'] || ''
@@ -203,6 +199,7 @@ async function syncAllFromGoogleSheets(onCompleteCallback) {
         });
       if (nanziDocs.length > 0) DOCTORS_DATA.nanzi = nanziDocs;
       if (dachangDocs.length > 0) DOCTORS_DATA.dachang = dachangDocs;
+      if (nanziDocs.length > 0 || dachangDocs.length > 0) DOCTORS_STATUS = 'ready';
     }
 
     if (schRows.length > 0) {
@@ -239,8 +236,23 @@ async function syncAllFromGoogleSheets(onCompleteCallback) {
     console.warn('Google 試算表讀取異常：', err);
   }
 
+  if (DOCTORS_STATUS !== 'ready') DOCTORS_STATUS = 'error';
   if (SCHEDULE_STATUS !== 'ready') SCHEDULE_STATUS = 'error';
+  if (ARTICLES_STATUS !== 'ready') ARTICLES_STATUS = 'error';
   if (onCompleteCallback) onCompleteCallback();
+}
+
+// 讀取失敗時請病患電話洽詢（列出兩院電話）
+function buildPhoneNoticeHtml(message) {
+  const phonesHtml = Object.values(BRANCH_META).map(meta => `
+    <div>${meta.name}：<a href="${meta.phoneHref}" class="font-bold text-brand-wood underline">${meta.phone}</a></div>
+  `).join('');
+  return `
+    <div class="py-6 text-center text-sm text-brand-ink space-y-1.5">
+      <div class="font-bold">${message}</div>
+      ${phonesHtml}
+    </div>
+  `;
 }
 
 // 沒有門診資料時的提示（讀取中，或讀取失敗改請電話洽詢）
@@ -248,15 +260,21 @@ function buildScheduleNoticeHtml() {
   if (SCHEDULE_STATUS === 'loading') {
     return '<div class="py-6 text-center text-sm text-brand-muted">門診時間表載入中…</div>';
   }
-  const phonesHtml = Object.values(BRANCH_META).map(meta => `
-    <div>${meta.name}：<a href="${meta.phoneHref}" class="font-bold text-brand-wood underline">${meta.phone}</a></div>
-  `).join('');
-  return `
-    <div class="py-6 text-center text-sm text-brand-ink space-y-1.5">
-      <div class="font-bold">目前無法顯示門診時間表，請電話洽詢</div>
-      ${phonesHtml}
-    </div>
-  `;
+  return buildPhoneNoticeHtml('目前無法顯示門診時間表，請電話洽詢');
+}
+
+// 沒有醫師資料時的提示（讀取中，或讀取失敗改請電話洽詢）
+function buildDoctorsNoticeHtml() {
+  if (DOCTORS_STATUS === 'loading') {
+    return '<div class="py-6 text-center text-sm text-brand-muted">醫師資料載入中…</div>';
+  }
+  return buildPhoneNoticeHtml('目前無法顯示醫師資料，請電話洽詢');
+}
+
+// 沒有文章時的提示（首頁與衛教頁共用）
+function buildArticlesNoticeHtml() {
+  const message = ARTICLES_STATUS === 'loading' ? '文章載入中…' : '目前無法載入文章，請稍後再試';
+  return `<div class="col-span-full py-12 text-center text-brand-muted">${message}</div>`;
 }
 
 // 6. Tailwind 主題色設定
@@ -672,7 +690,7 @@ function renderLayout(activePage) {
     if (fbEntries.length > 0) {
       const fbWrap = document.createElement('div');
       fbWrap.id = 'global-floating-fb';
-      fbWrap.className = 'fixed right-2 top-[4.5rem] md:right-4 md:top-28 z-40 flex flex-col gap-1.5 md:gap-2';
+      fbWrap.className = 'fixed right-2 top-[4.5rem] md:right-4 md:top-auto md:bottom-16 z-40 flex flex-col gap-1.5 md:gap-2';
 
       fbWrap.innerHTML = fbEntries.map(({ meta }) => {
         const bg = (meta.theme && meta.theme.bg) ? meta.theme.bg : '#1877F2';

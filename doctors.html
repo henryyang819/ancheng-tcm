@@ -219,16 +219,16 @@
 
       const theme = getBranchTheme(branch);
 
-      document.getElementById('modal-doc-name').textContent = doc.name;
+      document.getElementById('modal-doc-name').textContent = decodeSanitizedText(doc.name);
       const titleEl = document.getElementById('modal-doc-title');
-      titleEl.textContent = doc.title;
+      titleEl.textContent = decodeSanitizedText(doc.title);
       titleEl.style.backgroundColor = theme.badgeBg;
       titleEl.style.color = theme.text;
 
       // 照片與無圖備援
       const imgEl = document.getElementById('modal-doc-img');
       const fbEl = document.getElementById('modal-doc-img-fallback');
-      document.getElementById('modal-doc-initial').textContent = doc.name.charAt(0);
+      document.getElementById('modal-doc-initial').textContent = decodeSanitizedText(doc.name).charAt(0);
       document.getElementById('modal-doc-initial').style.color = theme.text;
       document.getElementById('modal-doc-img-hint').textContent = doc.img ? `請上傳 ${doc.img}（建議 4:5，800×1000 px）` : '';
 
@@ -242,20 +242,20 @@
           fbEl.classList.remove('hidden');
         };
         imgEl.src = doc.img;
-        imgEl.alt = `${doc.name}${doc.title}`;
+        imgEl.alt = decodeSanitizedText(`${doc.name}${doc.title}`);
       } else {
         imgEl.classList.add('hidden');
         fbEl.classList.remove('hidden');
       }
 
-      document.getElementById('modal-doc-edu').textContent = doc.edu || '';
+      document.getElementById('modal-doc-edu').textContent = decodeSanitizedText(doc.edu);
 
       // 主治專長說明（優先讀取試算表的「主治專長說明」欄位，若空則顯示主治專長）
       document.getElementById('modal-specialty-heading').style.color = theme.text;
       const detailText = (doc.specialtyDetail && doc.specialtyDetail.trim())
         ? doc.specialtyDetail
         : (doc.specialty || '詳細專長說明籌備中。');
-      document.getElementById('modal-doc-specialty-detail').textContent = detailText;
+      document.getElementById('modal-doc-specialty-detail').textContent = decodeSanitizedText(detailText);
 
       // 門診時間
       document.getElementById('modal-schedule-heading').style.color = theme.text;
@@ -293,7 +293,7 @@
           <button type="button" onclick="switchBranch('${key}')"
                   style="${isActive ? `background-color:${bTheme.bg}; color:#FFFFFF;` : ''}"
                   class="flex-1 sm:flex-none px-5 py-2.5 rounded-full text-sm font-bold transition text-center whitespace-nowrap ${isActive ? 'shadow-sm' : 'text-brand-muted hover:text-brand-ink'}">
-            ${b.name}（${count}位）
+            ${b.name}${count > 0 ? `（${count}位）` : ''}
           </button>
         `;
       }).join('');
@@ -309,7 +309,9 @@
 
       // 渲染醫師卡片（已移除卡片內「門診時間」，點擊照片開啟彈跳視窗）
       const list = DOCTORS_DATA[branch] || [];
-      document.getElementById('doctors-grid').innerHTML = list.map((doc, idx) => `
+      document.getElementById('doctors-grid').innerHTML = list.length === 0
+        ? `<div class="col-span-full bg-white rounded-2xl border border-brand-sand px-4 shadow-sm">${buildDoctorsNoticeHtml()}</div>`
+        : list.map((doc, idx) => `
         <div onclick="openDoctorModal('${branch}', ${idx})"
              class="bg-white rounded-2xl border border-brand-sand overflow-hidden card-hover flex flex-col h-full cursor-pointer group">
           <div class="flex flex-row sm:flex-col h-full">
