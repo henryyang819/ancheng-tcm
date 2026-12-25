@@ -8,7 +8,7 @@ const ROOT = new URL('../', import.meta.url);
 const OUT = new URL('articles/', ROOT);
 const PAGES = ['index.html', 'weight-loss.html', 'articles.html', 'doctors.html', 'contact.html', 'booking.html'];
 
-const ctx = vm.createContext({ window: {}, fetch, AbortController, setTimeout, clearTimeout, console, URL });
+const ctx = vm.createContext({ window: {}, document: { addEventListener() {} }, fetch, AbortController, setTimeout, clearTimeout, console, URL });
 vm.runInContext(readFileSync(new URL('js/data.js', ROOT), 'utf8'), ctx);
 await vm.runInContext('syncAllFromGoogleSheets()', ctx);
 const { status, articles, siteUrl, sanitize, decode } = vm.runInContext(

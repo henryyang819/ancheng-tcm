@@ -462,10 +462,9 @@
       const dotsContainer = document.getElementById('hero-dots');
       const maxCheck = 99;
       const exts = ['jpg', 'JPG', 'jpeg', 'png', 'webp'];
-      const validUrls = [];
       let currentIdx = 0;
-      let slideEls = [];
-      let dotEls = [];
+      const slideEls = [];
+      const dotEls = [];
       let timer = null;
 
       function formatNum(n) {
@@ -473,14 +472,11 @@
       }
 
       function tryLoadWithExts(index, extIdx) {
-        if (extIdx >= exts.length) {
-          startSlider();
-          return;
-        }
+        if (extIdx >= exts.length) return;
         const url = `images/banner-${formatNum(index)}.${exts[extIdx]}`;
         const img = new Image();
         img.onload = function () {
-          validUrls.push(url);
+          addSlide(url);
           probeImage(index + 1);
         };
         img.onerror = function () {
@@ -490,10 +486,7 @@
       }
 
       function probeImage(index) {
-        if (index > maxCheck) {
-          startSlider();
-          return;
-        }
+        if (index > maxCheck) return;
         tryLoadWithExts(index, 0);
       }
 
@@ -517,32 +510,39 @@
         }, 3000);
       }
 
-      function startSlider() {
-        if (validUrls.length === 0) return;
+      function addDot(i) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `切換至第 ${i + 1} 張圖片`);
+        dot.addEventListener('click', () => {
+          showSlide(i);
+          startTimer();
+        });
+        dotsContainer.appendChild(dot);
+        dotEls.push(dot);
+      }
 
-        const heroPh = document.getElementById('hero-banner-placeholder');
-        if (heroPh) heroPh.style.display = 'none';
+      // 每載入一張就加入輪播：第一張立即顯示，第二張起開始輪播，其餘在背景陸續加入
+      function addSlide(url) {
+        const i = slideEls.length;
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = `安成中醫診所環境與特色 ${i + 1}`;
+        img.className = 'hero-slide';
+        container.appendChild(img);
+        slideEls.push(img);
 
-        container.innerHTML = validUrls
-          .map((src, i) => `<img src="${src}" alt="安成中醫診所環境與特色 ${i + 1}" class="hero-slide">`)
-          .join('');
-        slideEls = Array.from(container.querySelectorAll('.hero-slide'));
-
-        if (validUrls.length > 1) {
-          dotsContainer.innerHTML = validUrls
-            .map((_, i) => `<button type="button" aria-label="切換至第 ${i + 1} 張圖片" class="w-1.5 h-1.5 rounded-full bg-white/45 transition-all duration-300"></button>`)
-            .join('');
-          dotEls = Array.from(dotsContainer.querySelectorAll('button'));
-          dotEls.forEach((btn, i) => {
-            btn.addEventListener('click', () => {
-              showSlide(i);
-              startTimer();
-            });
-          });
+        if (i === 0) {
+          const heroPh = document.getElementById('hero-banner-placeholder');
+          if (heroPh) heroPh.style.display = 'none';
+          requestAnimationFrame(() => showSlide(currentIdx));
+          return;
         }
 
-        requestAnimationFrame(() => showSlide(0));
-        if (validUrls.length > 1) startTimer();
+        if (i === 1) addDot(0); // 只有一張圖片時不顯示圓點
+        addDot(i);
+        showSlide(currentIdx);
+        if (i === 1) startTimer();
       }
 
       probeImage(1);

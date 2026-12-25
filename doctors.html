@@ -266,6 +266,13 @@
       document.body.style.overflow = 'hidden';
     }
 
+    // 鍵盤操作：選到醫師卡片時，按 Enter 或空白鍵開啟
+    function openDoctorByKey(e, branch, idx) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      openDoctorModal(branch, idx);
+    }
+
     function closeDoctorModal(e) {
       if (e && e.target.id !== 'doctor-detail-modal') return;
       document.getElementById('doctor-detail-modal').classList.add('hidden');
@@ -313,6 +320,8 @@
         ? `<div class="col-span-full bg-white rounded-2xl border border-brand-sand px-4 shadow-sm">${buildDoctorsNoticeHtml()}</div>`
         : list.map((doc, idx) => `
         <div onclick="openDoctorModal('${branch}', ${idx})"
+             onkeydown="openDoctorByKey(event, '${branch}', ${idx})"
+             role="button" tabindex="0" aria-label="查看${doc.name}${doc.title}詳情"
              class="bg-white rounded-2xl border border-brand-sand overflow-hidden card-hover flex flex-col h-full cursor-pointer group">
           <div class="flex flex-row sm:flex-col h-full">
             <div class="w-28 sm:w-full sm:aspect-[4/5] bg-brand-sand/70 relative overflow-hidden flex items-center justify-center shrink-0">
