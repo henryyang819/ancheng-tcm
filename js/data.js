@@ -602,6 +602,17 @@ function closeMapModal() {
   document.body.style.overflow = '';
 }
 
+// 按 Esc 關閉門診表或地圖彈窗
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const isOpen = id => {
+    const modal = document.getElementById(id);
+    return modal && !modal.classList.contains('hidden');
+  };
+  if (isOpen('global-schedule-modal')) closeScheduleModal();
+  if (isOpen('global-map-modal')) closeMapModal();
+});
+
 // 8. 全站共用導覽列、頁尾、手機版底部快捷列與右側浮動 FB 按鈕
 function renderLayout(activePage) {
   document.body.classList.add('pb-16', 'md:pb-0');

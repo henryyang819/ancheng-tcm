@@ -173,6 +173,10 @@
       setArticleParam(null);
     }
 
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !document.getElementById('article-modal').classList.contains('hidden')) closeModal();
+    });
+
     // 網址跟著目前開啟的文章更新，方便訪客複製分享
     function setArticleParam(id) {
       const url = new URL(window.location.href);
