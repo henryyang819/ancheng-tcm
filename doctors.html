@@ -233,10 +233,10 @@
       document.getElementById('modal-doc-img-hint').textContent = doc.img ? `請上傳 ${doc.img}（建議 4:5，800×1000 px）` : '';
 
       if (doc.img) {
-        imgEl.onload = () => {
-          imgEl.classList.remove('hidden');
-          fbEl.classList.add('hidden');
-        };
+        // 與列表照片相同：直接顯示，載入失敗才換成提示（部分手機瀏覽器不一定會觸發 onload）
+        imgEl.removeAttribute('src');
+        imgEl.classList.remove('hidden');
+        fbEl.classList.add('hidden');
         imgEl.onerror = () => {
           imgEl.classList.add('hidden');
           fbEl.classList.remove('hidden');

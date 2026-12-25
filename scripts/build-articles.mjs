@@ -97,6 +97,7 @@ function buildPage(art) {
       <div class="flex items-center gap-3 text-xs">
         <span class="px-3 py-1 rounded-full bg-brand-wood/10 text-brand-wood font-bold">${art.category}</span>${art.rawDate ? `
         <span class="text-brand-muted">${art.date}</span>` : ''}
+        <button type="button" onclick="shareLink(document.querySelector('h1').textContent, window.location.origin + window.location.pathname, this)" class="ml-auto shrink-0 px-3 py-1 rounded-full bg-white border border-brand-sand text-xs font-medium text-brand-wood hover:bg-brand-sand/60 transition">分享</button>
       </div>
       <h1 class="font-serif text-2xl sm:text-3xl font-bold text-brand-ink leading-snug mt-4">${art.title}</h1>${art.img ? `
       <img src="${art.img}" alt="${art.title}" onerror="this.style.display='none'" class="w-full aspect-video object-cover rounded-xl mt-6" />` : ''}
