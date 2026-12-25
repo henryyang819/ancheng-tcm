@@ -72,18 +72,11 @@ let DOCTORS_DATA = {
   ]
 };
 
-let SCHEDULE_DATA = {
-  nanzi: [
-    { period: '早診\n09:00-12:00', shortPeriod: '早診 (09:00-12:00)', mon: '呂安成院長', tue: '陳爾庭醫師', wed: '呂安成院長\n陳映涵醫師', thu: '劉元員醫師', fri: '呂安成院長', sat: '呂安成院長\n劉元員醫師' },
-    { period: '午診\n14:30-17:30', shortPeriod: '午診 (14:30-17:30)', mon: '陳映涵醫師', tue: '呂安成院長', wed: '陳爾庭醫師', thu: '陳映涵醫師', fri: '劉元員醫師', sat: '陳爾庭醫師' },
-    { period: '晚診\n18:30-21:30', shortPeriod: '晚診 (18:30-21:30)', mon: '呂安成院長\n陳爾庭醫師', tue: '陳映涵醫師\n劉元員醫師', wed: '呂安成院長', thu: '陳爾庭醫師', fri: '呂安成院長\n陳映涵醫師', sat: '休診' }
-  ],
-  dachang: [
-    { period: '早診\n09:00-12:00', shortPeriod: '早診 (09:00-12:00)', mon: '蔡沛均院長', tue: '陳韻涵醫師', wed: '蔡沛均院長', thu: '陳韻涵醫師', fri: '蔡沛均院長', sat: '蔡沛均院長\n陳韻涵醫師' },
-    { period: '午診\n14:30-17:30', shortPeriod: '午診 (14:30-17:30)', mon: '陳韻涵醫師', tue: '蔡沛均院長', wed: '陳韻涵醫師', thu: '蔡沛均院長', fri: '陳韻涵醫師', sat: '休診' },
-    { period: '晚診\n18:30-21:30', shortPeriod: '晚診 (18:30-21:30)', mon: '蔡沛均院長', tue: '陳韻涵醫師', wed: '蔡沛均院長', thu: '陳韻涵醫師', fri: '蔡沛均院長', sat: '休診' }
-  ]
-};
+// 門診表刻意不放預設班表：舊班表會誤導病患，讀不到試算表時一律改顯示電話洽詢
+let SCHEDULE_DATA = { nanzi: [], dachang: [] };
+
+// 門診表讀取狀態：loading（讀取中）／ready（已取得）／error（讀取失敗）
+let SCHEDULE_STATUS = 'loading';
 
 let ARTICLES_DATA = [
   {
@@ -121,8 +114,16 @@ function sanitizeImageUrl(url) {
 // 5. 強化版 Google 試算表讀取與同步引擎
 async function fetchSheetTab(sheetName) {
   const url = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(sheetName)}&_t=${Date.now()}`;
-  const res = await fetch(url);
-  const text = await res.text();
+  // 逾時 10 秒視為失敗，避免畫面一直停在「載入中」
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 10000);
+  let text;
+  try {
+    const res = await fetch(url, { signal: controller.signal });
+    text = await res.text();
+  } finally {
+    clearTimeout(timeoutId);
+  }
 
   const startIdx = text.indexOf('{');
   const endIdx = text.lastIndexOf('}');
@@ -148,9 +149,12 @@ async function fetchSheetTab(sheetName) {
 
 async function syncAllFromGoogleSheets(onCompleteCallback) {
   if (!GOOGLE_SHEET_ID) {
+    SCHEDULE_STATUS = 'error';
     if (onCompleteCallback) onCompleteCallback();
     return;
   }
+
+  if (SCHEDULE_STATUS !== 'ready') SCHEDULE_STATUS = 'loading';
 
   try {
     const [artRows, docRows, schRows] = await Promise.all([
@@ -224,14 +228,35 @@ async function syncAllFromGoogleSheets(onCompleteCallback) {
         });
       if (nanziSch.length > 0) SCHEDULE_DATA.nanzi = nanziSch;
       if (dachangSch.length > 0) SCHEDULE_DATA.dachang = dachangSch;
-    }
 
-    IS_SHEETS_SYNCED = true;
+      // 確實取得門診表才算同步完成；失敗時下次開啟門診表會再重試
+      if (nanziSch.length > 0 || dachangSch.length > 0) {
+        SCHEDULE_STATUS = 'ready';
+        IS_SHEETS_SYNCED = true;
+      }
+    }
   } catch (err) {
     console.warn('Google 試算表讀取異常：', err);
   }
 
+  if (SCHEDULE_STATUS !== 'ready') SCHEDULE_STATUS = 'error';
   if (onCompleteCallback) onCompleteCallback();
+}
+
+// 沒有門診資料時的提示（讀取中，或讀取失敗改請電話洽詢）
+function buildScheduleNoticeHtml() {
+  if (SCHEDULE_STATUS === 'loading') {
+    return '<div class="py-6 text-center text-sm text-brand-muted">門診時間表載入中…</div>';
+  }
+  const phonesHtml = Object.values(BRANCH_META).map(meta => `
+    <div>${meta.name}：<a href="${meta.phoneHref}" class="font-bold text-brand-wood underline">${meta.phone}</a></div>
+  `).join('');
+  return `
+    <div class="py-6 text-center text-sm text-brand-ink space-y-1.5">
+      <div class="font-bold">目前無法顯示門診時間表，請電話洽詢</div>
+      ${phonesHtml}
+    </div>
+  `;
 }
 
 // 6. Tailwind 主題色設定
@@ -373,6 +398,13 @@ function renderScheduleModalContent(branch) {
 
   document.getElementById('modal-sch-meta').innerHTML = buildBranchCompactCardHtml(branch);
 
+  if (rows.length === 0) {
+    const noticeHtml = buildScheduleNoticeHtml();
+    document.getElementById('modal-sch-tbody').innerHTML = `<tr><td colspan="7">${noticeHtml}</td></tr>`;
+    document.getElementById('modal-sch-mobile').innerHTML = `<div class="bg-white rounded-xl border border-brand-sand px-3">${noticeHtml}</div>`;
+    return;
+  }
+
   document.getElementById('modal-sch-tbody').innerHTML = rows.map(r => `
     <tr class="hover:bg-brand-bg/60 transition">
       <td class="py-2.5 px-2 font-bold text-brand-wood bg-brand-bg/40 whitespace-pre-line leading-snug">${r.period}</td>
@@ -422,15 +454,18 @@ function renderScheduleModalContent(branch) {
 
 function openScheduleModal(branch = 'nanzi') {
   ensureScheduleModalExists();
-  renderScheduleModalContent(branch);
-  document.getElementById('global-schedule-modal').classList.remove('hidden');
-  document.body.style.overflow = 'hidden';
 
+  // 先啟動同步再渲染，讓重試時顯示「載入中」而非上次的失敗提示
   if (!IS_SHEETS_SYNCED && GOOGLE_SHEET_ID) {
     syncAllFromGoogleSheets(() => {
       renderScheduleModalContent(CURRENT_MODAL_BRANCH);
+      document.dispatchEvent(new Event('sheets-synced'));
     });
   }
+
+  renderScheduleModalContent(branch);
+  document.getElementById('global-schedule-modal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
 }
 
 function closeScheduleModal() {
