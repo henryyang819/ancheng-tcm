@@ -714,8 +714,11 @@ function renderLayout(activePage) {
             </div>
           </div>
 
-          <div class="md:pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#9E958C] gap-3 text-center sm:text-left">
-            <div>© 2026 安成中醫診所 An Cheng TCM. All Rights Reserved.</div>
+          <div class="md:pt-8 flex flex-col sm:flex-row items-center sm:items-end justify-between text-xs text-[#9E958C] gap-3 text-center sm:text-left">
+            <div class="space-y-1">
+              <div>© 2026 安成中醫診所 An Cheng TCM. All Rights Reserved.</div>
+              <div>和捷關鍵資訊股份有限公司開發</div>
+            </div>
             <div>本網站衛教資訊僅供健康參考，實際治療與用藥請經專業中醫師現場診斷。</div>
           </div>
         </div>
