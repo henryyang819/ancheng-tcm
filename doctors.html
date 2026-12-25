@@ -293,7 +293,7 @@
           <button type="button" onclick="switchBranch('${key}')"
                   style="${isActive ? `background-color:${bTheme.bg}; color:#FFFFFF;` : ''}"
                   class="flex-1 sm:flex-none px-5 py-2.5 rounded-full text-sm font-bold transition text-center whitespace-nowrap ${isActive ? 'shadow-sm' : 'text-brand-muted hover:text-brand-ink'}">
-            ${b.name}（${count}位）
+            ${b.name}${count > 0 ? `（${count}位）` : ''}
           </button>
         `;
       }).join('');
@@ -309,7 +309,9 @@
 
       // 渲染醫師卡片（已移除卡片內「門診時間」，點擊照片開啟彈跳視窗）
       const list = DOCTORS_DATA[branch] || [];
-      document.getElementById('doctors-grid').innerHTML = list.map((doc, idx) => `
+      document.getElementById('doctors-grid').innerHTML = list.length === 0
+        ? `<div class="col-span-full bg-white rounded-2xl border border-brand-sand px-4 shadow-sm">${buildDoctorsNoticeHtml()}</div>`
+        : list.map((doc, idx) => `
         <div onclick="openDoctorModal('${branch}', ${idx})"
              class="bg-white rounded-2xl border border-brand-sand overflow-hidden card-hover flex flex-col h-full cursor-pointer group">
           <div class="flex flex-row sm:flex-col h-full">

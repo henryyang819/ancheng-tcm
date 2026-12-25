@@ -550,6 +550,10 @@
     // 最新衛教文章渲染
     function renderHomeArticles() {
       const homeGrid = document.getElementById('home-articles-grid');
+      if (ARTICLES_DATA.length === 0) {
+        homeGrid.innerHTML = buildArticlesNoticeHtml();
+        return;
+      }
       homeGrid.innerHTML = ARTICLES_DATA.slice(0, 3).map((art, idx) => `
         <a href="articles.html?article=${idx}" class="bg-white rounded-2xl border border-brand-sand overflow-hidden card-hover flex flex-col">
           <div class="aspect-video bg-brand-sand/60 flex items-center justify-center px-4 text-center">
@@ -568,6 +572,7 @@
     }
 
     renderHomeArticles();
+    document.addEventListener('sheets-synced', renderHomeArticles);
     syncAllFromGoogleSheets(() => {
       renderHomeArticles();
     });

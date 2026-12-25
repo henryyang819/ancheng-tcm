@@ -84,6 +84,10 @@
         .filter(a => !keyword || a.title.toLowerCase().includes(keyword) || a.content.toLowerCase().includes(keyword));
 
       const grid = document.getElementById('articles-grid');
+      if (ARTICLES_DATA.length === 0) {
+        grid.innerHTML = buildArticlesNoticeHtml();
+        return;
+      }
       if (filtered.length === 0) {
         grid.innerHTML = `<div class="col-span-3 text-center py-12 text-brand-muted">找不到符合條件的衛教文章。</div>`;
         return;
@@ -128,6 +132,7 @@
     }
 
     renderList();
+    document.addEventListener('sheets-synced', renderList);
     syncAllFromGoogleSheets(() => {
       renderList();
       const urlParams = new URLSearchParams(window.location.search);
