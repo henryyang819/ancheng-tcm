@@ -407,7 +407,7 @@ function ensureScheduleModalExists() {
   };
 
   modalWrapper.innerHTML = `
-    <div class="bg-[#FAF7F2] max-w-4xl w-full max-h-[82dvh] sm:max-h-[92vh] rounded-2xl overflow-hidden flex flex-col shadow-2xl border border-brand-sand">
+    <div class="bg-[#FAF7F2] max-w-4xl w-full max-h-[min(82dvh,100%)] sm:max-h-[min(92vh,100%)] rounded-2xl overflow-hidden flex flex-col shadow-2xl border border-brand-sand">
       <!-- 固定頂部區 1：標題、院別切換與關閉鈕 -->
       <div class="px-3.5 sm:px-5 py-2.5 sm:py-3.5 bg-white border-b border-brand-sand flex items-center justify-between gap-2 shrink-0">
         <div class="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -566,7 +566,7 @@ function ensureMapModalExists() {
   };
 
   modalWrapper.innerHTML = `
-    <div class="bg-[#FAF7F2] max-w-4xl w-full rounded-2xl overflow-hidden flex flex-col shadow-2xl border border-brand-sand">
+    <div class="bg-[#FAF7F2] max-w-4xl w-full max-h-full rounded-2xl overflow-hidden flex flex-col shadow-2xl border border-brand-sand">
       <!-- 頂部標題與關閉鈕 -->
       <div class="px-4 sm:px-5 py-3 bg-white border-b border-brand-sand flex items-center justify-between gap-2 shrink-0">
         <div class="min-w-0">
@@ -579,7 +579,7 @@ function ensureMapModalExists() {
       </div>
 
       <!-- Google 內嵌地圖 -->
-      <div class="w-full h-[65vh] sm:h-[520px] bg-brand-sand">
+      <div class="w-full h-[65vh] sm:h-[520px] min-h-0 bg-brand-sand">
         <iframe id="modal-map-iframe" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src=""></iframe>
       </div>
 

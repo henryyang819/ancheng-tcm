@@ -43,7 +43,7 @@
 
   <!-- 全文閱讀彈窗 -->
   <div id="article-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white max-w-2xl w-full max-h-[85vh] rounded-2xl overflow-hidden flex flex-col shadow-2xl">
+    <div class="bg-white max-w-2xl w-full max-h-[min(85vh,100%)] rounded-2xl overflow-hidden flex flex-col shadow-2xl">
       <div class="px-6 py-4 border-b border-brand-sand flex items-center justify-between bg-brand-bg">
         <span id="modal-category" class="px-3 py-1 rounded-full bg-brand-wood/10 text-brand-wood text-xs font-bold">分類</span>
         <div class="flex items-center gap-4">
@@ -161,11 +161,13 @@
       if (art.img) { imgEl.src = art.img; imgEl.classList.remove('hidden'); }
       else { imgEl.classList.add('hidden'); }
       document.getElementById('article-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
       setArticleParam(art.id);
     }
 
     function closeModal() {
       document.getElementById('article-modal').classList.add('hidden');
+      document.body.style.overflow = '';
       setArticleParam(null);
     }
 
