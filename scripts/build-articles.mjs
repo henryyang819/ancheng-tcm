@@ -23,6 +23,15 @@ if (status !== 'ready') {
 const absolute = path => new URL(path, siteUrl).href;
 const isoDate = id => (id.match(/^\d{4}-\d{2}-\d{2}/) || [''])[0];
 
+// 更多文章：同分類優先，不足三篇再用其他分類的最新文章補滿（articles 已由新到舊排列）
+function relatedArticles(art) {
+  const others = articles.filter(a => a.id !== art.id);
+  return [
+    ...others.filter(a => a.category === art.category),
+    ...others.filter(a => a.category !== art.category)
+  ].slice(0, 3);
+}
+
 function buildPage(art) {
   const title = decode(art.title);
   const description = decode(art.summary).replace(/\s+/g, ' ').trim().slice(0, 150);
@@ -43,7 +52,7 @@ function buildPage(art) {
   // art 的文字欄位已經過 sanitizeText，可直接放進 HTML
   const paragraphs = art.content.split(/\n\s*\n/).filter(p => p.trim())
     .map(p => `<p class="whitespace-pre-line">${p.trim()}</p>`).join('\n          ');
-  const more = articles.filter(a => a.id !== art.id).slice(0, 3).map(a => `
+  const more = relatedArticles(art).map(a => `
         <a href="articles/${a.id}.html" class="bg-white rounded-2xl border border-brand-sand p-5 card-hover block">
           <div class="text-xs text-brand-muted mb-2">${a.category}${a.rawDate ? `・${a.date}` : ''}</div>
           <div class="font-serif text-base font-bold text-brand-ink">${a.title}</div>
