@@ -125,20 +125,36 @@
       if (art.img) { imgEl.src = art.img; imgEl.classList.remove('hidden'); }
       else { imgEl.classList.add('hidden'); }
       document.getElementById('article-modal').classList.remove('hidden');
+      setArticleParam(art.id);
     }
 
     function closeModal() {
       document.getElementById('article-modal').classList.add('hidden');
+      setArticleParam(null);
+    }
+
+    // 網址跟著目前開啟的文章更新，方便訪客複製分享
+    function setArticleParam(id) {
+      const url = new URL(window.location.href);
+      if (id) url.searchParams.set('article', id);
+      else url.searchParams.delete('article');
+      history.replaceState(null, '', url);
+    }
+
+    // 依網址 ?article= 開啟文章；純數字為舊版連結，仍依排列順序開啟
+    function openArticleFromUrl() {
+      const param = new URLSearchParams(window.location.search).get('article');
+      if (!param) return;
+      const idx = ARTICLES_DATA.findIndex(a => a.id === param);
+      if (idx !== -1) openModal(idx);
+      else if (/^\d{1,3}$/.test(param)) openModal(parseInt(param, 10));
     }
 
     renderList();
     document.addEventListener('sheets-synced', renderList);
     syncAllFromGoogleSheets(() => {
       renderList();
-      const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.has('article')) {
-        openModal(parseInt(urlParams.get('article'), 10));
-      }
+      openArticleFromUrl();
     });
   </script>
 </body>

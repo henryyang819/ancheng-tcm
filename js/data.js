@@ -102,6 +102,22 @@ function sanitizeImageUrl(url) {
   return '';
 }
 
+// 文章連結代號：以日期產生（例：2026-12-04），同一天第二篇起加 -2、-3
+// 依試算表由上到下編號，往下新增文章不會影響舊連結；日期空白或無法辨識時改用列序（例：row-5）
+function assignArticleIds(articles) {
+  const dateCounts = {};
+  articles.forEach((art, idx) => {
+    const m = art.rawDate.match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+    if (!m) {
+      art.id = `row-${idx + 1}`;
+      return;
+    }
+    const dateId = `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+    dateCounts[dateId] = (dateCounts[dateId] || 0) + 1;
+    art.id = dateCounts[dateId] === 1 ? dateId : `${dateId}-${dateCounts[dateId]}`;
+  });
+}
+
 // 5. 強化版 Google 試算表讀取與同步引擎
 async function fetchSheetTab(sheetName) {
   const url = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(sheetName)}&_t=${Date.now()}`;
@@ -164,6 +180,7 @@ async function syncAllFromGoogleSheets(onCompleteCallback) {
           const content = r['內文'] || r['col_4'] || '';
           const rawImg = r['圖片網址'] || r['col_5'] || '';
           return {
+            rawDate: r['日期'] || r['col_0'] || '',
             date: r['日期'] || r['col_0'] || new Date().toISOString().slice(0, 10),
             category: r['分類'] || r['col_1'] || '節氣養生',
             title: title,
@@ -173,6 +190,7 @@ async function syncAllFromGoogleSheets(onCompleteCallback) {
           };
         });
       if (validArts.length > 0) {
+        assignArticleIds(validArts);
         ARTICLES_DATA = validArts.reverse();
         ARTICLES_STATUS = 'ready';
       }
