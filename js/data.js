@@ -96,8 +96,19 @@ function decodeSanitizedText(str) {
 function sanitizeImageUrl(url) {
   if (!url) return '';
   const trimmed = url.trim();
-  if (/^(https?:\/\/|images\/|[a-zA-Z0-9_\-./]+\.(jpg|jpeg|png|webp|gif))$/i.test(trimmed)) {
-    return trimmed.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+  // 外部圖片：只接受 https，由瀏覽器解析並編碼特殊符號
+  if (/^https:\/\//i.test(trimmed)) {
+    try {
+      return new URL(trimmed).href.replace(/"/g, '%22').replace(/'/g, '%27');
+    } catch (err) {
+      return '';
+    }
+  }
+
+  // 站內圖片：檔名可含中文、空格與括號，不接受冒號、引號、角括號、& 等符號
+  if (/^[\p{L}\p{M}\p{N}_\-./ ()（）]+\.(jpg|jpeg|png|webp|gif)$/iu.test(trimmed)) {
+    return trimmed;
   }
   return '';
 }
