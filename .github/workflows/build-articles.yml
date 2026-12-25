@@ -1,0 +1,41 @@
+# 每天讀取 Google 試算表，更新文章獨立網頁與網站地圖（只會更新 articles/ 與 sitemap.xml）
+name: 更新文章網頁
+
+on:
+  schedule:
+    - cron: '17 19 * * *' # 台灣時間每天凌晨 3:17
+  workflow_dispatch: # 可在 GitHub 的 Actions 頁面手動執行
+  push:
+    branches: [main]
+    paths: ['scripts/build-articles.mjs', 'js/data.js']
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: build-articles
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: node scripts/build-articles.mjs
+      - name: 有變動才存回 main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add articles sitemap.xml
+          if git diff --cached --quiet; then
+            echo "文章沒有變動"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "自動更新文章網頁"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # 機器人的提交不會自動觸發網站發布，需另外要求重新發布
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "::warning::無法要求重新發布網站，請確認 GitHub Pages 設定"
