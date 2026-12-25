@@ -81,6 +81,18 @@ function sanitizeText(str) {
     .replace(/'/g, '&#39;');
 }
 
+// 將 sanitizeText 過濾後的文字還原成原始符號（&amp; 必須最後還原，避免重複解碼）
+// 注意：只能用於 textContent、圖片 alt 屬性或文字比對，絕不可放進 innerHTML
+function decodeSanitizedText(str) {
+  if (!str) return '';
+  return str
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&');
+}
+
 function sanitizeImageUrl(url) {
   if (!url) return '';
   const trimmed = url.trim();
@@ -155,7 +167,7 @@ async function syncAllFromGoogleSheets(onCompleteCallback) {
             date: r['日期'] || r['col_0'] || new Date().toISOString().slice(0, 10),
             category: r['分類'] || r['col_1'] || '節氣養生',
             title: title,
-            summary: r['摘要'] || r['col_3'] || (content ? content.slice(0, 60) + '...' : ''),
+            summary: r['摘要'] || r['col_3'] || (content ? sanitizeText(decodeSanitizedText(content).slice(0, 60)) + '...' : ''),
             content: content,
             img: sanitizeImageUrl(rawImg)
           };

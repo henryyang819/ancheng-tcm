@@ -81,7 +81,7 @@
       const keyword = document.getElementById('search-input').value.trim().toLowerCase();
       const filtered = ARTICLES_DATA.map((item, originalIdx) => ({ ...item, originalIdx }))
         .filter(a => (currentCategory === '全部' || a.category === currentCategory))
-        .filter(a => !keyword || a.title.toLowerCase().includes(keyword) || a.content.toLowerCase().includes(keyword));
+        .filter(a => !keyword || decodeSanitizedText(a.title).toLowerCase().includes(keyword) || decodeSanitizedText(a.content).toLowerCase().includes(keyword));
 
       const grid = document.getElementById('articles-grid');
       if (ARTICLES_DATA.length === 0) {
@@ -117,10 +117,10 @@
     function openModal(idx) {
       const art = ARTICLES_DATA[idx];
       if (!art) return;
-      document.getElementById('modal-category').textContent = art.category;
-      document.getElementById('modal-date').textContent = art.date;
-      document.getElementById('modal-title').textContent = art.title;
-      document.getElementById('modal-content').textContent = art.content;
+      document.getElementById('modal-category').textContent = decodeSanitizedText(art.category);
+      document.getElementById('modal-date').textContent = decodeSanitizedText(art.date);
+      document.getElementById('modal-title').textContent = decodeSanitizedText(art.title);
+      document.getElementById('modal-content').textContent = decodeSanitizedText(art.content);
       const imgEl = document.getElementById('modal-img');
       if (art.img) { imgEl.src = art.img; imgEl.classList.remove('hidden'); }
       else { imgEl.classList.add('hidden'); }
