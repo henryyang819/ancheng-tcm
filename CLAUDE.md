@@ -3,13 +3,22 @@
 高雄雙院區（楠梓院、大昌院）中醫診所官網。請用繁體中文（台灣用語）溝通與撰寫內容。
 
 ## 架構
-- 純靜態網站：HTML + 原生 JavaScript + Tailwind CDN，無建置步驟、無套件管理。
+- 純靜態網站：HTML + 原生 JavaScript + Tailwind CDN，無套件管理；除文章獨立網頁外無建置步驟。
 - 頁面：index（首頁）、weight-loss（減重）、articles（衛教）、doctors（醫師與門診）、
   contact（院區與交通）、booking（預約）。
 - `js/data.js` 是全站核心：院區資料、試算表同步、讀取狀態提示、安全過濾、
   Tailwind 主題、共用版面與彈窗。修改後六頁都要檢查。
 - 每頁在 <head> 依序載入 Tailwind CDN、js/data.js，
   並在 #site-header、#site-footer 就緒後呼叫 `renderLayout('頁面id')`。
+
+## 文章獨立網頁（SEO 用）
+- 站內點文章一律開彈窗；搜尋引擎與分享連結則使用獨立網頁 `articles/日期代號.html`。
+- `articles/` 與 `sitemap.xml` 由 `scripts/build-articles.mjs` 產生，不可手動修改；
+  要改版面請改該程式，再執行 `node scripts/build-articles.mjs`。
+- `.github/workflows/build-articles.yml` 每天凌晨自動讀取試算表並存回 main，也可在 Actions 手動執行。
+  讀取失敗時保留原有網頁；試算表移除的文章，其網頁也會移除。
+- 換正式網域時改 `js/data.js` 的 `SITE_URL`，再重新產生。
+- 正式上線後才向 Google 提交 sitemap.xml。
 
 ## 資料來源
 - Google 試算表（ID 在 js/data.js）是文章、醫師、門診表的正式來源：
@@ -82,8 +91,8 @@
 - 好評案例可能有醫療廣告法規疑慮，上傳案例前需先確認。
 - 首頁 28 張橫幅約 4.4MB，逐張下載完才開始輪播。
 - 使用 Tailwind 線上開發版，不建議用於正式網站。
-- 缺少搜尋描述、分享縮圖設定、網站圖示。
-- 醫師和文章卡片無法用鍵盤操作；門診表、文章、地圖彈窗不能按 Esc 關閉。
+- 主要六頁缺少搜尋描述、分享縮圖設定；全站缺少網站圖示。
+- 醫師卡片無法用鍵盤操作；門診表、文章、地圖彈窗不能按 Esc 關閉。
 - 地址、電話、LINE 重複寫在首頁和頁尾。
 - 部分圖片副檔名與實際格式不符，兩張院所照各約 0.9MB。
 - .DS_Store 被提交、沒有 README、頁尾註解顏色寫錯。

@@ -7,6 +7,9 @@
 // 1. Google 試算表 ID
 const GOOGLE_SHEET_ID = "16C4w3UN7UQUVilz0F5wDN8DklHAlzxuA7iXsRQc5aJ0";
 
+// 1-2. 網站公開網址（結尾要有 /）：文章獨立網頁的分享設定與網站地圖使用，換正式網域時只改這裡
+const SITE_URL = "https://henryyang819.github.io/ancheng-tcm/";
+
 // 2. 雙院區基本資料
 const BRANCH_META = {
   nanzi: {
@@ -127,6 +130,17 @@ function assignArticleIds(articles) {
     dateCounts[dateId] = (dateCounts[dateId] || 0) + 1;
     art.id = dateCounts[dateId] === 1 ? dateId : `${dateId}-${dateCounts[dateId]}`;
   });
+}
+
+// 文章獨立網頁的連結（articles/pages.js 由 scripts/build-articles.mjs 自動產生）
+// 剛新增、尚未產生獨立網頁的文章，先用衛教頁彈窗連結，避免連到不存在的網頁
+function getArticleHref(id) {
+  return (window.ARTICLE_PAGES || []).includes(id) ? `articles/${id}.html` : `articles.html?article=${id}`;
+}
+
+// 一般點擊才由程式接手；按住 Ctrl／Cmd 等另開分頁時，交給瀏覽器開啟獨立網頁
+function isPlainClick(e) {
+  return e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
 }
 
 // 5. 強化版 Google 試算表讀取與同步引擎
