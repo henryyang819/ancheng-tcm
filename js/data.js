@@ -690,7 +690,7 @@ function renderLayout(activePage) {
     if (fbEntries.length > 0) {
       const fbWrap = document.createElement('div');
       fbWrap.id = 'global-floating-fb';
-      fbWrap.className = 'fixed right-2 top-[4.5rem] md:right-4 md:top-28 z-40 flex flex-col gap-1.5 md:gap-2';
+      fbWrap.className = 'fixed right-2 top-[4.5rem] md:right-4 md:top-auto md:bottom-16 z-40 flex flex-col gap-1.5 md:gap-2';
 
       fbWrap.innerHTML = fbEntries.map(({ meta }) => {
         const bg = (meta.theme && meta.theme.bg) ? meta.theme.bg : '#1877F2';
