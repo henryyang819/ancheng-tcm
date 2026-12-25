@@ -194,6 +194,23 @@
       return results;
     }
 
+    // 醫師詳情視窗內的門診時間（試算表同步完成後會再更新一次）
+    let modalDoctor = null;
+
+    function renderDoctorModalSchedule() {
+      if (!modalDoctor) return;
+      const { branch, name } = modalDoctor;
+      const el = document.getElementById('modal-doc-schedule');
+      if ((SCHEDULE_DATA[branch] || []).length === 0) {
+        el.innerHTML = buildScheduleNoticeHtml();
+        return;
+      }
+      const schLines = getDoctorScheduleLines(branch, name);
+      el.innerHTML = schLines.length > 0
+        ? schLines.map(line => `<div>${line}</div>`).join('')
+        : '<div class="text-brand-muted">門診時間請參閱下方每週門診時間表</div>';
+    }
+
     // 開啟醫師詳情彈跳視窗
     function openDoctorModal(branch, idx) {
       const list = DOCTORS_DATA[branch] || [];
@@ -242,10 +259,8 @@
 
       // 門診時間
       document.getElementById('modal-schedule-heading').style.color = theme.text;
-      const schLines = getDoctorScheduleLines(branch, doc.name);
-      document.getElementById('modal-doc-schedule').innerHTML = schLines.length > 0
-        ? schLines.map(line => `<div>${line}</div>`).join('')
-        : '<div class="text-brand-muted">門診時間請參閱下方每週門診時間表</div>';
+      modalDoctor = { branch, name: doc.name };
+      renderDoctorModalSchedule();
 
       document.getElementById('doctor-detail-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
@@ -338,6 +353,13 @@
       `).join('');
 
       const rows = SCHEDULE_DATA[branch] || [];
+      if (rows.length === 0) {
+        const noticeHtml = buildScheduleNoticeHtml();
+        document.getElementById('schedule-tbody-desktop').innerHTML = `<tr><td colspan="7">${noticeHtml}</td></tr>`;
+        document.getElementById('schedule-cards-mobile').innerHTML = `<div class="bg-white rounded-2xl border border-brand-sand px-4 shadow-sm">${noticeHtml}</div>`;
+        return;
+      }
+
       document.getElementById('schedule-tbody-desktop').innerHTML = rows.map(r => `
         <tr class="hover:bg-brand-bg/60 transition">
           <td class="py-4 px-3 font-bold bg-brand-bg/40 whitespace-pre-line" style="color:${theme.text};">${r.period}</td>
@@ -387,9 +409,12 @@
     }
 
     switchBranch(currentBranch);
-    syncAllFromGoogleSheets(() => {
+    function refreshAfterSync() {
       switchBranch(currentBranch);
-    });
+      renderDoctorModalSchedule();
+    }
+    document.addEventListener('sheets-synced', refreshAfterSync);
+    syncAllFromGoogleSheets(refreshAfterSync);
   </script>
 </body>
 </html>
