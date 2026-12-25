@@ -16,6 +16,7 @@
 - `articles/` 與 `sitemap.xml` 由 `scripts/build-articles.mjs` 產生，不可手動修改；
   要改版面請改該程式，再執行 `node scripts/build-articles.mjs`。
 - `.github/workflows/build-articles.yml` 每天凌晨自動讀取試算表並存回 main，也可在 Actions 手動執行。
+  「更多文章」同分類優先，不足三篇再用最新文章補滿。
   讀取失敗時保留原有網頁；試算表移除的文章，其網頁也會移除。
 - 換正式網域時改 `js/data.js` 的 `SITE_URL`，再重新產生。
 - 正式上線後才向 Google 提交 sitemap.xml。
