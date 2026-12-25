@@ -47,7 +47,7 @@
       <div class="px-6 py-4 border-b border-brand-sand flex items-center justify-between bg-brand-bg">
         <span id="modal-category" class="px-3 py-1 rounded-full bg-brand-wood/10 text-brand-wood text-xs font-bold">分類</span>
         <div class="flex items-center gap-4">
-          <button type="button" id="modal-copy-link" onclick="copyArticleLink()" class="px-3 py-1 rounded-full bg-white border border-brand-sand text-xs font-medium text-brand-wood hover:bg-brand-sand/60 transition">複製連結</button>
+          <button type="button" onclick="shareArticle(this)" class="px-3 py-1 rounded-full bg-white border border-brand-sand text-xs font-medium text-brand-wood hover:bg-brand-sand/60 transition">分享</button>
           <button onclick="closeModal()" class="text-brand-muted hover:text-brand-ink text-2xl leading-none">&times;</button>
         </div>
       </div>
@@ -141,19 +141,12 @@
       return false;
     }
 
-    // 複製目前文章的獨立網頁連結
+    // 分享目前文章的獨立網頁連結
     let modalArticleId = null;
 
-    async function copyArticleLink() {
+    function shareArticle(btn) {
       const link = new URL(getArticleHref(modalArticleId), window.location.href).href;
-      const btn = document.getElementById('modal-copy-link');
-      try {
-        await navigator.clipboard.writeText(link);
-        btn.textContent = '已複製';
-        setTimeout(() => { btn.textContent = '複製連結'; }, 2000);
-      } catch (err) {
-        window.prompt('請複製以下連結：', link);
-      }
+      shareLink(document.getElementById('modal-title').textContent, link, btn);
     }
 
     function openModal(idx) {

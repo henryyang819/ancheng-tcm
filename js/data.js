@@ -143,6 +143,25 @@ function isPlainClick(e) {
   return e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
 }
 
+// 分享連結：手機開啟系統分享選單（可傳到其他 App 或複製連結），不支援的瀏覽器改為直接複製
+async function shareLink(title, url, btn) {
+  if (navigator.share) {
+    try {
+      await navigator.share({ title, url });
+      return;
+    } catch (err) {
+      if (err.name === 'AbortError') return; // 使用者自行關閉分享選單
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    btn.textContent = '已複製連結';
+    setTimeout(() => { btn.textContent = '分享'; }, 2000);
+  } catch (err) {
+    window.prompt('請複製以下連結：', url);
+  }
+}
+
 // 5. 強化版 Google 試算表讀取與同步引擎
 async function fetchSheetTab(sheetName) {
   const url = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(sheetName)}&_t=${Date.now()}`;
