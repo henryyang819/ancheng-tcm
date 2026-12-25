@@ -6,6 +6,7 @@
   <title>中醫衛教專欄｜安成中醫診所</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="js/data.js"></script>
+  <script src="articles/pages.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
   <style>
     body { background-color: #FAF7F2; color: #2E2925; }
@@ -45,7 +46,10 @@
     <div class="bg-white max-w-2xl w-full max-h-[85vh] rounded-2xl overflow-hidden flex flex-col shadow-2xl">
       <div class="px-6 py-4 border-b border-brand-sand flex items-center justify-between bg-brand-bg">
         <span id="modal-category" class="px-3 py-1 rounded-full bg-brand-wood/10 text-brand-wood text-xs font-bold">分類</span>
-        <button onclick="closeModal()" class="text-brand-muted hover:text-brand-ink text-2xl leading-none">&times;</button>
+        <div class="flex items-center gap-4">
+          <button type="button" id="modal-copy-link" onclick="copyArticleLink()" class="px-3 py-1 rounded-full bg-white border border-brand-sand text-xs font-medium text-brand-wood hover:bg-brand-sand/60 transition">複製連結</button>
+          <button onclick="closeModal()" class="text-brand-muted hover:text-brand-ink text-2xl leading-none">&times;</button>
+        </div>
       </div>
       <div class="p-6 sm:p-8 overflow-y-auto space-y-4">
         <div id="modal-date" class="text-xs text-brand-muted"></div>
@@ -107,7 +111,7 @@
       }
 
       grid.innerHTML = filtered.map(art => `
-        <article onclick="openModal(${art.originalIdx})" class="cursor-pointer bg-white rounded-2xl border border-brand-sand overflow-hidden card-hover flex flex-col">
+        <a href="${getArticleHref(art.id)}" onclick="return openArticleCard(event, ${art.originalIdx})" class="bg-white rounded-2xl border border-brand-sand overflow-hidden card-hover flex flex-col">
           <div class="aspect-video bg-brand-sand/60 flex items-center justify-center overflow-hidden">
             ${art.img 
               ? `<img src="${art.img}" alt="${art.title}" class="w-full h-full object-cover">`
@@ -123,13 +127,36 @@
             <p class="text-sm text-brand-muted line-clamp-3 mb-4 flex-1">${art.summary}</p>
             <div class="text-xs font-bold text-brand-wood">閱讀全文 →</div>
           </div>
-        </article>
+        </a>
       `).join('');
+    }
+
+    // 點文章卡片：一般點擊開彈窗，另開分頁則進入獨立網頁
+    function openArticleCard(e, idx) {
+      if (!isPlainClick(e)) return true;
+      openModal(idx);
+      return false;
+    }
+
+    // 複製目前文章的獨立網頁連結
+    let modalArticleId = null;
+
+    async function copyArticleLink() {
+      const link = new URL(getArticleHref(modalArticleId), window.location.href).href;
+      const btn = document.getElementById('modal-copy-link');
+      try {
+        await navigator.clipboard.writeText(link);
+        btn.textContent = '已複製';
+        setTimeout(() => { btn.textContent = '複製連結'; }, 2000);
+      } catch (err) {
+        window.prompt('請複製以下連結：', link);
+      }
     }
 
     function openModal(idx) {
       const art = ARTICLES_DATA[idx];
       if (!art) return;
+      modalArticleId = art.id;
       document.getElementById('modal-category').textContent = decodeSanitizedText(art.category);
       document.getElementById('modal-date').textContent = decodeSanitizedText(art.date);
       document.getElementById('modal-title').textContent = decodeSanitizedText(art.title);

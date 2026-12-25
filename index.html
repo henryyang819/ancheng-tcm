@@ -6,6 +6,7 @@
   <title>安成中醫診所 An Cheng TCM｜專業・謙和・尊重</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="js/data.js"></script>
+  <script src="articles/pages.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
   <style>
     body { background-color: #FAF7F2; color: #2E2925; }
@@ -555,7 +556,7 @@
         return;
       }
       homeGrid.innerHTML = ARTICLES_DATA.slice(0, 3).map(art => `
-        <a href="articles.html?article=${art.id}" class="bg-white rounded-2xl border border-brand-sand overflow-hidden card-hover flex flex-col">
+        <a href="${getArticleHref(art.id)}" onclick="return openHomeArticle(event, '${art.id}')" class="bg-white rounded-2xl border border-brand-sand overflow-hidden card-hover flex flex-col">
           <div class="aspect-video bg-brand-sand/60 flex items-center justify-center px-4 text-center">
             ${art.img ? `<img src="${art.img}" class="w-full h-full object-cover">` : `<div class="text-brand-wood/50 font-serif text-sm tracking-widest">安成中醫・衛教專欄<div class="text-[11px] font-sans tracking-normal opacity-80 mt-1">（試算表圖片建議 16:9）</div></div>`}
           </div>
@@ -569,6 +570,13 @@
           </div>
         </a>
       `).join('');
+    }
+
+    // 首頁點文章：到衛教頁以彈窗開啟
+    function openHomeArticle(e, id) {
+      if (!isPlainClick(e)) return true;
+      window.location.href = `articles.html?article=${id}`;
+      return false;
     }
 
     renderHomeArticles();
