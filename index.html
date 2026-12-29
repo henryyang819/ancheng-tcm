@@ -33,6 +33,46 @@
       opacity: 1;
       transform: scale(1.05) translateX(1%);
     }
+
+    /* 主視覺文字：--u 為設計稿的 1px，所有位置與字級都以它計算，等比縮放 */
+    .hero-copy, .hero-side { --u: calc(100vw / 1300); position: absolute; z-index: 20; color: #fff; text-shadow: 0 1px 6px rgba(46, 41, 37, 0.45); }
+    .hero-copy { left: 6vw; top: 50%; width: calc(var(--u) * 774); height: calc(var(--u) * 588); transform: translateY(-54%); }
+    .hero-copy h1 > * { position: absolute; white-space: nowrap; line-height: 1; }
+    .hero-an { left: 0; top: 0; width: calc(var(--u) * 281); }
+    .hero-cheng { left: calc(var(--u) * 250); top: calc(var(--u) * 175); width: calc(var(--u) * 225); }
+    .hero-seal { left: calc(var(--u) * 341); top: calc(var(--u) * 54); width: calc(var(--u) * 62); }
+    .hero-lead { left: calc(var(--u) * 7); top: calc(var(--u) * 340); font-size: calc(var(--u) * 45); letter-spacing: 0.4em; font-weight: 500; }
+    .hero-vline { left: calc(var(--u) * 27); top: calc(var(--u) * 410); width: 1px; height: calc(var(--u) * 96); background: #fff; }
+    .hero-title { left: calc(var(--u) * 9); top: calc(var(--u) * 540); font-size: calc(var(--u) * 47); letter-spacing: 0.34em; font-weight: 500; }
+    .hero-desc { display: none; }
+    .hero-side { right: 4.3vw; top: 0; bottom: 0; }
+    .hero-side-line { position: absolute; right: 0; top: 36%; bottom: 24%; width: 1px; background: #fff; }
+    .hero-values { position: absolute; right: 0; bottom: 11%; display: flex; align-items: center; gap: calc(var(--u) * 30); font-size: calc(var(--u) * 42); font-weight: 500; line-height: 1; white-space: nowrap; }
+    .hero-values i { width: 1px; height: 0.9em; background: rgba(255, 255, 255, 0.8); }
+
+    @media (min-width: 768px) {
+      /* 同時受寬度與高度限制，避免左右文字相撞或超出畫面 */
+      .hero-copy, .hero-side { --u: min(calc((91.5vw - 120px) / 1164), calc(max(480px, 100vh - 80px) / 952)); }
+      .hero-copy { left: 8.5vw; height: calc(var(--u) * 815); transform: translateY(-50%); }
+      .hero-desc {
+        display: block; position: absolute; left: calc(var(--u) * 7); top: calc(var(--u) * 634); width: calc(var(--u) * 774);
+        padding: calc(var(--u) * 24) calc(var(--u) * 16) calc(var(--u) * 24) calc(var(--u) * 26); border: 1px solid #fff;
+        font-size: calc(var(--u) * 30); letter-spacing: 0.33em; line-height: 1.45; font-weight: 500;
+      }
+      .hero-side { right: 120px; } /* 避開右下角 FB 浮動按鈕 */
+      .hero-side-line { top: 6.3%; bottom: 16%; }
+      .hero-values { bottom: 7.2%; gap: calc(var(--u) * 34); font-size: calc(var(--u) * 36); }
+    }
+
+    /* 「安」「成」與印章依序慢慢浮現 */
+    @keyframes heroAppear {
+      from { opacity: 0; filter: blur(10px); }
+      to { opacity: 1; filter: blur(0); }
+    }
+    .hero-char { max-width: none; animation: heroAppear 2.4s ease-out 0.3s both; }
+    .hero-cheng { animation-delay: 1.3s; }
+    .hero-seal { animation-delay: 2.6s; }
+    @media (prefers-reduced-motion: reduce) { .hero-char { animation: none; } }
   </style>
 </head>
 <body class="font-sans antialiased">
@@ -52,28 +92,25 @@
     </div>
 
     <!-- 半透明溫潤暗色漸層遮罩 -->
-    <div class="absolute inset-0 z-10 bg-gradient-to-t from-[#2E2925]/80 via-[#2E2925]/30 to-transparent md:bg-gradient-to-r md:from-[#2E2925]/75 md:via-[#2E2925]/40 md:to-transparent pointer-events-none"></div>
+    <div class="absolute inset-0 z-10 bg-gradient-to-r from-[#2E2925]/60 via-[#2E2925]/35 to-[#2E2925]/25 pointer-events-none"></div>
 
-    <!-- 前景核心文字 -->
-    <div class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 w-full pb-7 md:py-12">
-      <div class="max-w-2xl space-y-1.5 md:space-y-4">
-        <div class="flex items-center gap-2.5 md:gap-3 text-white/90 text-[11px] md:text-xs tracking-[0.2em] font-medium drop-shadow-sm">
-          <span>專業</span>
-          <span class="w-px h-2.5 md:h-3 bg-white/40"></span>
-          <span>謙和</span>
-          <span class="w-px h-2.5 md:h-3 bg-white/40"></span>
-          <span>尊重</span>
-        </div>
+    <!-- 前景核心文字（尺寸以設計稿 1696×952 為準，依畫面等比縮放，見上方 .hero-* 樣式） -->
+    <div class="hero-copy font-serif">
+      <h1>
+        <img src="images/hero-an.svg" alt="安" class="hero-char hero-an" />
+        <img src="images/hero-cheng.svg" alt="成" class="hero-char hero-cheng" />
+        <img src="images/hero-seal.svg" alt="" class="hero-char hero-seal" />
+        <span class="hero-lead">專精於</span>
+        <span class="hero-vline" aria-hidden="true"></span>
+        <span class="hero-title">中醫減重&amp;體質調理</span>
+      </h1>
+      <p class="hero-desc">秉持傳統漢方底蘊與現代精準診療，以溫潤細膩的問診空間，陪伴您與家人從日常體質調理找回身心平衡。</p>
+    </div>
 
-        <h1 class="font-serif text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-snug md:leading-tight drop-shadow">
-          安成中醫專精於<br />
-          <span class="text-[#F0DFC8]">中醫減重及體質調理</span>
-        </h1>
-
-        <p class="hidden md:block text-white/90 text-base lg:text-lg leading-relaxed max-w-xl drop-shadow-sm">
-          秉持傳統漢方底蘊與現代精準診療，以溫潤細膩的問診空間，陪伴您與家人從日常體質調理找回身心平衡。
-        </p>
-      </div>
+    <!-- 右側直線與核心價值 -->
+    <div class="hero-side font-serif">
+      <span class="hero-side-line" aria-hidden="true"></span>
+      <div class="hero-values"><span>專業</span><i></i><span>謙和</span><i></i><span>尊重</span></div>
     </div>
 
     <!-- 輪播進度圓點 -->
