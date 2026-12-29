@@ -205,16 +205,17 @@
         </div>
       </div>
 
-      <!-- 體質測驗（外部網站，開新分頁；請用 /quiz/ 正式網址，/preview/ 不會記錄填答） -->
+      <!-- 體質測驗（外部網站，以彈窗開啟；請用 /quiz/ 正式網址，/preview/ 不會記錄填答） -->
       <div class="mt-8 sm:mt-10 bg-white rounded-2xl border border-brand-sand shadow-sm p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-5 md:gap-8 text-center md:text-left">
         <div>
-          <h3 class="font-serif text-xl sm:text-2xl font-bold text-brand-ink leading-snug">你是哪一型？<br class="sm:hidden" />3 分鐘快速測出你的五型體質</h3>
+          <h3 class="font-serif text-lg min-[360px]:text-xl sm:text-2xl font-bold text-brand-ink leading-snug">你是哪一型？<br class="sm:hidden" />3 分鐘測出你的五型體質</h3>
           <p class="text-sm text-brand-muted mt-2">一起來測測看吧！</p>
-          <p class="text-xs text-brand-muted/80 mt-2">測驗結果僅供參考，實際體質請由醫師診斷。</p>
+          <p class="text-xs text-brand-muted/80 mt-2">結果僅供參考，實際體質請由醫師診斷。</p>
         </div>
-        <a href="https://ooopenlab.cc/quiz/8is5BRQoZJqOg61ucKTQ" target="_blank" rel="noopener noreferrer"
+        <a id="quiz-open" href="https://ooopenlab.cc/quiz/8is5BRQoZJqOg61ucKTQ" target="_blank" rel="noopener noreferrer"
+           onclick="if (isPlainClick(event)) { event.preventDefault(); openQuizModal(); }"
            class="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-brand-wood text-white text-base font-bold shadow-sm hover:opacity-90 transition">
-          開始測驗<span aria-hidden="true">→</span><span class="sr-only">（開新分頁）</span>
+          開始測驗<span aria-hidden="true">→</span>
         </a>
       </div>
     </div>
@@ -267,6 +268,21 @@
   </section>
 
   <!-- 案例放大燈箱 Modal -->
+  <!-- 測驗彈窗：寬度依螢幕高度調整，配合測驗封面圖的比例，讓「開始探索」按鈕不用捲動就看得到 -->
+  <div id="quiz-modal" onclick="if (event.target === this) closeQuizModal()" class="hidden fixed inset-0 z-50 bg-[#2E2925]/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title" style="width: clamp(18rem, calc((100dvh - 145px) * 0.69), 100%)" class="bg-white w-full max-w-[25rem] h-[46rem] max-h-full rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+      <div class="shrink-0 flex items-center gap-2 pl-4 pr-1.5 py-1 border-b border-brand-sand bg-brand-bg">
+        <h3 id="quiz-modal-title" class="font-serif text-base font-bold text-brand-ink mr-auto">五型體質測驗</h3>
+        <a href="https://ooopenlab.cc/quiz/8is5BRQoZJqOg61ucKTQ" target="_blank" rel="noopener noreferrer" class="px-2 py-2 text-xs text-brand-muted underline">用新分頁開啟</a>
+        <button id="quiz-close" type="button" onclick="closeQuizModal()" aria-label="關閉測驗" class="w-10 h-10 rounded-full bg-brand-sand text-brand-ink text-lg flex items-center justify-center hover:opacity-80 transition">✕</button>
+      </div>
+      <div class="relative flex-1 min-h-0">
+        <p class="absolute inset-0 flex items-center justify-center text-sm text-brand-muted">測驗載入中…</p>
+        <iframe id="quiz-frame" title="五型體質測驗" class="relative w-full h-full border-0"></iframe>
+      </div>
+    </div>
+  </div>
+
   <div id="case-lightbox" onclick="closeCaseLightbox(event)" class="hidden fixed inset-0 z-50 bg-[#2E2925]/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8">
     <button type="button" onclick="closeCaseLightbox()" aria-label="關閉放大視窗" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-brand-ink text-2xl leading-none font-light shadow-lg flex items-center justify-center transition cursor-pointer">×</button>
     <img id="case-lightbox-img" src="" alt="案例放大檢視" class="hidden max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain bg-white lb-animate" onclick="event.stopPropagation()" />
@@ -564,6 +580,25 @@
 
       probe(1);
     })();
+
+    // 體質測驗彈窗：第一次開啟才載入，關閉後保留作答進度，再打開可接著作答
+    function openQuizModal() {
+      const frame = document.getElementById('quiz-frame');
+      if (!frame.getAttribute('src')) frame.src = document.getElementById('quiz-open').href;
+      document.getElementById('quiz-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('quiz-close').focus({ preventScroll: true });
+    }
+
+    function closeQuizModal() {
+      document.getElementById('quiz-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+      document.getElementById('quiz-open').focus({ preventScroll: true });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !document.getElementById('quiz-modal').classList.contains('hidden')) closeQuizModal();
+    });
 
     function openCaseLightbox(src, placeholderLabel = '') {
       const modal = document.getElementById('case-lightbox');
