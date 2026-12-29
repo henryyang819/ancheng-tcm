@@ -64,15 +64,28 @@
       .hero-values { bottom: 7.2%; gap: calc(var(--u) * 34); font-size: calc(var(--u) * 36); }
     }
 
-    /* 「安」「成」與印章依序慢慢浮現 */
-    @keyframes heroAppear {
-      from { opacity: 0; filter: blur(10px); }
-      to { opacity: 1; filter: blur(0); }
+    /* 進場動畫（依美工動圖的順序與秒數，每次開啟播放一次）
+       大字：淡入並由上往下滑落。印章：由右下往左上顯現。小字：一個一個出現並落下。 */
+    @keyframes heroFade { from { opacity: 0; } }
+    @keyframes heroDrop { from { transform: translateY(calc(var(--u) * var(--drop))); } }
+    @keyframes heroSeal { from { opacity: 0; -webkit-mask-position: 0 0; mask-position: 0 0; } }
+    @keyframes heroShow { from { visibility: hidden; } }
+    .hero-char { max-width: none; --drop: -75; animation: heroFade 1.3s linear both, heroDrop 1.4s cubic-bezier(0.2, 0.6, 0.35, 1) both; }
+    .hero-cheng { animation-delay: 0.25s; }
+    .hero-seal {
+      -webkit-mask: linear-gradient(to top left, #000 42%, transparent 58%) 100% 100% / 300% 300% no-repeat;
+      mask: linear-gradient(to top left, #000 42%, transparent 58%) 100% 100% / 300% 300% no-repeat;
+      animation: heroSeal 1.9s ease-out 0.4s both;
     }
-    .hero-char { max-width: none; animation: heroAppear 2.4s ease-out 0.3s both; }
-    .hero-cheng { animation-delay: 1.3s; }
-    .hero-seal { animation-delay: 2.6s; }
-    @media (prefers-reduced-motion: reduce) { .hero-char { animation: none; } }
+    .hero-vline { animation: heroFade 0.4s linear 0.85s both; }
+    .hero-lead b, .hero-title b {
+      display: inline-block; font-weight: inherit; --drop: -22;
+      animation: heroShow 0.01s linear both, heroDrop 0.7s cubic-bezier(0.2, 0.6, 0.35, 1) both;
+      animation-delay: calc(var(--start) + var(--i) * 0.07s);
+    }
+    .hero-lead { --start: 0.7s; }
+    .hero-title { --start: 1.1s; }
+    @media (prefers-reduced-motion: reduce) { .hero-char, .hero-vline, .hero-lead b, .hero-title b { animation: none; } }
   </style>
 </head>
 <body class="font-sans antialiased">
@@ -100,9 +113,9 @@
         <img src="images/hero-an.svg" alt="安" class="hero-char hero-an" />
         <img src="images/hero-cheng.svg" alt="成" class="hero-char hero-cheng" />
         <img src="images/hero-seal.svg" alt="" class="hero-char hero-seal" />
-        <span class="hero-lead">專精於</span>
+        <span class="hero-lead"><b style="--i:0">專</b><b style="--i:1">精</b><b style="--i:2">於</b></span>
         <span class="hero-vline" aria-hidden="true"></span>
-        <span class="hero-title">中醫減重&amp;體質調理</span>
+        <span class="hero-title"><b style="--i:0">中</b><b style="--i:1">醫</b><b style="--i:2">減</b><b style="--i:3">重</b><b style="--i:4">&amp;</b><b style="--i:5">體</b><b style="--i:6">質</b><b style="--i:7">調</b><b style="--i:8">理</b></span>
       </h1>
       <p class="hero-desc">秉持傳統漢方底蘊與現代精準診療，以溫潤細膩的問診空間，陪伴您與家人從日常體質調理找回身心平衡。</p>
     </div>
