@@ -205,6 +205,41 @@
         </div>
       </div>
 
+      <!-- 五型體質文字說明：預設收合，點擊展開。不可改為完全隱藏（Google 視隱藏文字為作弊） -->
+      <details class="group mt-6 sm:mt-8">
+        <summary class="list-none [&::-webkit-details-marker]:hidden w-fit mx-auto flex items-center gap-2 px-5 py-2.5 rounded-full border border-brand-sand bg-white text-sm font-bold text-brand-wood cursor-pointer hover:bg-brand-sand/50 transition">
+          五型體質詳細說明
+          <span class="text-xs transition-transform group-open:rotate-180" aria-hidden="true">▼</span>
+        </summary>
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-3 lg:gap-5 mt-5">
+          <div class="bg-white rounded-2xl border border-brand-sand p-5">
+            <h4 class="font-serif text-lg font-bold text-brand-ink">金行人<span class="block text-sm text-brand-wood mt-0.5">經絡壅塞型</span></h4>
+            <p class="text-xs font-medium text-brand-ink leading-relaxed mt-2">體力差、臉色蒼白、容易頭暈</p>
+            <p class="text-sm text-brand-muted leading-relaxed mt-2">體內的氣血循環不暢、經絡瘀阻，導致代謝廢物像塞車一樣堆積在體內，這類人往往稍微動一下就喘、臉色不好看。</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-brand-sand p-5">
+            <h4 class="font-serif text-lg font-bold text-brand-ink">木行人<span class="block text-sm text-brand-wood mt-0.5">肝火旺盛型</span></h4>
+            <p class="text-xs font-medium text-brand-ink leading-relaxed mt-2">壓力大、情緒容易暴躁、經期失調</p>
+            <p class="text-sm text-brand-muted leading-relaxed mt-2">這是現代社畜最常見的「壓力肥」。當壓力導致肝氣鬱結、化火，身體會本能地想透過大吃大喝來紓壓，脂肪最容易囤積在腹部。</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-brand-sand p-5">
+            <h4 class="font-serif text-lg font-bold text-brand-ink">水行人<span class="block text-sm text-brand-wood mt-0.5">腎精虧虛型</span></h4>
+            <p class="text-xs font-medium text-brand-ink leading-relaxed mt-2">內分泌失調、特別怕冷、經常感到腰痠、疲憊</p>
+            <p class="text-sm text-brand-muted leading-relaxed mt-2">這類型多見於中年或產後調理不當，身體的基礎代謝不足，就算吃得再少，熱量也難以轉化為能量。</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-brand-sand p-5">
+            <h4 class="font-serif text-lg font-bold text-brand-ink">火行人<span class="block text-sm text-brand-wood mt-0.5">胃火中熱型</span></h4>
+            <p class="text-xs font-medium text-brand-ink leading-relaxed mt-2">口乾舌燥、容易長痘痘、體內火氣大</p>
+            <p class="text-sm text-brand-muted leading-relaxed mt-2">體質偏熱，胃火亢盛導致消化過快，經常吃飽了卻很快又餓，因為體內熱盛，也特別容易伴隨便秘、口臭或毛囊發炎。</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-brand-sand p-5">
+            <h4 class="font-serif text-lg font-bold text-brand-ink">土行人<span class="block text-sm text-brand-wood mt-0.5">脾虛濕困型</span></h4>
+            <p class="text-xs font-medium text-brand-ink leading-relaxed mt-2">精神不佳、容易水腫、胃口其實並不大</p>
+            <p class="text-sm text-brand-muted leading-relaxed mt-2">俗稱的虛胖。脾胃運化功能罷工，沒辦法把水分代謝掉，導致水濕滯留在體內，摸起來肌肉鬆軟，下午過後鞋子容易變緊。</p>
+          </div>
+        </div>
+      </details>
+
       <!-- 體質測驗（外部網站，開新分頁；測驗平台已關閉嵌入，不可改用 iframe。請用 /quiz/ 正式網址，/preview/ 不會記錄填答） -->
       <div class="mt-8 sm:mt-10 bg-white rounded-2xl border border-brand-sand shadow-sm p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-5 md:gap-8 text-center md:text-left">
         <div>
