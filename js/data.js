@@ -360,6 +360,11 @@ window.tailwind.config = {
       fontFamily: {
         sans: ['"Noto Sans TC"', 'sans-serif'],
         serif: ['"Noto Serif TC"', 'serif'],
+      },
+      // 全站內容寬度：一般螢幕同 Tailwind 預設，超過約 1536px 的大螢幕逐漸加寬，最寬 1440px
+      maxWidth: {
+        '6xl': 'clamp(72rem, 75vw, 90rem)',
+        '7xl': 'clamp(80rem, 75vw, 90rem)'
       }
     }
   }
@@ -648,7 +653,7 @@ function renderLayout(activePage) {
   const headerEl = document.getElementById('site-header');
   if (headerEl) {
     headerEl.innerHTML = `
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+      <div class="max-w-6xl md:max-w-none mx-auto px-4 sm:px-6 md:pl-[max(1.5rem,min(8.5vw,calc(50vw-34.5rem)))] md:pr-[max(1.5rem,min(120px,calc(50vw-34.5rem)))] h-16 sm:h-20 flex items-center justify-between">
         <a href="index.html" class="flex items-center shrink-0">
           <!-- 直接使用橫版書法 Logo（images/logo.png），依導覽列高度等比例縮放 -->
           <img src="images/logo.png" alt="安成中醫診所" class="h-9 sm:h-11 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
