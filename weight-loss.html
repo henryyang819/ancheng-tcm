@@ -176,30 +176,30 @@
         <p class="lg:hidden text-xs text-brand-muted/80 mt-2">← 左右滑動，點圖片看動畫 →</p>
       </div>
 
-      <!-- 靜態圖 images/body-01～05.jpg，滑鼠移入（手機點一下）播放同編號的 .gif；圖中文字另寫在 sr-only 供搜尋引擎與報讀軟體使用 -->
+      <!-- images/body-01～05.gif：平常顯示 GIF 第一格，滑鼠移入（手機點一下）播放；圖中文字另寫在 sr-only 供搜尋引擎與報讀軟體使用 -->
       <div id="body-type-list" class="flex lg:grid lg:grid-cols-5 gap-4 lg:gap-5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 py-2 lg:py-0">
         <div data-body-gif="images/body-01.gif" class="relative w-[72%] sm:w-[38%] lg:w-auto shrink-0 snap-center rounded-2xl border border-[#E8D9C3] overflow-hidden bg-[#F3E9DD] cursor-pointer card-hover">
-          <img src="images/body-01.jpg" alt="" width="480" height="800" draggable="false" class="block w-full h-auto" />
+          <div class="aspect-[3/5]"><img alt="" draggable="false" class="hidden w-full h-full object-cover" /></div>
           <h3 class="sr-only">經絡壅塞型（金行人）</h3>
           <p class="sr-only">體力差、臉色蒼白、容易頭暈</p>
         </div>
         <div data-body-gif="images/body-02.gif" class="relative w-[72%] sm:w-[38%] lg:w-auto shrink-0 snap-center rounded-2xl border border-[#E8D9C3] overflow-hidden bg-[#F3E9DD] cursor-pointer card-hover">
-          <img src="images/body-02.jpg" alt="" width="480" height="800" draggable="false" class="block w-full h-auto" />
+          <div class="aspect-[3/5]"><img alt="" draggable="false" class="hidden w-full h-full object-cover" /></div>
           <h3 class="sr-only">肝火旺盛型（木行人）</h3>
           <p class="sr-only">壓力大、情緒容易暴躁、經期失調</p>
         </div>
         <div data-body-gif="images/body-03.gif" class="relative w-[72%] sm:w-[38%] lg:w-auto shrink-0 snap-center rounded-2xl border border-[#E8D9C3] overflow-hidden bg-[#F3E9DD] cursor-pointer card-hover">
-          <img src="images/body-03.jpg" alt="" width="480" height="800" draggable="false" class="block w-full h-auto" />
+          <div class="aspect-[3/5]"><img alt="" draggable="false" class="hidden w-full h-full object-cover" /></div>
           <h3 class="sr-only">腎精虧虛型（水行人）</h3>
           <p class="sr-only">內分泌失調、特別怕冷、經常感到腰痠、疲憊</p>
         </div>
         <div data-body-gif="images/body-04.gif" class="relative w-[72%] sm:w-[38%] lg:w-auto shrink-0 snap-center rounded-2xl border border-[#E8D9C3] overflow-hidden bg-[#F3E9DD] cursor-pointer card-hover">
-          <img src="images/body-04.jpg" alt="" width="480" height="800" draggable="false" class="block w-full h-auto" />
+          <div class="aspect-[3/5]"><img alt="" draggable="false" class="hidden w-full h-full object-cover" /></div>
           <h3 class="sr-only">胃火中熱型（火行人）</h3>
           <p class="sr-only">口乾舌燥、容易長痘痘、體內火氣大</p>
         </div>
         <div data-body-gif="images/body-05.gif" class="relative w-[72%] sm:w-[38%] lg:w-auto shrink-0 snap-center rounded-2xl border border-[#E8D9C3] overflow-hidden bg-[#F3E9DD] cursor-pointer card-hover">
-          <img src="images/body-05.jpg" alt="" width="480" height="800" draggable="false" class="block w-full h-auto" />
+          <div class="aspect-[3/5]"><img alt="" draggable="false" class="hidden w-full h-full object-cover" /></div>
           <h3 class="sr-only">脾虛濕困型（土行人）</h3>
           <p class="sr-only">精神不佳、容易水腫、胃口其實並不大</p>
         </div>
@@ -441,40 +441,59 @@
       probe(1);
     })();
 
-    // 五型體質圖：滑鼠移入播放 GIF、移出恢復靜態圖；觸控裝置點一下播放、再點一下停止
+    // 五型體質圖：平常顯示 GIF 的第一格，滑鼠移入播放、移出恢復；觸控裝置點一下播放、再點一下停止
     (function initBodyTypes() {
       const list = document.getElementById('body-type-list');
-      const cards = Array.from(list.querySelectorAll('[data-body-gif]')).map(el => {
-        const img = el.querySelector('img');
-        return { el, img, still: img.getAttribute('src'), gif: el.dataset.bodyGif, blob: null, url: '', active: false };
-      });
+      const cards = Array.from(list.querySelectorAll('[data-body-gif]')).map(el => (
+        { el, img: el.querySelector('img'), gif: el.dataset.bodyGif, blob: null, still: '', url: '', active: false }
+      ));
 
-      // 先取得 GIF 內容；尚未上傳或讀取失敗時維持靜態圖
-      function load(card) {
-        if (!card.blob) {
-          card.blob = fetch(card.gif)
-            .then(res => (res.ok ? res.blob() : null))
-            .catch(() => null)
-            .then(blob => { if (!blob) card.blob = null; return blob; });
+      function show(card, src) {
+        card.img.src = src;
+        card.img.classList.remove('hidden');
+      }
+
+      // 下載 GIF，並擷取第一格作為靜態圖
+      async function load(card) {
+        try {
+          const res = await fetch(card.gif);
+          if (!res.ok) return;
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          const first = new Image();
+          await new Promise((resolve, reject) => { first.onload = resolve; first.onerror = reject; first.src = url; });
+          const canvas = document.createElement('canvas');
+          canvas.width = first.naturalWidth;
+          canvas.height = first.naturalHeight;
+          canvas.getContext('2d').drawImage(first, 0, 0);
+          card.still = canvas.toDataURL('image/png');
+          URL.revokeObjectURL(url);
+          card.blob = blob;
+          if (card.active) start(card); else show(card, card.still);
+        } catch (err) {
+          show(card, card.gif); // 無法擷取時直接顯示 GIF
         }
-        return card.blob;
+      }
+
+      function start(card) {
+        // 每次使用新的網址，GIF 才會從第一格開始播放
+        card.url = URL.createObjectURL(card.blob);
+        show(card, card.url);
       }
 
       function stop(card) {
         card.active = false;
-        card.img.src = card.still;
-        if (card.url) { URL.revokeObjectURL(card.url); card.url = ''; }
+        if (!card.url) return;
+        show(card, card.still);
+        URL.revokeObjectURL(card.url);
+        card.url = '';
       }
 
-      async function play(card) {
+      function play(card) {
         cards.forEach(c => { if (c !== card && c.active) stop(c); });
         if (card.active) return;
         card.active = true;
-        const blob = await load(card);
-        if (!blob || !card.active || card.url) return;
-        // 每次使用新的網址，GIF 才會從第一格開始播放
-        card.url = URL.createObjectURL(blob);
-        card.img.src = card.url;
+        if (card.blob) start(card);
       }
 
       cards.forEach(card => {
@@ -486,12 +505,14 @@
         });
       });
 
-      // 捲動到附近時先下載，移入時才不用等待
+      // 捲動到附近才下載，避免拖慢頁面開啟
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(entries => {
           if (entries.some(en => en.isIntersecting)) { io.disconnect(); cards.forEach(load); }
-        }, { rootMargin: '300px' });
+        }, { rootMargin: '800px' });
         io.observe(list);
+      } else {
+        cards.forEach(load);
       }
     })();
 
