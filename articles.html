@@ -98,10 +98,12 @@
     }
 
     function renderList() {
-      const keyword = document.getElementById('search-input').value.trim().toLowerCase();
+      // 比對標題、分類、摘要與內文；以空格分開多個關鍵字時，須全部符合
+      const keywords = document.getElementById('search-input').value.toLowerCase().split(/\s+/).filter(Boolean);
+      const searchText = a => [a.title, a.category, a.summary, a.content].map(t => decodeSanitizedText(t || '')).join('\n').toLowerCase();
       const filtered = ARTICLES_DATA.map((item, originalIdx) => ({ ...item, originalIdx }))
         .filter(a => (currentCategory === '全部' || decodeSanitizedText(a.category) === currentCategory))
-        .filter(a => !keyword || decodeSanitizedText(a.title).toLowerCase().includes(keyword) || decodeSanitizedText(a.content).toLowerCase().includes(keyword));
+        .filter(a => { const text = keywords.length ? searchText(a) : ''; return keywords.every(k => text.includes(k)); });
 
       const grid = document.getElementById('articles-grid');
       if (ARTICLES_DATA.length === 0) {
