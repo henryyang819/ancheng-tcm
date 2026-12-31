@@ -57,15 +57,15 @@
     }
     .lb-animate { animation: lbFadeIn 0.22s ease-out forwards; }
 
-    /* 體質測驗：--f 字級、--s 間距倍率、--ih 結果圖高度，由 js/quiz.js 的 fitQuiz() 依螢幕大小設定，讓內容不需捲動 */
-    #quiz-panel { --f: 16px; --s: 1; --ih: 290px; width: 100%; max-width: max(42rem, 42em); max-height: min(100%, calc(100dvh - 24px)); font-size: var(--f); }
+    /* 體質測驗：--f 字級、--s 間距倍率、--ih 結果圖高度、--th 題目高度、--oh 選項高度，由 js/quiz.js 的 fitQuiz() 依螢幕大小設定，讓內容不需捲動 */
+    #quiz-panel { --f: 16px; --s: 1; --ih: 290px; --th: 0px; --oh: 0px; width: 100%; max-width: max(42rem, 42em); max-height: min(100%, calc(100dvh - 24px)); font-size: var(--f); }
     #quiz-panel.is-wide { max-width: max(56rem, 56em); }
     .quiz-head { padding: calc(0.75em * var(--s)) 1.25em; }
     #quiz-body { padding: calc(1.6em * var(--s) + 4px) 1.25em; }
     .quiz-scene { font-size: max(0.8em, 11px); line-height: 1.5; font-weight: 700; color: #7A5C43; }
-    .quiz-title { font-size: 1.2em; line-height: 1.5; font-weight: 700; color: #2E2925; margin-top: calc(0.35em * var(--s)); outline: none; }
+    .quiz-title { min-height: var(--th); font-size: 1.2em; line-height: 1.5; font-weight: 700; color: #2E2925; margin-top: calc(0.35em * var(--s)); outline: none; }
     .quiz-options { display: grid; gap: calc(0.7em * var(--s) + 2px); margin-top: calc(1.1em * var(--s) + 2px); }
-    .quiz-option { text-align: left; line-height: 1.5; padding: calc(0.8em * var(--s) + 2px) 1.1em; border: 1px solid #EFE8DC; border-radius: 0.75rem; background: #FFFFFF; color: #2E2925; transition: background-color 0.15s, border-color 0.15s; }
+    .quiz-option { min-height: var(--oh); text-align: left; line-height: 1.5; padding: calc(0.8em * var(--s) + 2px) 1.1em; border: 1px solid #EFE8DC; border-radius: 0.75rem; background: #FFFFFF; color: #2E2925; transition: background-color 0.15s, border-color 0.15s; }
     @media (hover: hover) { .quiz-option:hover { border-color: rgba(122, 92, 67, 0.5); background: #F8F4ED; } }
     .quiz-option.is-selected { border-color: #7A5C43; background: #EFE8DC; }
     .quiz-prev { height: 2.2em; margin-top: calc(0.7em * var(--s)); font-size: max(0.9em, 12px); font-weight: 500; color: #7A5C43; }

@@ -149,37 +149,63 @@ const QUIZ_FIT_LEVELS = [
 
 // 依螢幕大小選擇「不需捲動」的最寬鬆版面；極小的螢幕才保留捲動
 function fitQuiz() {
-  const panel = document.getElementById('quiz-panel');
   const body = document.getElementById('quiz-body');
-  const done = quizStep >= QUIZ_QUESTIONS.length;
-  const fits = () => body.scrollHeight <= body.clientHeight;
-  body.style.minHeight = '';
   const maxFont = window.innerWidth >= 2200 ? 20 : window.innerWidth >= 1600 ? 18 : 16;
+  const levels = QUIZ_FIT_LEVELS.filter(([font]) => font <= maxFont);
+  body.style.minHeight = '';
+  if (quizStep >= QUIZ_QUESTIONS.length) {
+    fitQuizResult(levels);
+    return;
+  }
+  // 優先讓選項高度也一致；放不下時只固定題目高度，避免字太小
+  if (!fitQuizQuestions(levels.filter(([font]) => font >= 14), true)) fitQuizQuestions(levels, false);
+  body.innerHTML = buildQuizQuestionHtml(quizStep);
+}
 
-  for (const [font, space, minImg] of QUIZ_FIT_LEVELS) {
-    if (font > maxFont) continue;
-    panel.style.setProperty('--f', `${font}px`);
-    panel.style.setProperty('--s', space);
-    if (done) {
-      for (let h = Math.max(font, 16) * 18; h >= minImg; h -= 10) {
-        panel.style.setProperty('--ih', `${h}px`);
-        if (fits()) return;
-      }
-    } else {
-      // 十題採用相同的字級與高度，換題時版面才不會忽大忽小
-      let height = 0;
-      const allFit = QUIZ_QUESTIONS.every((_, i) => {
-        body.innerHTML = buildQuizQuestionHtml(i);
-        height = Math.max(height, body.offsetHeight);
-        return fits();
-      });
-      if (allFit) {
-        body.style.minHeight = `${height}px`;
-        break;
-      }
+function setQuizVars(vars) {
+  const panel = document.getElementById('quiz-panel');
+  Object.entries(vars).forEach(([name, value]) => panel.style.setProperty(name, value));
+}
+
+function isQuizFit() {
+  const body = document.getElementById('quiz-body');
+  return body.scrollHeight <= body.clientHeight;
+}
+
+function fitQuizResult(levels) {
+  for (const [font, space, minImg] of levels) {
+    setQuizVars({ '--f': `${font}px`, '--s': space });
+    for (let h = Math.max(font, 16) * 18; h >= minImg; h -= 10) {
+      setQuizVars({ '--ih': `${h}px` });
+      if (isQuizFit()) return;
     }
   }
-  if (!done) body.innerHTML = buildQuizQuestionHtml(quizStep);
+}
+
+// 十題採用相同的字級、題目高度與彈窗高度（以最長的題目為準），換題時選項位置才不會跳動
+function fitQuizQuestions(levels, sameOptionHeight) {
+  const body = document.getElementById('quiz-body');
+  const eachQuestion = check => QUIZ_QUESTIONS.every((_, i) => {
+    body.innerHTML = buildQuizQuestionHtml(i);
+    return check() !== false;
+  });
+  for (const [font, space] of levels) {
+    setQuizVars({ '--f': `${font}px`, '--s': space, '--th': '0px', '--oh': '0px' });
+    let title = 0;
+    let option = 0;
+    eachQuestion(() => {
+      title = Math.max(title, document.getElementById('quiz-title').offsetHeight);
+      body.querySelectorAll('.quiz-option').forEach(el => { option = Math.max(option, el.offsetHeight); });
+    });
+    // offsetHeight 會四捨五入，加 1px 確保每題都套用到相同高度
+    setQuizVars({ '--th': `${title + 1}px`, '--oh': sameOptionHeight ? `${option + 1}px` : '0px' });
+    let height = 0;
+    if (eachQuestion(() => { height = Math.max(height, body.offsetHeight); return isQuizFit(); })) {
+      body.style.minHeight = `${height}px`;
+      return true;
+    }
+  }
+  return false;
 }
 
 function renderQuiz() {
