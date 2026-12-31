@@ -26,7 +26,10 @@
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-6 sm:space-y-10">
 
-    <!-- 2. 預約規則（2×2 身分別卡片，一眼對號入座） -->
+    <!-- 2. 雙院區預約與地圖卡片（無「查看醫師陣容」） -->
+    <section id="booking-branches-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></section>
+
+    <!-- 3. 預約規則（2×2 身分別卡片，一眼對號入座） -->
     <section>
       <h2 class="font-serif text-xl sm:text-2xl font-bold text-brand-wood mb-4">預約掛號規則</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
@@ -84,7 +87,7 @@
       </div>
     </section>
 
-    <!-- 3. 預約查詢 ／ 修改與取消（雙欄帶圖示與色條） -->
+    <!-- 4. 預約查詢 ／ 修改與取消（雙欄帶圖示與色條） -->
     <section class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
       <div class="bg-white rounded-2xl border border-brand-sand border-l-4 border-l-brand-wood p-5 sm:p-6 shadow-sm space-y-2">
         <div class="flex items-center gap-2 text-brand-wood font-bold text-base">
@@ -108,7 +111,7 @@
       </div>
     </section>
 
-    <!-- 4. 保留時間與權益限制（重要提醒醒目區塊＋條列重點） -->
+    <!-- 5. 保留時間與權益限制（重要提醒醒目區塊＋條列重點） -->
     <section>
       <h2 class="font-serif text-xl sm:text-2xl font-bold text-brand-wood mb-4">報到與權益說明</h2>
       <div class="bg-white rounded-2xl border border-brand-sand overflow-hidden shadow-sm">
@@ -140,9 +143,6 @@
         </div>
       </div>
     </section>
-
-    <!-- 5. 雙院區預約與地圖卡片（無「查看醫師陣容」） -->
-    <section id="booking-branches-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></section>
 
   </main>
 
@@ -197,6 +197,7 @@
                   google地圖導航
                 </button>
               </div>
+              <p class="text-xs sm:text-sm text-brand-muted">初診請以電話或現場櫃檯預約</p>
             </div>
 
             <div class="w-full h-64 sm:h-72 bg-brand-sand mt-auto">
