@@ -599,9 +599,9 @@
             ${art.img ? `<img src="${art.img}" class="w-full h-full object-cover">` : `<div class="text-brand-wood/50 font-serif text-sm tracking-widest">安成中醫・衛教專欄<div class="text-[11px] font-sans tracking-normal opacity-80 mt-1">（試算表圖片建議 16:9）</div></div>`}
           </div>
           <div class="p-6 flex-1 flex flex-col">
-            <div class="flex items-center justify-between text-xs mb-3">
-              <span class="px-2.5 py-0.5 rounded-full bg-brand-sage/15 text-brand-sage font-bold">${art.category}</span>
-              <span class="text-brand-muted">${art.date}</span>
+            <div class="flex items-start justify-between gap-2 text-xs mb-3">
+              <div class="flex flex-wrap gap-1.5">${buildArticleTagsHtml(art)}</div>
+              <span class="shrink-0 py-0.5 text-brand-muted">${art.date}</span>
             </div>
             <h3 class="font-serif text-lg font-bold text-brand-ink mb-2 line-clamp-2">${art.title}</h3>
             <p class="text-sm text-brand-muted line-clamp-2 flex-1">${art.summary}</p>

@@ -11,8 +11,8 @@ const PAGES = ['index.html', 'philosophy.html', 'weight-loss.html', 'articles.ht
 const ctx = vm.createContext({ window: {}, document: { addEventListener() {} }, fetch, AbortController, setTimeout, clearTimeout, console, URL });
 vm.runInContext(readFileSync(new URL('js/data.js', ROOT), 'utf8'), ctx);
 await vm.runInContext('syncAllFromGoogleSheets()', ctx);
-const { status, articles, siteUrl, sanitize, decode } = vm.runInContext(
-  '({ status: ARTICLES_STATUS, articles: ARTICLES_DATA, siteUrl: SITE_URL, sanitize: sanitizeText, decode: decodeSanitizedText })', ctx);
+const { status, articles, siteUrl, sanitize, decode, tagsHtml } = vm.runInContext(
+  '({ status: ARTICLES_STATUS, articles: ARTICLES_DATA, siteUrl: SITE_URL, sanitize: sanitizeText, decode: decodeSanitizedText, tagsHtml: buildArticleTagsHtml })', ctx);
 
 // 讀取失敗時不動任何檔案，保留原有網頁
 if (status !== 'ready') {
@@ -23,13 +23,10 @@ if (status !== 'ready') {
 const absolute = path => new URL(path, siteUrl).href;
 const isoDate = id => (id.match(/^\d{4}-\d{2}-\d{2}/) || [''])[0];
 
-// 更多文章：同分類優先，不足三篇再用其他分類的最新文章補滿（articles 已由新到舊排列）
+// 更多文章：相同標籤（主題、科別）越多越優先，相同時較新的在前；不足三篇用其他最新文章補滿（articles 已由新到舊排列）
 function relatedArticles(art) {
-  const others = articles.filter(a => a.id !== art.id);
-  return [
-    ...others.filter(a => a.category === art.category),
-    ...others.filter(a => a.category !== art.category)
-  ].slice(0, 3);
+  const shared = a => a.topics.filter(t => art.topics.includes(t)).length + a.departments.filter(t => art.departments.includes(t)).length;
+  return articles.filter(a => a.id !== art.id).sort((a, b) => shared(b) - shared(a)).slice(0, 3);
 }
 
 function buildPage(art) {
@@ -54,7 +51,7 @@ function buildPage(art) {
     .map(p => `<p class="whitespace-pre-line">${p.trim()}</p>`).join('\n          ');
   const more = relatedArticles(art).map(a => `
         <a href="articles/${a.id}.html" class="bg-white rounded-2xl border border-brand-sand p-5 card-hover block">
-          <div class="text-xs text-brand-muted mb-2">${a.category}${a.rawDate ? `・${a.date}` : ''}</div>
+          <div class="text-xs text-brand-muted mb-2">${[...a.topics, ...a.departments, ...(a.rawDate ? [a.date] : [])].join('・')}</div>
           <div class="font-serif text-base font-bold text-brand-ink">${a.title}</div>
         </a>`).join('');
 
@@ -95,8 +92,8 @@ function buildPage(art) {
 
     <article class="mt-5 bg-white rounded-2xl border border-brand-sand p-6 sm:p-10">
       <div class="flex items-center gap-3 text-xs">
-        <span class="px-3 py-1 rounded-full bg-brand-wood/10 text-brand-wood font-bold">${art.category}</span>${art.rawDate ? `
-        <span class="text-brand-muted">${art.date}</span>` : ''}
+        <div class="flex flex-wrap gap-1.5">${tagsHtml(art, 'px-3 py-1')}</div>${art.rawDate ? `
+        <span class="shrink-0 text-brand-muted">${art.date}</span>` : ''}
         <button type="button" onclick="shareLink(document.querySelector('h1').textContent, window.location.origin + window.location.pathname, this)" class="ml-auto shrink-0 px-3 py-1 rounded-full bg-white border border-brand-sand text-xs font-medium text-brand-wood hover:bg-brand-sand/60 transition">分享</button>
       </div>
       <h1 class="font-serif text-2xl sm:text-3xl font-bold text-brand-ink leading-snug mt-4">${art.title}</h1>${art.img ? `
