@@ -667,14 +667,13 @@ document.addEventListener('keydown', (e) => {
 function renderLayout(activePage) {
   document.body.classList.add('pb-16', 'md:pb-0');
 
-  // 導覽列順序：首頁、診所理念、減重專區、中醫衛教、醫師與門診、院區與交通、（右側）立即預約
+  // 導覽列順序：首頁、診所理念、減重專區、中醫衛教、院所介紹、（右側）立即預約
   const navItems = [
     { id: 'home', label: '首頁', href: 'index.html' },
     { id: 'philosophy', label: '診所理念', href: 'philosophy.html' },
     { id: 'weight-loss', label: '減重專區', href: 'weight-loss.html' },
     { id: 'articles', label: '中醫衛教', href: 'articles.html' },
-    { id: 'doctors', label: '醫師與門診', href: 'doctors.html' },
-    { id: 'contact', label: '院區與交通', href: 'contact.html' }
+    { id: 'clinic', label: '院所介紹', href: 'clinic.html' }
   ];
 
   const headerEl = document.getElementById('site-header');
@@ -739,9 +738,9 @@ function renderLayout(activePage) {
 
       <!-- 手機版底部固定快捷列：採用網站主色系雙色（鼠尾草綠＋木質深棕） -->
       <div class="fixed bottom-0 inset-x-0 z-40 md:hidden shadow-[0_-4px_16px_rgba(46,41,37,0.12)] grid grid-cols-2 divide-x divide-white/20">
-        <a href="contact.html" class="flex flex-col items-center justify-center py-2.5 bg-brand-sage text-white active:opacity-90">
-          <span class="text-xs font-bold">院區與交通</span>
-          <span class="text-[10px] text-white/85">地址 / 地圖導航</span>
+        <a href="clinic.html" class="flex flex-col items-center justify-center py-2.5 bg-brand-sage text-white active:opacity-90">
+          <span class="text-xs font-bold">院所介紹</span>
+          <span class="text-[10px] text-white/85">門診 / 交通資訊</span>
         </a>
         <a href="booking.html" class="flex flex-col items-center justify-center py-2.5 bg-brand-wood text-white active:opacity-90">
           <span class="text-xs font-bold">立即預約</span>
