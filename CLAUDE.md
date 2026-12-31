@@ -9,7 +9,7 @@
 - `js/data.js` 是全站核心：院區資料、試算表同步、讀取狀態提示、安全過濾、
   Tailwind 主題、共用版面與彈窗。修改後六頁都要檢查。
 - `js/quiz.js` 是減重專區的五型體質測驗：題目、計分與彈窗。結果文字取自 weight-loss.html 的「五型體質詳細說明」；
-  同分時全部顯示；作答不儲存、不傳送。
+  同分時最多顯示兩型（優先順序：土、火、水、木、金）；作答不儲存、不傳送。
 - 每頁在 <head> 依序載入 Tailwind CDN、js/data.js，
   並在 #site-header、#site-footer 就緒後呼叫 `renderLayout('頁面id')`。
 

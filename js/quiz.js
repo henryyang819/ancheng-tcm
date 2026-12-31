@@ -1,5 +1,5 @@
 // 五型體質測驗（減重專區彈窗）
-// 題目與計分沿用原測驗：每個選項對應一型，選到該型加 1 分，最高分的類型即為結果；同分時全部顯示。
+// 題目與計分沿用原測驗：每個選項對應一型，選到該型加 1 分，最高分的類型即為結果；同分時最多顯示兩型。
 // 計分規則待診所確認（2026-12-31），確認前如需調整，只改本檔的 QUIZ_QUESTIONS 即可。
 // 作答只在瀏覽器內計算，不會儲存或傳送。
 const QUIZ_QUESTIONS = [
@@ -108,7 +108,8 @@ const QUIZ_QUESTIONS = [
 // 對應 weight-loss.html「五型體質詳細說明」的卡片順序；圖片為 images/body-01～05.gif
 const QUIZ_TYPE_CARDS = ['金', '木', '水', '火', '土'];
 
-// 同分時的顯示順序（與原測驗的優先順序相同）
+// 同分時的優先順序（與原測驗相同）；三型以上同分時，依此順序取前 QUIZ_MAX_RESULTS 型
+const QUIZ_MAX_RESULTS = 2;
 const QUIZ_TIE_ORDER = ['土', '火', '水', '木', '金'];
 
 let quizAnswers = []; // 每題選到的選項序號
@@ -122,7 +123,7 @@ function getQuizResult(answers) {
     scores[type] = (scores[type] || 0) + 1;
   });
   const top = Math.max(...Object.values(scores));
-  return QUIZ_TIE_ORDER.filter(type => scores[type] === top);
+  return QUIZ_TIE_ORDER.filter(type => scores[type] === top).slice(0, QUIZ_MAX_RESULTS);
 }
 
 // 說明文字直接取自頁面上的「五型體質詳細說明」，避免同一段文字寫兩份
