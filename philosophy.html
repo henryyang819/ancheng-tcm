@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>診所理念｜安成中醫診所</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/data.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #FAF7F2; color: #2E2925; }
+    .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 28px -8px rgba(122, 92, 67, 0.14); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <header id="site-header" class="sticky top-0 z-40 bg-brand-bg/95 backdrop-blur border-b border-brand-sand"></header>
+
+  <!-- 頁首 Banner（底圖 images/philosophy-banner.jpg，建議 16:9，1920×1080 px） -->
+  <section class="relative w-full aspect-[16/9] md:aspect-auto md:h-[52vh] md:min-h-[400px] overflow-hidden bg-gradient-to-br from-[#3A312A] via-[#4A3D32] to-[#2E2925] border-b border-brand-sand flex items-center justify-center">
+    <img src="images/philosophy-banner.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+    <div class="absolute inset-0 bg-[#2E2925]/50"></div>
+    <h1 class="relative font-serif font-bold text-white flex flex-col md:flex-row items-center gap-3 md:gap-7 px-4 [text-shadow:0_2px_12px_rgba(46,41,37,0.45)]">
+      <span class="text-[28px] md:text-4xl lg:text-5xl tracking-[0.2em] mr-[-0.2em] md:mr-0 whitespace-nowrap">安成中醫</span>
+      <span aria-hidden="true" class="w-14 md:w-16 lg:w-28 h-px bg-white/80"></span>
+      <span class="text-lg md:text-2xl lg:text-3xl font-medium tracking-[0.15em] whitespace-nowrap">身心調理．靜心之地</span>
+    </h1>
+  </section>
+
+  <!-- 使命、承諾、品質 -->
+  <section class="py-6 sm:py-12 max-w-5xl mx-auto px-6">
+    <div class="divide-y divide-brand-wood/20">
+      <div class="py-8 sm:py-12 md:grid md:grid-cols-12 md:items-center md:gap-8">
+        <div class="md:col-span-4 flex items-baseline gap-3 md:block">
+          <h2 class="font-serif text-[28px] sm:text-4xl font-bold tracking-[0.2em] text-brand-wood">使命</h2>
+          <span class="text-xs tracking-[0.25em] text-brand-muted uppercase font-semibold md:block md:mt-2">Mission</span>
+        </div>
+        <p class="md:col-span-8 font-serif text-base sm:text-xl text-brand-ink leading-loose sm:leading-loose mt-3 md:mt-0">給病友最真心的關懷與最完善的醫療診治計劃，是我們的終極使命。</p>
+      </div>
+      <div class="py-8 sm:py-12 md:grid md:grid-cols-12 md:items-center md:gap-8">
+        <div class="md:col-span-4 flex items-baseline gap-3 md:block">
+          <h2 class="font-serif text-[28px] sm:text-4xl font-bold tracking-[0.2em] text-brand-wood">承諾</h2>
+          <span class="text-xs tracking-[0.25em] text-brand-muted uppercase font-semibold md:block md:mt-2">Commitment</span>
+        </div>
+        <p class="md:col-span-8 font-serif text-base sm:text-xl text-brand-ink leading-loose sm:leading-loose mt-3 md:mt-0">提供體貼入微的醫療照護與完善齊全的設備，營造舒適清新與安心的環境，是我們的承諾。</p>
+      </div>
+      <div class="py-8 sm:py-12 md:grid md:grid-cols-12 md:items-center md:gap-8">
+        <div class="md:col-span-4 flex items-baseline gap-3 md:block">
+          <h2 class="font-serif text-[28px] sm:text-4xl font-bold tracking-[0.2em] text-brand-wood">品質</h2>
+          <span class="text-xs tracking-[0.25em] text-brand-muted uppercase font-semibold md:block md:mt-2">Quality</span>
+        </div>
+        <p class="md:col-span-8 font-serif text-base sm:text-xl text-brand-ink leading-loose sm:leading-loose mt-3 md:mt-0">我們秉持『專業、謙和、尊重』精神，提供高品質的醫療照護計劃。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三大核心理念（手機版左右滑動、電腦版橫向三欄並列） -->
+  <section class="py-10 sm:py-20 bg-white/60 border-t border-brand-sand">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-12">
+      <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Our Philosophy</span>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">安成中醫的三大核心價值</h2>
+      <p class="md:hidden text-xs text-brand-muted/80 mt-2">← 左右滑動瀏覽 →</p>
+    </div>
+
+    <div class="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-2 md:pb-0">
+      <div class="w-[82%] shrink-0 snap-center md:w-auto bg-white p-6 sm:p-8 rounded-2xl border border-brand-sand card-hover">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-brand-sand flex items-center justify-center text-brand-wood font-serif font-bold text-lg sm:text-xl mb-4 sm:mb-5">專</div>
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">專業 Vocational</h3>
+        <p class="text-brand-muted text-sm leading-relaxed mt-2.5 sm:mt-3">結合中醫四診辨證與現代醫學觀點，針對不同年齡層與體質差異，擬定個人化調理方案。</p>
+      </div>
+      <div class="w-[82%] shrink-0 snap-center md:w-auto bg-white p-6 sm:p-8 rounded-2xl border border-brand-sand card-hover">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-brand-sand flex items-center justify-center text-brand-wood font-serif font-bold text-lg sm:text-xl mb-4 sm:mb-5">謙</div>
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">謙和 Modesty</h3>
+        <p class="text-brand-muted text-sm leading-relaxed mt-2.5 sm:mt-3">親切傾聽每一位病患的身體不適與生活作息，用淺顯易懂的說明取代艱澀醫學術語。</p>
+      </div>
+      <div class="w-[82%] shrink-0 snap-center md:w-auto bg-white p-6 sm:p-8 rounded-2xl border border-brand-sand card-hover">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-brand-sand flex items-center justify-center text-brand-wood font-serif font-bold text-lg sm:text-xl mb-4 sm:mb-5">尊</div>
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">尊重 Respect</h3>
+        <p class="text-brand-muted text-sm leading-relaxed mt-2.5 sm:mt-3">重視診間隱私與就診舒適度，尊重每位患者的身體感受與治療步調，建立長久信賴。</p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+
+  <script>
+    renderLayout('philosophy');
+  </script>
+</body>
+</html>
