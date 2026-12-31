@@ -211,7 +211,7 @@
           五型體質詳細說明
           <span class="text-xs transition-transform group-open:rotate-180" aria-hidden="true">▼</span>
         </summary>
-        <div class="grid grid-cols-1 lg:grid-cols-5 gap-3 lg:gap-5 mt-5">
+        <div id="body-type-details" class="grid grid-cols-1 lg:grid-cols-5 gap-3 lg:gap-5 mt-5">
           <div class="bg-white rounded-2xl border border-brand-sand p-5">
             <h4 class="font-serif text-lg font-bold text-brand-ink">金行人<span class="block text-sm text-brand-wood mt-0.5">經絡壅塞型</span></h4>
             <p class="text-xs font-medium text-brand-ink leading-relaxed mt-2">體力差、臉色蒼白、容易頭暈</p>
@@ -240,17 +240,17 @@
         </div>
       </details>
 
-      <!-- 體質測驗（外部網站，開新分頁；測驗平台已關閉嵌入，不可改用 iframe。請用 /quiz/ 正式網址，/preview/ 不會記錄填答） -->
-      <div class="mt-8 sm:mt-10 bg-white rounded-2xl border border-brand-sand shadow-sm p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-5 md:gap-8 text-center md:text-left">
+      <!-- 體質測驗（題目、計分與彈窗內容在 js/quiz.js） -->
+      <div id="quiz" class="mt-8 sm:mt-10 bg-white rounded-2xl border border-brand-sand shadow-sm p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-5 md:gap-8 text-center md:text-left">
         <div>
           <h3 class="font-serif text-lg min-[360px]:text-xl sm:text-2xl font-bold text-brand-ink leading-snug">你是哪一型？<br class="sm:hidden" />3 分鐘測出你的五型體質</h3>
           <p class="text-sm text-brand-muted mt-2">一起來測測看吧！</p>
           <p class="text-xs text-brand-muted/80 mt-2">結果僅供參考，實際體質請由醫師診斷。</p>
         </div>
-        <a href="https://ooopenlab.cc/quiz/8is5BRQoZJqOg61ucKTQ" target="_blank" rel="noopener noreferrer"
-           class="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-brand-wood text-white text-base font-bold shadow-sm hover:opacity-90 transition">
-          開始測驗<span aria-hidden="true">→</span><span class="sr-only">（開新分頁）</span>
-        </a>
+        <button type="button" id="quiz-open" onclick="openQuiz()"
+                class="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-brand-wood text-white text-base font-bold shadow-sm hover:opacity-90 transition">
+          開始測驗<span aria-hidden="true">→</span>
+        </button>
       </div>
     </div>
   </section>
@@ -270,6 +270,18 @@
     </div>
   </section>
 
+  <!-- 體質測驗彈窗（內容由 js/quiz.js 產生；點背景不關閉，避免作答中誤觸） -->
+  <div id="quiz-modal" role="dialog" aria-modal="true" aria-label="五型體質測驗" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-brand-bg max-w-2xl w-full max-h-[min(90dvh,100%)] rounded-2xl overflow-hidden flex flex-col shadow-2xl border border-brand-sand lb-animate">
+      <div class="px-5 sm:px-6 py-3 bg-white flex items-center justify-between gap-3 shrink-0">
+        <span id="quiz-progress-text" class="text-sm font-bold text-brand-wood"></span>
+        <button type="button" onclick="closeQuiz()" aria-label="關閉測驗" class="w-9 h-9 rounded-full bg-brand-sand/80 hover:bg-brand-sand text-brand-ink flex items-center justify-center text-xl leading-none shrink-0 transition">&times;</button>
+      </div>
+      <div class="h-1 bg-brand-sand shrink-0"><div id="quiz-progress-bar" class="h-full bg-brand-wood transition-all duration-300" style="width:0"></div></div>
+      <div id="quiz-body" class="p-5 sm:p-8 overflow-y-auto"></div>
+    </div>
+  </div>
+
   <!-- 案例放大燈箱 Modal -->
   <div id="case-lightbox" onclick="closeCaseLightbox(event)" class="hidden fixed inset-0 z-50 bg-[#2E2925]/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8">
     <button type="button" onclick="closeCaseLightbox()" aria-label="關閉放大視窗" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-brand-ink text-2xl leading-none font-light shadow-lg flex items-center justify-center transition cursor-pointer">×</button>
@@ -282,6 +294,7 @@
 
   <footer id="site-footer"></footer>
 
+  <script src="js/quiz.js"></script>
   <script>
     renderLayout('weight-loss');
 
