@@ -27,11 +27,11 @@
         <p class="text-sm text-brand-muted mt-1">由安成中醫醫師團隊撰寫的日常體質調養與節氣保健知識</p>
       </div>
 
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div id="filter-group" class="flex flex-wrap gap-2"></div>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div id="filter-group" class="space-y-3"></div>
 
         <input type="text" id="search-input" oninput="renderList()" placeholder="搜尋衛教關鍵字..." 
-               class="px-4 py-2 rounded-full bg-white border border-brand-wood/20 text-sm focus:outline-none focus:border-brand-wood w-full sm:w-64">
+               class="px-4 py-2 rounded-full bg-white border border-brand-wood/20 text-sm focus:outline-none focus:border-brand-wood w-full md:w-64 shrink-0">
       </div>
     </div>
   </section>
@@ -45,8 +45,8 @@
   <div id="article-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white max-w-2xl w-full max-h-[min(85vh,100%)] rounded-2xl overflow-hidden flex flex-col shadow-2xl">
       <div class="px-6 py-4 border-b border-brand-sand flex items-center justify-between bg-brand-bg">
-        <span id="modal-category" class="px-3 py-1 rounded-full bg-brand-wood/10 text-brand-wood text-xs font-bold">分類</span>
-        <div class="flex items-center gap-4">
+        <div id="modal-tags" class="flex flex-wrap gap-1.5 text-xs"></div>
+        <div class="flex items-center gap-4 shrink-0">
           <button type="button" onclick="shareArticle(this)" class="px-3 py-1 rounded-full bg-white border border-brand-sand text-xs font-medium text-brand-wood hover:bg-brand-sand/60 transition">分享</button>
           <button onclick="closeModal()" class="text-brand-muted hover:text-brand-ink text-2xl leading-none">&times;</button>
         </div>
@@ -67,26 +67,36 @@
 
   <script>
     renderLayout('articles');
-    let currentCategory = '全部';
+    // 兩組標籤：主題（試算表「分類」欄）與科別，可同時各選一個
+    const TAG_GROUPS = [
+      { key: 'topics', label: '主題' },
+      { key: 'departments', label: '科別' }
+    ];
+    const selectedTags = { topics: '', departments: '' }; // 空字串代表「全部」
 
-    // 分類按鈕依試算表自動產生：常用分類固定在前，新分類依出現順序接在後面
-    const CATEGORY_ORDER = ['節氣養生', '婦兒調理', '筋骨保健'];
-
+    // 按鈕依試算表自動產生：照 Tags 分頁順序，未列在 Tags 的接在後面；沒有文章的標籤不顯示
     function renderCategoryButtons() {
-      const used = [...new Set([...ARTICLES_DATA].reverse().map(a => decodeSanitizedText(a.category)))];
-      const cats = ['全部', ...CATEGORY_ORDER.filter(c => used.includes(c)), ...used.filter(c => c !== '全部' && !CATEGORY_ORDER.includes(c))];
-      if (!cats.includes(currentCategory)) currentCategory = '全部';
-
-      document.getElementById('filter-group').innerHTML = cats.map(cat => `
-        <button type="button" data-category="${sanitizeText(cat)}" onclick="setCategory(this.dataset.category)"
-                class="cat-btn px-4 py-1.5 rounded-full text-sm font-medium ${cat === currentCategory
-                  ? 'bg-brand-wood text-white'
-                  : 'bg-white border border-brand-sand text-brand-muted hover:text-brand-ink'}">${sanitizeText(cat)}</button>
-      `).join('');
+      document.getElementById('filter-group').innerHTML = TAG_GROUPS.map(({ key, label }) => {
+        const used = [...new Set([...ARTICLES_DATA].reverse().flatMap(a => a[key]))];
+        if (!used.includes(selectedTags[key])) selectedTags[key] = '';
+        if (used.length === 0) return '';
+        const tags = [...new Set([...TAG_ORDER[key].filter(t => used.includes(t)), ...used])];
+        // 標籤文字已經過 sanitizeText，可直接放進 HTML
+        return `
+        <div class="flex items-start gap-3" role="group" aria-label="${label}">
+          <span class="shrink-0 py-1.5 text-sm font-bold text-brand-wood">${label}</span>
+          <div class="flex flex-wrap gap-2">${['', ...tags].map(tag => `
+            <button type="button" data-group="${key}" data-tag="${tag}" aria-pressed="${tag === selectedTags[key]}" onclick="setTag(this.dataset.group, this.dataset.tag)"
+                    class="cat-btn px-4 py-1.5 rounded-full text-sm font-medium border ${tag === selectedTags[key]
+                      ? 'bg-brand-wood border-brand-wood text-white'
+                      : 'bg-white border-brand-sand text-brand-muted hover:text-brand-ink'}">${tag || '全部'}</button>`).join('')}
+          </div>
+        </div>`;
+      }).join('');
     }
 
-    function setCategory(cat) {
-      currentCategory = cat;
+    function setTag(key, tag) {
+      selectedTags[key] = sanitizeText(tag); // dataset 取出的是原始符號，轉回與文章標籤相同的格式
       renderCategoryButtons();
       renderList();
     }
@@ -98,11 +108,11 @@
     }
 
     function renderList() {
-      // 比對標題、分類、摘要與內文；以空格分開多個關鍵字時，須全部符合
+      // 比對標題、標籤、摘要與內文；以空格分開多個關鍵字時，須全部符合
       const keywords = document.getElementById('search-input').value.toLowerCase().split(/\s+/).filter(Boolean);
-      const searchText = a => [a.title, a.category, a.summary, a.content].map(t => decodeSanitizedText(t || '')).join('\n').toLowerCase();
+      const searchText = a => [a.title, ...a.topics, ...a.departments, a.summary, a.content].map(t => decodeSanitizedText(t || '')).join('\n').toLowerCase();
       const filtered = ARTICLES_DATA.map((item, originalIdx) => ({ ...item, originalIdx }))
-        .filter(a => (currentCategory === '全部' || decodeSanitizedText(a.category) === currentCategory))
+        .filter(a => TAG_GROUPS.every(({ key }) => !selectedTags[key] || a[key].includes(selectedTags[key])))
         .filter(a => { const text = keywords.length ? searchText(a) : ''; return keywords.every(k => text.includes(k)); });
 
       const grid = document.getElementById('articles-grid');
@@ -124,9 +134,9 @@
             }
           </div>
           <div class="p-6 flex-1 flex flex-col">
-            <div class="flex items-center justify-between text-xs mb-3">
-              <span class="px-2.5 py-0.5 rounded-full bg-brand-sage/15 text-brand-sage font-bold">${art.category}</span>
-              <span class="text-brand-muted">${art.date}</span>
+            <div class="flex items-start justify-between gap-2 text-xs mb-3">
+              <div class="flex flex-wrap gap-1.5">${buildArticleTagsHtml(art)}</div>
+              <span class="shrink-0 py-0.5 text-brand-muted">${art.date}</span>
             </div>
             <h3 class="font-serif text-lg font-bold text-brand-ink mb-2 line-clamp-2">${art.title}</h3>
             <p class="text-sm text-brand-muted line-clamp-3 mb-4 flex-1">${art.summary}</p>
@@ -155,7 +165,7 @@
       const art = ARTICLES_DATA[idx];
       if (!art) return;
       modalArticleId = art.id;
-      document.getElementById('modal-category').textContent = decodeSanitizedText(art.category);
+      document.getElementById('modal-tags').innerHTML = buildArticleTagsHtml(art, 'px-3 py-1');
       document.getElementById('modal-date').textContent = decodeSanitizedText(art.date);
       document.getElementById('modal-title').textContent = decodeSanitizedText(art.title);
       document.getElementById('modal-content').textContent = decodeSanitizedText(art.content);

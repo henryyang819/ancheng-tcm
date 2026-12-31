@@ -65,6 +65,8 @@ const BRANCH_META = {
 let DOCTORS_DATA = { nanzi: [], dachang: [] };
 let SCHEDULE_DATA = { nanzi: [], dachang: [] };
 let ARTICLES_DATA = [];
+// 文章標籤的排列順序（取自試算表 Tags 分頁；讀不到時改依文章出現順序）
+let TAG_ORDER = { topics: [], departments: [] };
 
 // 各分頁讀取狀態：loading（讀取中）／ready（已取得）／error（讀取失敗）
 let DOCTORS_STATUS = 'loading';
@@ -114,6 +116,20 @@ function sanitizeImageUrl(url) {
     return trimmed;
   }
   return '';
+}
+
+// 一格可填多個標籤，以逗號、頓號或換行分隔（試算表下拉選單複選時會自動以逗號分隔）
+function splitTags(str) {
+  return [...new Set((str || '').split(/[,，、\n]+/).map(t => t.trim()).filter(Boolean))];
+}
+
+// 文章的主題與科別標籤（標籤文字已經過 sanitizeText）
+function buildArticleTagsHtml(art, sizeClass = 'px-2.5 py-0.5') {
+  const badge = (tag, color) => `<span class="${sizeClass} rounded-full font-bold ${color}">${tag}</span>`;
+  return [
+    ...art.topics.map(t => badge(t, 'bg-brand-sage/15 text-brand-sage')),
+    ...art.departments.map(t => badge(t, 'bg-brand-wood/10 text-brand-wood'))
+  ].join('');
 }
 
 // 文章連結代號：以日期產生（例：2026-12-04），同一天第二篇起加 -2、-3
@@ -210,25 +226,35 @@ async function syncAllFromGoogleSheets(onCompleteCallback) {
   if (ARTICLES_STATUS !== 'ready') ARTICLES_STATUS = 'loading';
 
   try {
-    const [artRows, docRows, schRows] = await Promise.all([
+    const [artRows, docRows, schRows, tagRows] = await Promise.all([
       fetchSheetTab('Articles').catch(() => []),
       fetchSheetTab('Doctors').catch(() => []),
-      fetchSheetTab('Schedule').catch(() => [])
+      fetchSheetTab('Schedule').catch(() => []),
+      fetchSheetTab('Tags').catch(() => [])
     ]);
+
+    // 分頁不存在時 Google 會回傳其他分頁，因此確認欄位相符才採用
+    if (tagRows.length > 0 && tagRows.every(r => !('院區' in r) && !('標題' in r))) {
+      TAG_ORDER = {
+        topics: tagRows.flatMap(r => splitTags(r['分類'])),
+        departments: tagRows.flatMap(r => splitTags(r['科別']))
+      };
+    }
 
     if (artRows.length > 0) {
       const validArts = artRows
-        .filter(r => (r['標題'] || r['col_2']) && (r['標題'] || r['col_2']) !== '標題')
+        .filter(r => (r['標題'] || r['col_3']) && (r['標題'] || r['col_3']) !== '標題')
         .map(r => {
-          const title = r['標題'] || r['col_2'] || '';
-          const content = r['內文'] || r['col_4'] || '';
-          const rawImg = r['圖片網址'] || r['col_5'] || '';
+          const title = r['標題'] || r['col_3'] || '';
+          const content = r['內文'] || r['col_5'] || '';
+          const rawImg = r['圖片網址'] || r['col_6'] || '';
           return {
             rawDate: r['日期'] || r['col_0'] || '',
             date: r['日期'] || r['col_0'] || new Date().toISOString().slice(0, 10),
-            category: r['分類'] || r['col_1'] || '節氣養生',
+            topics: splitTags(r['分類'] || r['col_1']),
+            departments: splitTags(r['科別'] || r['col_2']),
             title: title,
-            summary: r['摘要'] || r['col_3'] || (content ? sanitizeText(decodeSanitizedText(content).slice(0, 60)) + '...' : ''),
+            summary: r['摘要'] || r['col_4'] || (content ? sanitizeText(decodeSanitizedText(content).slice(0, 60)) + '...' : ''),
             content: content,
             img: sanitizeImageUrl(rawImg)
           };
