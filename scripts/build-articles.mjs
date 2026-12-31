@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const ROOT = new URL('../', import.meta.url);
 const OUT = new URL('articles/', ROOT);
-const PAGES = ['index.html', 'philosophy.html', 'weight-loss.html', 'articles.html', 'doctors.html', 'contact.html', 'booking.html'];
+const PAGES = ['index.html', 'philosophy.html', 'weight-loss.html', 'articles.html', 'clinic.html', 'booking.html'];
 
 const ctx = vm.createContext({ window: {}, document: { addEventListener() {} }, fetch, AbortController, setTimeout, clearTimeout, console, URL });
 vm.runInContext(readFileSync(new URL('js/data.js', ROOT), 'utf8'), ctx);

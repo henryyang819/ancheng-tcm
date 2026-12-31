@@ -4,10 +4,10 @@
 
 ## 架構
 - 純靜態網站：HTML + 原生 JavaScript + Tailwind CDN，無套件管理；除文章獨立網頁外無建置步驟。
-- 頁面：index（首頁）、philosophy（診所理念）、weight-loss（減重）、articles（衛教）、doctors（醫師與門診）、
-  contact（院區與交通）、booking（預約）。
+- 頁面：index（首頁）、philosophy（診所理念）、weight-loss（減重）、articles（衛教）、clinic（院所介紹：院區、醫師、門診表、交通）、
+  booking（預約）。doctors.html、contact.html 只負責把舊連結轉到 clinic.html，不可刪除。
 - `js/data.js` 是全站核心：院區資料、試算表同步、讀取狀態提示、安全過濾、
-  Tailwind 主題、共用版面與彈窗。修改後七頁都要檢查。
+  Tailwind 主題、共用版面與彈窗。修改後六頁都要檢查。
 - 每頁在 <head> 依序載入 Tailwind CDN、js/data.js，
   並在 #site-header、#site-footer 就緒後呼叫 `renderLayout('頁面id')`。
 
@@ -88,7 +88,7 @@
 ## 修改與檢查
 - 只改被要求的部分，不順手重構。
 - 本機預覽：`python3 -m http.server 8000`
-- 修改後檢查七頁的手機（390px）與電腦（1280px）版面及主控台錯誤，
+- 修改後檢查六頁的手機（390px）與電腦（1280px）版面及主控台錯誤，
   並測試試算表讀取成功與失敗兩種情況。
 
 ## 開發階段說明
@@ -99,7 +99,7 @@
 ## 待處理問題（先記錄，未經使用者要求不修改）
 - 好評案例可能有醫療廣告法規疑慮，上傳案例前需先確認。
 - 使用 Tailwind 線上開發版，不建議用於正式網站。
-- 主要七頁缺少搜尋描述、分享縮圖設定；全站缺少網站圖示。
+- 主要六頁缺少搜尋描述、分享縮圖設定；全站缺少網站圖示。
 - 地址、電話、LINE 在首頁另外寫死一份。
 - .DS_Store 被提交、沒有 README、頁尾註解顏色寫錯。
 
