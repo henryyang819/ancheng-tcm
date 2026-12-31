@@ -697,49 +697,11 @@ function renderLayout(activePage) {
 
   const footerEl = document.getElementById('site-footer');
   if (footerEl) {
-    const nanziLineBtn = BRANCH_META.nanzi.lineUrl
-      ? `<a href="${BRANCH_META.nanzi.lineUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg bg-[#06C755] hover:opacity-90 text-xs font-bold text-white transition">LINE 預約</a>`
-      : `<span class="px-4 py-2.5 rounded-lg bg-white/5 text-xs text-[#9E958C] border border-white/10">LINE 籌備中</span>`;
-
-    const dachangLineBtn = BRANCH_META.dachang.lineUrl
-      ? `<a href="${BRANCH_META.dachang.lineUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg bg-[#06C755] hover:opacity-90 text-xs font-bold text-white transition">LINE 預約</a>`
-      : `<span class="px-4 py-2.5 rounded-lg bg-white/5 text-xs text-[#9E958C] border border-white/10">LINE 籌備中</span>`;
-
     footerEl.innerHTML = `
-      <div class="bg-[#2E2925] text-[#EAE3D9] pt-8 md:pt-14 pb-10">
+      <div class="bg-[#2E2925] text-[#EAE3D9] pt-8 md:pt-10 pb-10">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
-          <!-- 雙院區深色資訊卡片：手機版隱藏（避免與底部快捷列重複），電腦版（md 以上）維持顯示 -->
-          <div class="hidden md:grid md:grid-cols-2 gap-6 sm:gap-8 pb-10 border-b border-white/10">
-            <div class="bg-white/5 p-6 rounded-2xl border border-white/10 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <h3 class="font-serif text-lg font-bold text-white">安成中醫診所｜楠梓院</h3>
-                <span class="text-xs px-2.5 py-0.5 rounded bg-brand-wood text-white">楠梓院</span>
-              </div>
-              <p class="text-sm text-[#C7BEB5]">地址：高雄市楠梓區清豐二路320號</p>
-              <p class="text-sm text-[#C7BEB5]">電話：<a href="tel:073551550" class="text-white underline">07-3551550</a></p>
-              <div class="pt-2 flex flex-wrap gap-2.5">
-                ${nanziLineBtn}
-                <button type="button" onclick="openScheduleModal('nanzi')" class="px-4 py-2.5 rounded-lg bg-brand-wood hover:bg-brand-woodLight text-xs text-white transition">楠梓院門診表</button>
-                <button type="button" onclick="openMapModal('nanzi')" class="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white transition">google地圖導航</button>
-              </div>
-            </div>
-
-            <div class="bg-white/5 p-6 rounded-2xl border border-white/10 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <h3 class="font-serif text-lg font-bold text-white">安成中醫診所｜大昌院</h3>
-                <span class="text-xs px-2.5 py-0.5 rounded bg-brand-sage text-white">大昌院</span>
-              </div>
-              <p class="text-sm text-[#C7BEB5]">地址：高雄市三民區大昌二路101號</p>
-              <p class="text-sm text-[#C7BEB5]">電話：<a href="tel:073955101" class="text-white underline">07-3955101</a></p>
-              <div class="pt-2 flex flex-wrap gap-2.5">
-                ${dachangLineBtn}
-                <button type="button" onclick="openScheduleModal('dachang')" class="px-4 py-2.5 rounded-lg bg-brand-sage hover:opacity-90 text-xs text-white transition">大昌院門診表</button>
-                <button type="button" onclick="openMapModal('dachang')" class="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white transition">google地圖導航</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="md:pt-8 flex flex-col sm:flex-row items-center sm:items-end justify-between text-xs text-[#9E958C] gap-3 text-center sm:text-left">
+          <!-- 手機版衛教聲明在上、版權在下；sm 以上左右並排 -->
+          <div class="flex flex-col-reverse sm:flex-row items-center sm:items-end justify-between text-xs text-[#9E958C] gap-3 text-center sm:text-left">
             <div class="space-y-1">
               <div>© 2026 安成中醫診所 An Cheng TCM. All Rights Reserved.</div>
               <div>和捷關鍵資訊股份有限公司開發</div>
