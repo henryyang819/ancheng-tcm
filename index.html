@@ -130,34 +130,80 @@
     <div id="hero-dots" class="absolute bottom-2.5 md:bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 md:gap-2"></div>
   </section>
 
-  <!-- 三大核心理念（手機版左右滑動、電腦版橫向三欄並列） -->
-  <section class="py-10 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-12">
-      <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Our Philosophy</span>
-      <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">安成中醫的三大核心價值</h2>
-      <p class="md:hidden text-xs text-brand-muted/80 mt-2">← 左右滑動瀏覽 →</p>
+  <!-- 望聞問切・辨證論治 -->
+  <section class="pt-14 sm:pt-24 pb-10 sm:pb-16 max-w-6xl mx-auto px-4 sm:px-6">
+    <h2 aria-label="望聞問切・辨證論治" class="font-serif text-brand-ink text-center">
+      <span aria-hidden="true" class="relative flex justify-between max-w-[19rem] sm:max-w-xl mx-auto">
+        <span class="absolute left-8 right-8 top-1/2 h-px bg-brand-sage"></span>
+        <span class="relative w-16 h-16 sm:w-24 sm:h-24 rounded-full border border-brand-sage bg-brand-bg flex items-center justify-center text-[28px] sm:text-[42px] font-bold text-brand-wood">望</span>
+        <span class="relative w-16 h-16 sm:w-24 sm:h-24 rounded-full border border-brand-sage bg-brand-bg flex items-center justify-center text-[28px] sm:text-[42px] font-bold text-brand-wood">聞</span>
+        <span class="relative w-16 h-16 sm:w-24 sm:h-24 rounded-full border border-brand-sage bg-brand-bg flex items-center justify-center text-[28px] sm:text-[42px] font-bold text-brand-wood">問</span>
+        <span class="relative w-16 h-16 sm:w-24 sm:h-24 rounded-full border border-brand-sage bg-brand-bg flex items-center justify-center text-[28px] sm:text-[42px] font-bold text-brand-wood">切</span>
+      </span>
+      <span aria-hidden="true" class="flex items-center justify-center gap-4 sm:gap-6 mt-7 sm:mt-10">
+        <span class="w-8 sm:w-20 h-px bg-brand-wood/40"></span>
+        <span class="text-2xl sm:text-[34px] font-bold tracking-[0.35em] mr-[-0.35em]">辨證論治</span>
+        <span class="w-8 sm:w-20 h-px bg-brand-wood/40"></span>
+      </span>
+    </h2>
+  </section>
+
+  <!-- 中醫五型肥胖常見體質（線條版；圖卡動畫版在 weight-loss.html，文字須一致） -->
+  <section class="pt-6 sm:pt-8 pb-12 sm:pb-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-10">
+      <span class="text-xs tracking-[0.25em] text-brand-wood uppercase font-semibold">Body Types</span>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">中醫五型肥胖常見體質</h2>
     </div>
 
-    <div class="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-2 md:pb-0">
-      <div class="w-[82%] shrink-0 snap-center md:w-auto bg-white p-6 sm:p-8 rounded-2xl border border-brand-sand card-hover">
-        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-brand-sand flex items-center justify-center text-brand-wood font-serif font-bold text-lg sm:text-xl mb-4 sm:mb-5">專</div>
-        <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">專業 Vocational</h3>
-        <p class="text-brand-muted text-sm leading-relaxed mt-2.5 sm:mt-3">結合中醫四診辨證與現代醫學觀點，針對不同年齡層與體質差異，擬定個人化調理方案。</p>
-      </div>
-      <div class="w-[82%] shrink-0 snap-center md:w-auto bg-white p-6 sm:p-8 rounded-2xl border border-brand-sand card-hover">
-        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-brand-sand flex items-center justify-center text-brand-wood font-serif font-bold text-lg sm:text-xl mb-4 sm:mb-5">謙</div>
-        <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">謙和 Modesty</h3>
-        <p class="text-brand-muted text-sm leading-relaxed mt-2.5 sm:mt-3">親切傾聽每一位病患的身體不適與生活作息，用淺顯易懂的說明取代艱澀醫學術語。</p>
-      </div>
-      <div class="w-[82%] shrink-0 snap-center md:w-auto bg-white p-6 sm:p-8 rounded-2xl border border-brand-sand card-hover">
-        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-brand-sand flex items-center justify-center text-brand-wood font-serif font-bold text-lg sm:text-xl mb-4 sm:mb-5">尊</div>
-        <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">尊重 Respect</h3>
-        <p class="text-brand-muted text-sm leading-relaxed mt-2.5 sm:mt-3">重視診間隱私與就診舒適度，尊重每位患者的身體感受與治療步調，建立長久信賴。</p>
-      </div>
+    <ul class="border-y border-brand-wood/30 divide-y divide-brand-wood/20 lg:divide-y-0 lg:divide-x lg:grid lg:grid-cols-5">
+      <li class="flex items-center gap-5 py-5 px-1 sm:px-6 lg:block lg:px-5 lg:py-9 lg:text-center">
+        <svg class="w-28 sm:w-32 lg:w-full lg:max-w-[170px] shrink-0 lg:mx-auto" viewBox="110 28 264 260" fill="none" stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M300 128C298 70 285 54 262 54C230 54 222 80 196 96C155 120 138 155 138 192C138 245 180 279 232 279L256 275"/><path d="M304 130C292 126 292 142 280 144C262 146 240 138 228 142C216 150 224 166 232 171C220 178 220 196 232 202C256 212 290 210 308 200C318 194 316 180 312 174C318 160 318 136 304 130Z"/><path d="M232 171C256 182 290 184 312 174"/><path d="M252 210C258 235 254 255 257 274C268 282 290 281 299 272C288 266 288 240 288 209"/><path d="M312 200C320 225 304 240 312 268C308 274 303 273 299 272"/><path d="M253 88L266 95L252 101"/><path d="M291 93L278 100L290 106"/><path d="M256 114Q268 109 279 116"/><path d="M157 177V204H187M193 210V222H171V235M177 241H190V252H208V241H219" stroke="#D1A6A1" stroke-dasharray="7 7" stroke-width="4"/><circle cx="157" cy="171" r="5.5" stroke="#D1A6A1" stroke-width="4"/><circle cx="193" cy="204" r="5.5" stroke="#D1A6A1" stroke-width="4"/><circle cx="171" cy="241" r="5.5" stroke="#D1A6A1" stroke-width="4"/><circle cx="225" cy="241" r="5.5" stroke="#D1A6A1" stroke-width="4"/></svg>
+        <div class="min-w-0 lg:mt-5">
+          <span class="text-xs tracking-[0.2em] text-brand-wood font-medium">金行人</span>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink mt-0.5">經絡壅塞型</h3>
+          <p class="text-xs sm:text-[13px] text-brand-muted leading-relaxed mt-1.5">體力差、臉色蒼白、容易頭暈</p>
+        </div>
+      </li>
+      <li class="flex items-center gap-5 py-5 px-1 sm:px-6 lg:block lg:px-5 lg:py-9 lg:text-center">
+        <svg class="w-28 sm:w-32 lg:w-full lg:max-w-[170px] shrink-0 lg:mx-auto" viewBox="110 28 264 260" fill="none" stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M247 38C222 38 212 56 208 84C204 104 188 112 180 124C156 150 148 170 149 190C152 232 190 258 247 258C304 258 342 232 345 190C345 170 338 150 314 124C306 112 290 104 286 84C282 56 272 38 247 38Z"/><path d="M182 112C172 108 168 102 170 96C172 90 169 85 166 82C174 76 166 68 152 70C132 74 124 100 126 120C130 145 146 156 159 150"/><path d="M312 112C322 108 326 102 324 96C322 90 325 85 328 82C320 76 328 68 342 70C362 74 370 100 368 120C364 145 348 156 335 150"/><path d="M168 234C166 250 160 262 156 272Q156 279 164 279L194 279C202 276 206 266 213 255"/><path d="M326 234C328 250 334 262 338 272Q338 279 330 279L300 279C292 276 288 266 281 255"/><path d="M225 57L240 67"/><path d="M269 57L254 67"/><path d="M237 87Q247 76 257 87"/><circle cx="232" cy="72" r="4.5" fill="#4A3F3A" stroke="none"/><circle cx="262" cy="72" r="4.5" fill="#4A3F3A" stroke="none"/><path d="M249 112C240 138 180 158 182 204C184 228 196 240 210 247M249 112C258 138 312 158 312 204C310 228 298 240 284 247" stroke="#D1A6A1"/><path d="M218 186C224 178 244 180 252 184C262 188 276 186 281 190C276 200 262 208 252 208C240 210 232 224 222 222C214 214 216 196 218 186Z" fill="#D1A6A1" stroke="none"/></svg>
+        <div class="min-w-0 lg:mt-5">
+          <span class="text-xs tracking-[0.2em] text-brand-wood font-medium">木行人</span>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink mt-0.5">肝火旺盛型</h3>
+          <p class="text-xs sm:text-[13px] text-brand-muted leading-relaxed mt-1.5">壓力大、情緒容易暴躁、經期失調</p>
+        </div>
+      </li>
+      <li class="flex items-center gap-5 py-5 px-1 sm:px-6 lg:block lg:px-5 lg:py-9 lg:text-center">
+        <svg class="w-28 sm:w-32 lg:w-full lg:max-w-[170px] shrink-0 lg:mx-auto" viewBox="110 28 264 260" fill="none" stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M174 238C170 180 180 120 180 90C180 62 190 44 216 44C250 44 250 75 285 92C330 112 357 150 357 192C357 245 320 279 270 279L228 279"/><path d="M197 142C188 142 191 170 190 195C186 215 196 224 212 222C226 220 223 205 227 180"/><path d="M172 240C160 234 152 240 152 252C150 268 156 278 166 278H226C232 262 226 250 218 242C202 236 188 242 172 240Z"/><path d="M192 87Q197 78 207 78"/><path d="M216 70Q225 74 235 69"/><path d="M209 98Q215 91 223 94"/><circle cx="201" cy="84" r="3.5" fill="#4A3F3A" stroke="none"/><circle cx="226" cy="75" r="3.5" fill="#4A3F3A" stroke="none"/><path d="M314 126Q332 140 338 162" stroke="#D1A6A1"/><path d="M282 149C302 146 312 164 310 182C308 202 292 212 284 204C278 196 288 188 280 180C272 176 262 172 266 160C270 152 276 150 282 149Z" fill="#D1A6A1" stroke="none"/><path d="M276 186C266 190 264 198 264 212" stroke="#D1A6A1"/></svg>
+        <div class="min-w-0 lg:mt-5">
+          <span class="text-xs tracking-[0.2em] text-brand-wood font-medium">水行人</span>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink mt-0.5">腎精虧虛型</h3>
+          <p class="text-xs sm:text-[13px] text-brand-muted leading-relaxed mt-1.5">內分泌失調、特別怕冷、經常感到腰痠、疲憊</p>
+        </div>
+      </li>
+      <li class="flex items-center gap-5 py-5 px-1 sm:px-6 lg:block lg:px-5 lg:py-9 lg:text-center">
+        <svg class="w-28 sm:w-32 lg:w-full lg:max-w-[170px] shrink-0 lg:mx-auto" viewBox="110 28 264 260" fill="none" stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M182 268C152 252 138 225 138 192C138 165 150 140 178 122C190 110 205 106 207 88C210 66 218 50 242 50C266 50 274 66 277 88C279 106 294 110 306 122C334 140 346 165 346 192C346 225 332 252 302 268"/><path d="M216 274Q242 278 268 274"/><path d="M184 148C172 168 182 182 178 194C180 208 190 214 197 206"/><path d="M300 148C312 168 302 182 306 194C304 208 294 214 287 206"/><path d="M228 88Q242 102 256 88"/><ellipse cx="199" cy="256" rx="17" ry="24"/><ellipse cx="285" cy="256" rx="17" ry="24"/><circle cx="225" cy="75" r="4.5" fill="#4A3F3A" stroke="none"/><circle cx="259" cy="75" r="4.5" fill="#4A3F3A" stroke="none"/><path d="M197 208C220 222 264 222 287 208" stroke="#D1A6A1"/><path d="M222 130L232 128C232 142 244 139 252 140C266 142 268 158 264 176C258 194 238 190 228 186C222 186 220 192 216 197L206 194C208 178 222 172 232 172C240 168 238 160 234 156C224 148 222 140 222 130Z" fill="#D1A6A1" stroke="none"/></svg>
+        <div class="min-w-0 lg:mt-5">
+          <span class="text-xs tracking-[0.2em] text-brand-wood font-medium">火行人</span>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink mt-0.5">胃火中熱型</h3>
+          <p class="text-xs sm:text-[13px] text-brand-muted leading-relaxed mt-1.5">口乾舌燥、容易長痘痘、體內火氣大</p>
+        </div>
+      </li>
+      <li class="flex items-center gap-5 py-5 px-1 sm:px-6 lg:block lg:px-5 lg:py-9 lg:text-center">
+        <svg class="w-28 sm:w-32 lg:w-full lg:max-w-[170px] shrink-0 lg:mx-auto" viewBox="110 28 264 260" fill="none" stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M160 240C146 215 150 190 162 160C172 130 198 115 200 100C202 70 212 50 237 50C270 52 276 90 296 104C322 118 345 160 340 205C337 225 320 246 298 257"/><path d="M184 258Q208 273 234 271"/><path d="M168 146C150 162 132 190 131 212C136 222 146 216 150 206"/><path d="M336 156C352 172 362 200 357 224C350 230 342 222 340 210"/><path d="M158 236C146 236 128 243 129 251C134 264 172 266 188 256C182 248 170 244 158 236Z"/><path d="M232 264C232 254 256 244 272 240C288 238 292 250 300 262C300 273 290 277 268 277C252 278 236 276 232 264Z"/><path d="M212 90Q221 95 230 88"/><path d="M244 86Q252 91 261 87"/><path d="M228 105Q236 99 245 102"/><path d="M196 134C206 152 222 146 230 134C240 124 254 132 260 142C268 150 278 142 284 130" stroke="#D1A6A1"/><path d="M296 176C312 170 330 184 330 204C330 222 318 236 306 232C298 228 310 214 302 206C290 200 288 182 296 176Z" fill="#D1A6A1" stroke="none"/></svg>
+        <div class="min-w-0 lg:mt-5">
+          <span class="text-xs tracking-[0.2em] text-brand-wood font-medium">土行人</span>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-brand-ink mt-0.5">脾虛濕困型</h3>
+          <p class="text-xs sm:text-[13px] text-brand-muted leading-relaxed mt-1.5">精神不佳、容易水腫、胃口其實並不大</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="text-center mt-7 sm:mt-10">
+      <a href="weight-loss.html" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-brand-wood/50 text-brand-wood text-sm font-bold hover:bg-brand-wood hover:text-white transition">前往減重專區 <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
-  <!-- 全方位診療項目（電腦 4 欄、手機 2 欄） -->
+  <!-- 全方位診療項目（電腦 3 欄、手機 2 欄） -->
   <section class="py-12 sm:py-20 bg-white/60 border-y border-brand-sand">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
@@ -165,93 +211,79 @@
         <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2 text-brand-ink">全方位中醫診療項目</h2>
       </div>
 
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5">
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-5">
         <!-- 1. 體質調理 -->
-        <a href="doctors.html" class="group bg-[#F4EAD9] hover:bg-[#EFE2CC] transition rounded-2xl p-4 sm:p-6 flex flex-col justify-between min-h-[175px] sm:min-h-[210px] border border-[#E8D9C3]">
-          <div class="flex justify-end">
-            <span class="whitespace-nowrap text-[10px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 rounded bg-white/70 border border-[#7A5C43]/30 text-[#5C4634] font-medium">健保</span>
+        <a href="weight-loss.html" class="group bg-[#F4EAD9] hover:bg-[#EFE2CC] transition rounded-2xl p-4 sm:p-6 flex flex-col min-h-[175px] sm:min-h-[210px] border border-[#E8D9C3]">
+          <div class="flex items-center justify-end">
+            <span class="whitespace-nowrap text-[10px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 rounded bg-white/70 border border-[#7A5C43]/30 text-[#5C4634] font-medium">自費</span>
           </div>
           <div class="flex items-center justify-center py-2 sm:py-3">
             <img src="images/service-01.png" alt="" width="160" height="160" class="w-20 h-20 sm:w-24 sm:h-24 object-contain" />
           </div>
           <div class="flex items-center justify-between pt-2">
-            <span class="font-bold text-sm sm:text-base text-[#2E2925]">體質調理</span>
+            <h3 class="font-bold text-base sm:text-lg text-[#2E2925]">體質調理</h3>
             <span class="text-[#7A5C43] group-hover:translate-x-1 transition">→</span>
           </div>
+          <ul class="flex flex-col sm:flex-row sm:flex-wrap text-xs sm:text-[13px] text-brand-muted leading-relaxed mt-1"><li class="whitespace-nowrap">中醫減重</li></ul>
         </a>
-
-        <!-- 2. 減重 -->
-        <a href="weight-loss.html" class="group bg-[#F4EAD9] hover:bg-[#EFE2CC] transition rounded-2xl p-4 sm:p-6 flex flex-col justify-between min-h-[175px] sm:min-h-[210px] border border-[#E8D9C3]">
-          <div class="flex justify-end">
-            <span class="whitespace-nowrap text-[10px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 rounded bg-white/70 border border-[#7A5C43]/30 text-[#5C4634] font-medium">自費</span>
-          </div>
-          <div class="flex items-center justify-center py-2 sm:py-3">
-            <img src="images/service-02.png" alt="" width="160" height="160" class="w-20 h-20 sm:w-24 sm:h-24 object-contain" />
-          </div>
-          <div class="flex items-center justify-between pt-2">
-            <span class="font-bold text-sm sm:text-base text-[#2E2925]">減重</span>
-            <span class="text-[#7A5C43] group-hover:translate-x-1 transition">→</span>
-          </div>
-        </a>
-
-        <!-- 3. 皮膚科 -->
-        <a href="doctors.html" class="group bg-[#F4EAD9] hover:bg-[#EFE2CC] transition rounded-2xl p-4 sm:p-6 flex flex-col justify-between min-h-[175px] sm:min-h-[210px] border border-[#E8D9C3]">
-          <div class="flex justify-end">
-            <span class="whitespace-nowrap text-[10px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 rounded bg-white/70 border border-[#7A5C43]/30 text-[#5C4634] font-medium">健保</span>
-          </div>
-          <div class="flex items-center justify-center py-2 sm:py-3">
-            <img src="images/service-03.png" alt="" width="160" height="160" class="w-20 h-20 sm:w-24 sm:h-24 object-contain" />
-          </div>
-          <div class="flex items-center justify-between pt-2">
-            <span class="font-bold text-sm sm:text-base text-[#2E2925]">皮膚科</span>
-            <span class="text-[#7A5C43] group-hover:translate-x-1 transition">→</span>
-          </div>
-        </a>
-
-        <!-- 4. 內科 -->
-        <a href="doctors.html" class="group bg-[#F4EAD9] hover:bg-[#EFE2CC] transition rounded-2xl p-4 sm:p-6 flex flex-col justify-between min-h-[175px] sm:min-h-[210px] border border-[#E8D9C3]">
-          <div class="flex justify-end">
+        <!-- 2. 內科 -->
+        <a href="doctors.html" class="group bg-[#F4EAD9] hover:bg-[#EFE2CC] transition rounded-2xl p-4 sm:p-6 flex flex-col min-h-[175px] sm:min-h-[210px] border border-[#E8D9C3]">
+          <div class="flex items-center justify-end">
             <span class="whitespace-nowrap text-[10px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 rounded bg-white/70 border border-[#7A5C43]/30 text-[#5C4634] font-medium">健保</span>
           </div>
           <div class="flex items-center justify-center py-2 sm:py-3">
             <img src="images/service-04.png" alt="" width="160" height="160" class="w-20 h-20 sm:w-24 sm:h-24 object-contain" />
           </div>
           <div class="flex items-center justify-between pt-2">
-            <span class="font-bold text-sm sm:text-base text-[#2E2925]">內科</span>
+            <h3 class="font-bold text-base sm:text-lg text-[#2E2925]">內科</h3>
             <span class="text-[#7A5C43] group-hover:translate-x-1 transition">→</span>
           </div>
+          <ul class="flex flex-col sm:flex-row sm:flex-wrap text-xs sm:text-[13px] text-brand-muted leading-relaxed mt-1"><li class="whitespace-nowrap">腸胃不適</li><li class="whitespace-nowrap sm:before:content-[&apos;｜&apos;] sm:before:text-brand-wood/40">睡眠障礙</li><li class="whitespace-nowrap sm:before:content-[&apos;｜&apos;] sm:before:text-brand-wood/40">呼吸道疾患</li></ul>
         </a>
-
-        <!-- 5. 婦科 -->
-        <a href="doctors.html" class="group bg-[#F4EAD9] hover:bg-[#EFE2CC] transition rounded-2xl p-4 sm:p-6 flex flex-col justify-between min-h-[175px] sm:min-h-[210px] border border-[#E8D9C3]">
-          <div class="flex justify-end">
+        <!-- 3. 皮膚科 -->
+        <a href="doctors.html" class="group bg-[#F4EAD9] hover:bg-[#EFE2CC] transition rounded-2xl p-4 sm:p-6 flex flex-col min-h-[175px] sm:min-h-[210px] border border-[#E8D9C3]">
+          <div class="flex items-center justify-end">
+            <span class="whitespace-nowrap text-[10px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 rounded bg-white/70 border border-[#7A5C43]/30 text-[#5C4634] font-medium">健保</span>
+          </div>
+          <div class="flex items-center justify-center py-2 sm:py-3">
+            <img src="images/service-03.png" alt="" width="160" height="160" class="w-20 h-20 sm:w-24 sm:h-24 object-contain" />
+          </div>
+          <div class="flex items-center justify-between pt-2">
+            <h3 class="font-bold text-base sm:text-lg text-[#2E2925]">皮膚科</h3>
+            <span class="text-[#7A5C43] group-hover:translate-x-1 transition">→</span>
+          </div>
+          <ul class="flex flex-col sm:flex-row sm:flex-wrap text-xs sm:text-[13px] text-brand-muted leading-relaxed mt-1"><li class="whitespace-nowrap">皮膚過敏</li><li class="whitespace-nowrap sm:before:content-[&apos;｜&apos;] sm:before:text-brand-wood/40">青春痘</li><li class="whitespace-nowrap sm:before:content-[&apos;｜&apos;] sm:before:text-brand-wood/40">帶狀皰疹</li></ul>
+        </a>
+        <!-- 4. 婦科 -->
+        <a href="doctors.html" class="group bg-[#F4EAD9] hover:bg-[#EFE2CC] transition rounded-2xl p-4 sm:p-6 flex flex-col min-h-[175px] sm:min-h-[210px] border border-[#E8D9C3]">
+          <div class="flex items-center justify-end">
             <span class="whitespace-nowrap text-[10px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 rounded bg-white/70 border border-[#7A5C43]/30 text-[#5C4634] font-medium">健保</span>
           </div>
           <div class="flex items-center justify-center py-2 sm:py-3">
             <img src="images/service-05.png" alt="" width="160" height="160" class="w-20 h-20 sm:w-24 sm:h-24 object-contain" />
           </div>
           <div class="flex items-center justify-between pt-2">
-            <span class="font-bold text-sm sm:text-base text-[#2E2925]">婦科</span>
+            <h3 class="font-bold text-base sm:text-lg text-[#2E2925]">婦科</h3>
             <span class="text-[#7A5C43] group-hover:translate-x-1 transition">→</span>
           </div>
+          <ul class="flex flex-col sm:flex-row sm:flex-wrap text-xs sm:text-[13px] text-brand-muted leading-relaxed mt-1"><li class="whitespace-nowrap">經期不順</li><li class="whitespace-nowrap sm:before:content-[&apos;｜&apos;] sm:before:text-brand-wood/40">更年期調理</li><li class="whitespace-nowrap sm:before:content-[&apos;｜&apos;] sm:before:text-brand-wood/40">子宮肌瘤</li></ul>
         </a>
-
-        <!-- 6. 兒科 -->
-        <a href="doctors.html" class="group bg-[#F4EAD9] hover:bg-[#EFE2CC] transition rounded-2xl p-4 sm:p-6 flex flex-col justify-between min-h-[175px] sm:min-h-[210px] border border-[#E8D9C3]">
-          <div class="flex justify-end">
+        <!-- 5. 兒科 -->
+        <a href="doctors.html" class="group bg-[#F4EAD9] hover:bg-[#EFE2CC] transition rounded-2xl p-4 sm:p-6 flex flex-col min-h-[175px] sm:min-h-[210px] border border-[#E8D9C3]">
+          <div class="flex items-center justify-end">
             <span class="whitespace-nowrap text-[10px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 rounded bg-white/70 border border-[#7A5C43]/30 text-[#5C4634] font-medium">健保</span>
           </div>
           <div class="flex items-center justify-center py-2 sm:py-3">
             <img src="images/service-06.png" alt="" width="160" height="160" class="w-20 h-20 sm:w-24 sm:h-24 object-contain" />
           </div>
           <div class="flex items-center justify-between pt-2">
-            <span class="font-bold text-sm sm:text-base text-[#2E2925]">兒科</span>
+            <h3 class="font-bold text-base sm:text-lg text-[#2E2925]">兒科</h3>
             <span class="text-[#7A5C43] group-hover:translate-x-1 transition">→</span>
           </div>
+          <ul class="flex flex-col sm:flex-row sm:flex-wrap text-xs sm:text-[13px] text-brand-muted leading-relaxed mt-1"><li class="whitespace-nowrap">小兒過敏</li><li class="whitespace-nowrap sm:before:content-[&apos;｜&apos;] sm:before:text-brand-wood/40">發育遲緩</li><li class="whitespace-nowrap sm:before:content-[&apos;｜&apos;] sm:before:text-brand-wood/40">轉骨長高</li></ul>
         </a>
-
-        <!-- 7. 針灸科（僅大昌院） -->
-        <a href="doctors.html?branch=dachang" class="group bg-[#F4EAD9] hover:bg-[#EFE2CC] transition rounded-2xl p-4 sm:p-6 flex flex-col justify-between min-h-[175px] sm:min-h-[210px] border border-[#E8D9C3]">
+        <!-- 6. 疼痛科（僅大昌院） -->
+        <a href="doctors.html?branch=dachang" class="group bg-[#F4EAD9] hover:bg-[#EFE2CC] transition rounded-2xl p-4 sm:p-6 flex flex-col min-h-[175px] sm:min-h-[210px] border border-[#E8D9C3]">
           <div class="flex items-center justify-between gap-1">
             <span class="whitespace-nowrap text-[10px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 rounded bg-brand-sage text-white font-bold">僅大昌院</span>
             <span class="whitespace-nowrap text-[10px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 rounded bg-white/70 border border-[#7A5C43]/30 text-[#5C4634] font-medium">健保</span>
@@ -260,9 +292,10 @@
             <img src="images/service-07.png" alt="" width="160" height="160" class="w-20 h-20 sm:w-24 sm:h-24 object-contain" />
           </div>
           <div class="flex items-center justify-between pt-2">
-            <span class="font-bold text-sm sm:text-base text-[#2E2925]">針灸科</span>
+            <h3 class="font-bold text-base sm:text-lg text-[#2E2925]">疼痛科</h3>
             <span class="text-[#7A5C43] group-hover:translate-x-1 transition">→</span>
           </div>
+          <ul class="flex flex-col sm:flex-row sm:flex-wrap text-xs sm:text-[13px] text-brand-muted leading-relaxed mt-1"><li class="whitespace-nowrap">針灸項目</li></ul>
         </a>
       </div>
     </div>

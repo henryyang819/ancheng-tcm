@@ -641,9 +641,10 @@ document.addEventListener('keydown', (e) => {
 function renderLayout(activePage) {
   document.body.classList.add('pb-16', 'md:pb-0');
 
-  // 導覽列順序：首頁、減重專區、中醫衛教、醫師與門診、院區與交通、（右側）立即預約
+  // 導覽列順序：首頁、診所理念、減重專區、中醫衛教、醫師與門診、院區與交通、（右側）立即預約
   const navItems = [
     { id: 'home', label: '首頁', href: 'index.html' },
+    { id: 'philosophy', label: '診所理念', href: 'philosophy.html' },
     { id: 'weight-loss', label: '減重專區', href: 'weight-loss.html' },
     { id: 'articles', label: '中醫衛教', href: 'articles.html' },
     { id: 'doctors', label: '醫師與門診', href: 'doctors.html' },
@@ -663,13 +664,13 @@ function renderLayout(activePage) {
           </div>
         </a>
 
-        <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-[15px] font-medium">
+        <nav class="hidden md:flex items-center gap-3 lg:gap-7 text-sm lg:text-[15px] font-medium whitespace-nowrap">
           ${navItems.map(item => `
             <a href="${item.href}" class="${activePage === item.id ? 'text-brand-wood font-bold border-b-2 border-brand-wood pb-1' : 'text-brand-ink hover:text-brand-wood transition'}">
               ${item.label}
             </a>
           `).join('')}
-          <a href="booking.html" class="px-5 py-2.5 rounded-full bg-brand-wood text-white hover:bg-brand-woodLight transition shadow-sm">
+          <a href="booking.html" class="px-4 lg:px-5 py-2.5 rounded-full bg-brand-wood text-white hover:bg-brand-woodLight transition shadow-sm">
             立即預約
           </a>
         </nav>
