@@ -8,6 +8,8 @@
   booking（預約）。doctors.html、contact.html 只負責把舊連結轉到 clinic.html，不可刪除。
 - `js/data.js` 是全站核心：院區資料、試算表同步、讀取狀態提示、安全過濾、
   Tailwind 主題、共用版面與彈窗。修改後六頁都要檢查。
+- `js/quiz.js` 是減重專區的五型體質測驗：題目、計分與彈窗。結果文字取自 weight-loss.html 的「五型體質詳細說明」；
+  同分時全部顯示；作答不儲存、不傳送。
 - 每頁在 <head> 依序載入 Tailwind CDN、js/data.js，
   並在 #site-header、#site-footer 就緒後呼叫 `renderLayout('頁面id')`。
 
@@ -74,7 +76,7 @@
 5. 門診表：電腦版表格、手機版每日卡片與「今日看診」。
 6. 文章兩組標籤篩選、搜尋、全文彈窗、`?article=` 連結。
 7. `?branch=nanzi|dachang` 連結。
-8. 各輪播的自動偵測、圓點切換；減重三角圖與案例放大。
+8. 各輪播的自動偵測、圓點切換；減重三角圖、案例放大與體質測驗。
 9. 手機選單、底部快捷列、FB 浮動按鈕。
 10. `sanitizeText`、`sanitizeImageUrl` 安全過濾不可移除。
     `decodeSanitizedText` 只能用於 textContent、alt 屬性與文字比對，不可放進 innerHTML。
@@ -104,5 +106,6 @@
 - .DS_Store 被提交、沒有 README、頁尾註解顏色寫錯。
 
 ## 待診所確認（不可自行推測）
+- 體質測驗的題目、選項與五型對照（目前沿用原測驗的設定）。
 - 大昌院同時列兩位院長（呂安成、蔡沛均）。
 - 楠梓院簡介是 AI 產生的暫用文字，等醫院端提供後再更換，勿當成正式資料引用。
