@@ -140,59 +140,100 @@ function getQuizTypeInfo(type) {
   };
 }
 
+// 由寬鬆到緊湊：[字級 px, 間距倍率, 結果圖最小高度 px]；前兩級只用於大螢幕
+const QUIZ_FIT_LEVELS = [
+  [20, 1.1, 320], [18, 1.05, 280],
+  [16, 1, 230], [16, 0.7, 200], [15, 0.6, 180], [15, 0.4, 160],
+  [14, 0.35, 140], [14, 0.15, 120], [13, 0.1, 100], [12, 0, 80]
+];
+
+// 依螢幕大小選擇「不需捲動」的最寬鬆版面；極小的螢幕才保留捲動
+function fitQuiz() {
+  const panel = document.getElementById('quiz-panel');
+  const body = document.getElementById('quiz-body');
+  const done = quizStep >= QUIZ_QUESTIONS.length;
+  const fits = () => body.scrollHeight <= body.clientHeight;
+  body.style.minHeight = '';
+  const maxFont = window.innerWidth >= 2200 ? 20 : window.innerWidth >= 1600 ? 18 : 16;
+
+  for (const [font, space, minImg] of QUIZ_FIT_LEVELS) {
+    if (font > maxFont) continue;
+    panel.style.setProperty('--f', `${font}px`);
+    panel.style.setProperty('--s', space);
+    if (done) {
+      for (let h = Math.max(font, 16) * 18; h >= minImg; h -= 10) {
+        panel.style.setProperty('--ih', `${h}px`);
+        if (fits()) return;
+      }
+    } else {
+      // 十題採用相同的字級與高度，換題時版面才不會忽大忽小
+      let height = 0;
+      const allFit = QUIZ_QUESTIONS.every((_, i) => {
+        body.innerHTML = buildQuizQuestionHtml(i);
+        height = Math.max(height, body.offsetHeight);
+        return fits();
+      });
+      if (allFit) {
+        body.style.minHeight = `${height}px`;
+        break;
+      }
+    }
+  }
+  if (!done) body.innerHTML = buildQuizQuestionHtml(quizStep);
+}
+
 function renderQuiz() {
   const total = QUIZ_QUESTIONS.length;
   const done = quizStep >= total;
+  const types = done ? getQuizResult(quizAnswers) : [];
   document.getElementById('quiz-progress-text').textContent = done ? '測驗結果' : `第 ${quizStep + 1} 題，共 ${total} 題`;
   document.getElementById('quiz-progress-bar').style.width = `${(done ? total : quizStep) / total * 100}%`;
+  document.getElementById('quiz-panel').classList.toggle('is-wide', types.length > 1);
   const body = document.getElementById('quiz-body');
-  body.innerHTML = done ? buildQuizResultHtml() : buildQuizQuestionHtml();
+  body.innerHTML = done ? buildQuizResultHtml(types) : buildQuizQuestionHtml(quizStep);
+  fitQuiz();
   body.scrollTop = 0;
   document.getElementById('quiz-title').focus({ preventScroll: true });
 }
 
-function buildQuizQuestionHtml() {
-  const q = QUIZ_QUESTIONS[quizStep];
+function buildQuizQuestionHtml(step) {
+  const q = QUIZ_QUESTIONS[step];
   return `
-    <div class="text-xs font-bold text-brand-wood">${q.scene}</div>
-    <h3 id="quiz-title" tabindex="-1" class="font-serif text-lg sm:text-xl font-bold text-brand-ink leading-relaxed mt-1.5 outline-none">${q.title}</h3>
-    <div class="space-y-2.5 sm:space-y-3 mt-4 sm:mt-5">
+    <div class="quiz-scene">${q.scene}</div>
+    <h3 id="quiz-title" tabindex="-1" class="quiz-title font-serif">${q.title}</h3>
+    <div class="quiz-options">
       ${q.options.map(([, text], i) => `
-        <button type="button" data-quiz-option="${i}" aria-pressed="${quizAnswers[quizStep] === i}" onclick="answerQuiz(${i})"
-                class="w-full text-left px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl border text-sm sm:text-base leading-relaxed transition ${quizAnswers[quizStep] === i
-                  ? 'border-brand-wood bg-brand-sand text-brand-ink font-medium'
-                  : 'border-brand-sand bg-white text-brand-ink/90 [@media(hover:hover)]:hover:border-brand-wood/50 [@media(hover:hover)]:hover:bg-brand-sand/40'}">${text}</button>`).join('')}
+        <button type="button" data-quiz-option="${i}" aria-pressed="${quizAnswers[step] === i}" onclick="answerQuiz(${i})"
+                class="quiz-option ${quizAnswers[step] === i ? 'is-selected' : ''}">${text}</button>`).join('')}
     </div>
-    <div class="mt-4 h-9">
-      ${quizStep > 0 ? '<button type="button" onclick="prevQuiz()" class="py-2 text-sm font-medium text-brand-wood hover:underline">← 上一題</button>' : ''}
+    <div class="quiz-prev">
+      ${step > 0 ? '<button type="button" onclick="prevQuiz()" class="h-full">← 上一題</button>' : ''}
     </div>`;
 }
 
-function buildQuizResultHtml() {
-  const types = getQuizResult(quizAnswers).map(getQuizTypeInfo);
+function buildQuizResultHtml(types) {
+  const infos = types.map(getQuizTypeInfo);
   return `
-    <div class="text-center">
-      <div class="text-sm text-brand-muted">${types.length > 1 ? `你同時有 ${types.length} 種體質傾向` : '你的體質傾向是'}</div>
-      <h3 id="quiz-title" tabindex="-1" class="font-serif text-2xl sm:text-3xl font-bold text-brand-ink leading-snug mt-1 outline-none">${types.map(t => t.name).join('、')}</h3>
+    <div class="quiz-summary">
+      <span>${infos.length > 1 ? `你同時有 ${infos.length} 種體質傾向` : '你的體質傾向是'}</span>
+      <h3 id="quiz-title" tabindex="-1" class="font-serif">${infos.map(t => t.name).join('、')}</h3>
     </div>
-    <div class="space-y-4 mt-5">
-      ${types.map(t => `
-        <div data-quiz-result class="bg-white rounded-2xl border border-brand-sand overflow-hidden sm:flex">
-          <div class="w-40 sm:w-44 shrink-0 mx-auto sm:mx-0 mt-5 sm:mt-0 rounded-xl sm:rounded-none overflow-hidden aspect-[3/5] bg-[#F3E9DD]">
-            <img src="${t.img}" alt="" onerror="this.remove()" class="w-full h-full object-cover" />
-          </div>
-          <div class="p-5 sm:p-6 self-center">
-            <h4 class="font-serif text-lg sm:text-xl font-bold text-brand-ink">${t.name}<span class="text-base text-brand-wood ml-2">${t.subtitle}</span></h4>
-            <p class="text-sm font-medium text-brand-ink leading-relaxed mt-2">${t.symptoms}</p>
-            <p class="text-sm text-brand-muted leading-relaxed mt-2">${t.detail}</p>
+    <div class="quiz-results ${infos.length > 1 ? 'is-pair' : 'is-single'}">
+      ${infos.map(t => `
+        <div data-quiz-result class="quiz-card">
+          <div class="quiz-card-img"><img src="${t.img}" alt="" onerror="this.remove()" /></div>
+          <div class="quiz-card-text">
+            <h4 class="font-serif">${t.name}<span>${t.subtitle}</span></h4>
+            <p>${t.symptoms}</p>
+            <p>${t.detail}</p>
           </div>
         </div>`).join('')}
     </div>
-    <p class="text-xs text-brand-muted text-center mt-5">結果僅供參考，實際體質請由醫師診斷。</p>
-    <div class="flex flex-col sm:flex-row justify-center gap-2.5 mt-4">
-      <a href="booking.html" class="px-7 py-3 rounded-full bg-brand-wood text-white text-sm font-bold text-center hover:opacity-90 transition">預約方式</a>
-      <button type="button" onclick="restartQuiz()" class="px-7 py-3 rounded-full border border-brand-wood/40 bg-white text-brand-wood text-sm font-bold hover:bg-brand-sand/50 transition">重新測驗</button>
-      <button type="button" onclick="shareLink('你是哪一型？3 分鐘測出你的五型體質', new URL('weight-loss.html#quiz', window.location.href).href, this)" class="px-7 py-3 rounded-full border border-brand-wood/40 bg-white text-brand-wood text-sm font-bold hover:bg-brand-sand/50 transition">分享</button>
+    <p class="quiz-note">結果僅供參考，實際體質請由醫師診斷。</p>
+    <div class="quiz-actions">
+      <a href="booking.html">預約方式</a>
+      <button type="button" onclick="restartQuiz()">重新測驗</button>
+      <button type="button" onclick="shareLink('你是哪一型？3 分鐘測出你的五型體質', new URL('weight-loss.html#quiz', window.location.href).href, this)">分享</button>
     </div>`;
 }
 
@@ -200,10 +241,7 @@ function answerQuiz(choice) {
   if (quizLocked) return; // 避免連點時誤答下一題
   quizLocked = true;
   quizAnswers[quizStep] = choice;
-  document.querySelectorAll('[data-quiz-option]').forEach((btn, i) => {
-    btn.classList.toggle('border-brand-wood', i === choice);
-    btn.classList.toggle('bg-brand-sand', i === choice);
-  });
+  document.querySelectorAll('[data-quiz-option]').forEach((btn, i) => btn.classList.toggle('is-selected', i === choice));
   setTimeout(() => {
     quizStep++;
     renderQuiz();
@@ -228,7 +266,14 @@ function openQuiz() {
   document.getElementById('quiz-modal').classList.remove('hidden');
   document.body.style.overflow = 'hidden';
   renderQuiz();
+  if (document.fonts) document.fonts.ready.then(refitQuiz); // 字型載入後字寬可能改變，再調整一次
 }
+
+// 調整視窗大小或手機轉向時重新計算
+function refitQuiz() {
+  if (!document.getElementById('quiz-modal').classList.contains('hidden') && !quizLocked) fitQuiz();
+}
+window.addEventListener('resize', refitQuiz);
 
 function closeQuiz() {
   const modal = document.getElementById('quiz-modal');
