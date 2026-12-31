@@ -21,10 +21,14 @@
 
   <!-- 頁首 Banner（底圖 images/philosophy-banner.jpg，建議 16:9，1920×1080 px） -->
   <section class="relative w-full aspect-[16/9] md:aspect-auto md:h-[52vh] md:min-h-[400px] overflow-hidden bg-gradient-to-br from-[#3A312A] via-[#4A3D32] to-[#2E2925] border-b border-brand-sand flex items-center justify-center">
-    <img src="images/philosophy-banner.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
+    <img src="images/philosophy-banner.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" onload="document.getElementById('ph-banner-placeholder').remove()" onerror="this.remove()" />
     <div class="absolute inset-0 bg-[#2E2925]/50"></div>
-    <h1 class="relative font-serif font-bold text-white flex flex-col md:flex-row items-center gap-3 md:gap-7 px-4 [text-shadow:0_2px_12px_rgba(46,41,37,0.45)]">
-      <span class="text-[28px] md:text-4xl lg:text-5xl tracking-[0.2em] mr-[-0.2em] md:mr-0 whitespace-nowrap">安成中醫</span>
+    <!-- 無圖片時的佔位提示（有圖片時自動隱藏） -->
+    <div id="ph-banner-placeholder" class="absolute inset-x-0 bottom-2 md:bottom-8 px-2 text-center text-white/60 pointer-events-none">
+      <span class="inline-block text-[10px] sm:text-xs whitespace-nowrap bg-black/20 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-white/15">請上傳 images/philosophy-banner.jpg（建議 16:9，1920×1080 px）</span>
+    </div>
+    <h1 class="relative font-serif font-bold text-white flex flex-col md:flex-row items-center gap-1.5 min-[360px]:gap-2.5 md:gap-7 px-4 [text-shadow:0_2px_12px_rgba(46,41,37,0.45)]">
+      <span class="text-2xl min-[360px]:text-[28px] leading-tight md:text-4xl lg:text-5xl tracking-[0.2em] mr-[-0.2em] md:mr-0 whitespace-nowrap">安成中醫</span>
       <span aria-hidden="true" class="w-14 md:w-16 lg:w-28 h-px bg-white/80"></span>
       <span class="text-lg md:text-2xl lg:text-3xl font-medium tracking-[0.15em] whitespace-nowrap">身心調理．靜心之地</span>
     </h1>
